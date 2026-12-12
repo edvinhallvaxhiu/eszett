@@ -804,7 +804,6 @@ class DeutschAPI:
         with self._backup_lock:
             if self._backup_day == day:
                 return
-            self._backup_day = day
             folder = self.prog / "backups"
             try:
                 have = [f for f in BACKUP_FILES if (self.prog / f).is_file()]
@@ -824,6 +823,9 @@ class DeutschAPI:
                         shutil.rmtree(p, ignore_errors=True)  # (and a copy a crash left half made)
             except OSError as e:
                 print(f"backup of {self.prog} failed ({e}); saving goes on")
+            # (only now: a writer on another thread that sees the old day waits on the lock above until the copy is made,
+            # so its write can't land in the folder before the copy of the file it replaces)
+            self._backup_day = day
 
     def save(self, st):
         self._write(self.prog / "state.json", st)
@@ -2805,7 +2807,8 @@ class DeutschAPI:
     def export_progress(self):
         """Settings → Export my progress: this learner's folder as one zip, served as Memories' export serves its own
         ({name, zip_b64}). Not backups/ (copies of what is in it), nor a dot file (a save's temporary file, .active), nor
-        profiles/ (in the legacy layout the first learner's folder holds the other learners' folders and the trash)."""
+        profiles/ and profiles.json (in the legacy layout the first learner's folder holds the other learners' folders,
+        the trash and the list of every learner's name)."""
         import base64
         import io
         import zipfile
@@ -2815,7 +2818,7 @@ class DeutschAPI:
                 rel = Path(top).relative_to(self.prog)
                 dirs[:] = sorted(d for d in dirs if not d.startswith(".") and not (rel == Path(".") and d in ("backups", "profiles")))
                 for f in sorted(files):
-                    if not f.startswith("."):
+                    if not f.startswith(".") and not (rel == Path(".") and f == "profiles.json"):
                         with contextlib.suppress(FileNotFoundError):  # (gone since the folder was listed)
                             z.write(Path(top) / f, (Path("progress") / rel / f).as_posix())
         return {"name": f"eszett-progress-{self.profile.get('id')}-{_today()}.zip", "zip_b64": base64.b64encode(buf.getvalue()).decode()}

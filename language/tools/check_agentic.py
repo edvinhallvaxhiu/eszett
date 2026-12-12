@@ -1489,6 +1489,8 @@ def context(tmp, A, day):
     b1, _, sent1, _, _ = coach.context_block(page, "Unit", "", {}, "", session="s1")
     s1 = b1[b1.find("since last time:"):b1.find("\ncourse:")]
     coach.on_turn("ag:t", "user", "erst", None)
+    ag._coach = None  # (review2 F8: the app restarts before the next message; what didn't fit is kept in the store)
+    coach = ag.coach()
     ag._since = lambda st, data, held: {"where_they_stand": ["A1 unit 8 (a1-08): words ready"]}
     b2, _, _, _, _ = coach.context_block(page, "Unit", "", {}, "", session="s1")
     coach.on_turn("ag:t", "user", "zweit", None)
@@ -1501,7 +1503,7 @@ def context(tmp, A, day):
           f"a since_last_time past its cap: its first lines go, the rest named as coming with the next message ({len(s1)})")
     check(len(told) == 30 and "Mon 10:29" in b2 and not any(w[:15] in b1 and w[:15] in b2 for w in work)
           and "a1-08): words open" not in b1 + b2 and "a1-08): words ready" in b2 and "a1-07): words open" in b2 and "since_last_time" not in sent3,
-          f"…the next message brings them first, none twice, a unit's newer standing in place of its older; then nothing is left ({len(told)})")
+          f"…the next message brings them first, also after a restart, none twice, a unit's newer standing in place of its older; then nothing is left ({len(told)})")
     b, kind_off, _, _, _ = coach.context_block(None, "Unit", "", {}, "", session="s1")
     check("course" in b and kind_off == "full", "page context switched off: the server's sections still go")
 

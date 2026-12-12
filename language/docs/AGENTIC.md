@@ -622,7 +622,8 @@ sections that come and go too, which are never hashed: they come first (`since_l
 `recent_chat`, which never come together) and `since_last_time` has a cap of its own (`SINCE_CAP`, 6000), so with
 `exam_mode`'s and a recap's they always fit. Past its cap the last lines of its longest lists aren't told: a line says
 how many come with the next message, which brings them first (`_since_fit`, `Coach._since_rest`, put back with the
-cursors when that message never reached the teacher).
+cursors when that message never reached the teacher). They are kept in the plan store (`since_rest`), since the cursor
+is already past them: a restart, or the other server answering next, still sends them.
 
 **Cursors.** `seen.ts` (with the section states then) moves forward at every learner message, after it was written to
 the process, and goes back when the turn ends before any answer (`on_turn_lost`, §3). Each server process also keeps its own cursor, the time and section states of its own last turn: when

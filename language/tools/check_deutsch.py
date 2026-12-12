@@ -320,8 +320,30 @@ def check_progress_files():
             de.save(st)
             kept = sorted(p.name for p in (prog / "backups").iterdir())
             want(kept == [f"2026-01-{d:02d}" for d in range(7, 21)], f"the 14 newest days are kept, a half-made copy cleared ({kept})")
-            # Export my progress: the folder as one zip, without the backups, a dot file or another learner's folder.
+            # (review2 backup-day-set-before-copy) A write on another thread while the day's copy is being made waits for
+            # it: the drills it saves can't land before the copy of them, which would keep the old ones nowhere.
+            import threading
+            real_copy, drills, other = deutsch.shutil.copy2, prog / "playground" / "drills.json", []
+            old = drills.read_bytes()
+
+            def copy_racing(a, b, **k):
+                if not other:  # (the first file copied: another writer comes in now)
+                    other.append(threading.Thread(target=de._write, args=(drills, {"items": [1]})))
+                    other[0].start()
+                    other[0].join(0.5)
+                return real_copy(a, b, **k)
+            deutsch.shutil.copy2, deutsch._today = copy_racing, (lambda: "2026-01-21")
+            try:
+                de.save(st)
+            finally:
+                deutsch.shutil.copy2 = real_copy
+            other[0].join()
+            want(read(prog / "backups" / "2026-01-21" / "playground" / "drills.json") == old and drills.read_bytes() != old,
+                 "a write on another thread during the day's copy waits for it: the backup holds the file as it was before")
+            # Export my progress: the folder as one zip, without the backups, a dot file, another learner's folder or the
+            # list of every learner (profiles.json sits at the top of the first learner's folder in the legacy layout).
             (prog / ".active").touch()
+            (prog / "profiles.json").write_text('{"profiles": [{"id": "p-2", "name": "Other"}]}')
             (prog / "profiles" / "p-2").mkdir(parents=True)
             (prog / "profiles" / "p-2" / "state.json").write_text("{}")
             (prog / "writing").mkdir(exist_ok=True)

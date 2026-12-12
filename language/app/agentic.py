@@ -6022,11 +6022,27 @@ class Coach:
         self._prompt = (None, None)  # (local day, prompt)
         self._held = (None, None, None)  # (what the message being sent carries, when its context was put together, and what
         # of its since_last_time didn't fit: _commit)
-        self._since_rest = {}  # (since_last_time's lines the last message had no room for: they go with this one, _since_fit)
         self._undo = None  # (what the last message moved, until its answer comes: put back if it never reached the teacher)
         self._brief = None  # (the Learner Mind's brief in today's system prompt: _dossier)
         self._drift = None  # (what today's system prompt says that can change during the day: _written, instructions_now)
         self._course_seen = None  # (the hash and value of `course` as last sent whole or as changes: course_changes)
+
+    @property
+    def _since_rest(self):
+        """since_last_time's lines the last message had no room for: they go with the next one (_since_fit). Kept in the
+        plan store, not on this object: the message told the teacher they come, and the cursor is past them, so a
+        restart (or the other server answering next) mustn't lose them."""
+        try:
+            return self.ag.data().get("since_rest") or {}
+        except RuntimeError:
+            return {}
+
+    @_since_rest.setter
+    def _since_rest(self, rest):
+        try:
+            self.ag._mutate(lambda data: data.__setitem__("since_rest", rest or {}))
+        except (RuntimeError, OSError) as e:
+            print(f"agentic: couldn't keep since_last_time's lines for the next message ({e})")
 
     @property
     def cwd(self):
