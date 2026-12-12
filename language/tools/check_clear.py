@@ -538,6 +538,15 @@ def run(prog, fake):
         check("…back to the start only when nothing after it is open", de3.current_unit(st) == a1[0])
         st = de3.state()
         check("a proposed unit whose Check is passed gives way to the next", de3.placement_result(st, {"A1": right(a1), "A2": right(a2, (a2[3], a2[4], a2[5], a2[6]))})["unit"] == a2[4])
+        # (no placement, the unit picked by the teacher's set_current_unit: its Check passed goes on after it too, not
+        # back to the first open unit)
+        b1 = [x for x in de3.order if de3.meta[x]["level"] == "B1"]
+        st.pop("placed", None)
+        st["current"] = b1[2]
+        de3.save(st)
+        code, res = de3.post(f"unit/{b1[2]}/check", {"score": 0.9, "missed_topics": []})
+        check("…a unit picked without Find my level, its Check passed: next is the unit after it", code == 200 and res["next"] == b1[3]
+              and de3.state().get("current") == b1[3], str(res.get("next")))
     # (the page: a test whose key comes at its end, exam mode while a level runs, the move only on yes; where it's offered)
     js = lambda f: (ROOT / "static" / "js" / f).read_text(encoding="utf-8")
     pj, cj = js("placement.js"), js("common.js")
