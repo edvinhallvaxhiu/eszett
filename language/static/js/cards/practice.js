@@ -7,7 +7,7 @@ import { itemError, scoreLine, submitBar, keepOf, answersSaid, isAsleep, clip } 
 const TYPE_LABEL = { gap: "Fill the gap", choice: "Choose", order: "Put in order", transform: "Transform", translate: "Translate" };
 const rightAnswer = (it) => (it.type === "choice" ? it.options[it.answer] : (it.answers || [])[0] || "");
 
-/** 4-12 short items on one point; each is checked as it's answered, the card is finished once all are. */
+/** 3-12 short items on one point; each is checked as it's answered, the card is finished once all are. */
 function exercises(body, spec, ctx) {
   const items = spec.items;
   if (ctx.done) {

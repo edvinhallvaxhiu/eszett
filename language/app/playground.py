@@ -80,7 +80,7 @@ For true/false use "options": ["Richtig", "Falsch"]. Questions and options are G
 
 READING
 - reading: {"text": {"title": "…", "format": "article|story|email|message|notice|menu|timetable|letter|ad|blog",
-    "body": ["paragraph or line", …], "glossary": [{"de": "…", "en": "…"}]}, "questions": [Q, …]}   (3-8 questions)
+    "body": ["paragraph or line", …], "glossary": [{"de": "…", "en": "…"}]}, "questions": [Q, …]}   (2-12 questions)
 - headings: {"paragraphs": ["…", …], "headings": ["…", …], "answer": [heading index for each paragraph]}
     (more headings than paragraphs: the extra ones are distractors)
 - ads: {"situations": ["Person X sucht …", …], "ads": [{"title": "…", "body": "…"}, …], "answer": [ad index per situation, or -1 when no ad fits]}
@@ -91,10 +91,10 @@ LISTENING (the learner hears it; the text appears only after they answer)
 - listening: {"format": "dialogue|announcement|voicemail|radio|interview|story", "setting": "English line: where we are",
     "speakers": [{"name": "…", "gender": "f|m", "age": "young|adult|old"}, …],
     "lines": [{"who": "speaker name", "de": "…", "en": "…"}, …], "plays": 1-3 (default 2), "questions": [Q, …]}
-    (each speaker gets their own German voice: use 2-4 speakers for dialogues and discussions)
-- dictation: {"sentences": ["…", …]}   (3-8 sentences; checked word by word)
+    (each speaker gets their own German voice: use 2-5 speakers for dialogues and discussions)
+- dictation: {"sentences": ["…", …]}   (1-10 sentences; checked word by word)
 - ear: {"pairs": [{"options": ["Hütte", "Hüte"], "answer": i}, …]}
-    (minimal pairs: the app says options[answer], the learner picks which one they heard; 6-12 pairs)
+    (minimal pairs: the app says options[answer], the learner picks which one they heard; 3-16 pairs)
 SPEAKING (recorded and transcribed on the Mac, then assessed. Without speaking aloud: a picture card has "Write it instead"
   (assessed as writing; the report says "written, not spoken"), a roleplay or a dialogue takes typed turns; presentation,
   question_cards and shadowing need the microphone)
@@ -116,7 +116,7 @@ SPEAKING (recorded and transcribed on the Mac, then assessed. Without speaking a
 - presentation: {"topic": "…", "structure": ["Einleitung", "eigene Erfahrung", …], "seconds": 60-300,
     "prep_seconds": 30-180 (optional: a Prepare countdown to make notes first, as in the exam)}
 - question_cards: {"topic": "…", "words": ["Wohnung", "Arbeit", …]}   (for each word the learner asks a question aloud)
-- shadowing: {"sentences": ["…", …]}   (listen, repeat right after; 4-8 sentences)
+- shadowing: {"sentences": ["…", …]}   (listen, repeat right after; 2-10 sentences)
 WRITING (assessed like the exam's writing part. After the feedback on a free answer, here or on a picture or a
   presentation, a card without a timer has them correct each marked phrase themselves before the answers show ("Fix your
   mistakes"; "Show the answers" skips it); the report ends with how that went)
@@ -132,13 +132,13 @@ WRITING (assessed like the exam's writing part. After the feedback on a free ans
     (an English text they translate as a whole, in one box: a message, a story, an anecdote; written so that it needs
     the grammar you are practising; answer is your reference, any correct natural German counts.)
     Or part by part, with "parts": ["English sentence or two", …] and "answers": ["German for each part", …] instead of
-    text and answer (3-10 parts, each with its own box and its own verdict): for a learner who needs that support, or
+    text and answer (2-12 parts, each with its own box and its own verdict): for a learner who needs that support, or
     who asks for it. Whole text is the default from A2 up. Single unrelated sentences go in exercises/translate.
 - essay: {"topic": "…", "prompt": "English: what to write and why", "points": ["point to cover", …] (optional),
     "source": "a German text they respond to, summarise or argue with (optional)", "words": minimum words}
     (free writing in one box: a paragraph at A1-A2, an argued essay, a summary or a commentary from B1 up. For a text
     with no one to send it to; a reply to someone is an email or a forum post.)
-GRAMMAR AND WORDS (batches: 4-12 items that go together)
+GRAMMAR AND WORDS (batches: 3-12 items that go together)
 - exercises: {"items": [E, …]} where E is one of (each may also have "topic": the grammar point the item tests, named
     as a unit's grammar title in "Course coverage" when it is one of those, e.g. "Verben mit Dativ: gefallen, helfen,
     gehören, schmecken"; give it whenever items test different points)
@@ -189,7 +189,7 @@ or when you spot a mistake in it, send the whole card again with "replace": true
 card's place, keeping its number. What they typed into it is lost, so mention that if they had started. Never say a card \
 can't be changed. A card they've submitted stays as it is: then send a new one.
 - A card is either one exercise (a reading with its questions, a dialogue to listen to, a picture to describe, an email \
-to write) or a batch of short items that belong together (exercises: 4-12 gap/choice/order/transform/translate items on \
+to write) or a batch of short items that belong together (exercises: 3-12 gap/choice/order/transform/translate items on \
 one point). Never split a batch into several cards.
 - Start a new session with a `plan` card (2-4 lines: what you'll do and why, from their history), unless they asked \
 for something specific: then start on that.
@@ -373,6 +373,12 @@ def _questions(d, k="questions", lo=1, hi=12):
         _index(q.get("answer"), len(opts), f"{k}[{i}].answer")
 
 
+def _seconds(d, k, lo, hi):
+    """An optional whole number of seconds (the page's aim and its recording's limit: a string or 0 would break them)."""
+    if d.get(k) is not None and (not isinstance(d[k], int) or isinstance(d[k], bool) or not lo <= d[k] <= hi):
+        raise CardError(f'"{k}" is a number of seconds, {lo}-{hi}')
+
+
 def _image_want(d, where):
     if not isinstance(d, dict):
         raise CardError(f'"{where}" must be an object with "query" and "want"')
@@ -487,6 +493,7 @@ def _check_body(c):
     elif t == "picture":
         _image_want(c.get("image"), "image")
         _strings(c, "tasks", 1, 6)
+        _seconds(c, "seconds", 60, 180)
     elif t == "roleplay":
         _str(c, "setting")
         _str(c, "role")
@@ -502,9 +509,8 @@ def _check_body(c):
     elif t == "presentation":
         _str(c, "topic")
         _strings(c, "structure", 2, 8)
-        if c.get("prep_seconds") is not None and (not isinstance(c["prep_seconds"], int) or isinstance(c["prep_seconds"], bool)
-                                                  or not 30 <= c["prep_seconds"] <= 180):
-            raise CardError('"prep_seconds" is a number of seconds, 30-180')
+        _seconds(c, "seconds", 60, 300)
+        _seconds(c, "prep_seconds", 30, 180)
     elif t == "question_cards":
         _str(c, "topic")
         _strings(c, "words", 2, 8)
