@@ -62,6 +62,7 @@ import claude_json
 
 VERSION = 1
 PRODUCER = "language-hub/mind@1"
+TEACHER = "teacher:tandem"  # (a change Tandem's teacher made at the learner's word: the history's `by`, Memories names it)
 LEARNED = ("goal", "gap", "strength", "works", "doesnt", "preference")  # what an item can be about
 NOT_LEARNED = ("life", "interest")  # never captured from anywhere; in old data, only to be retired (settle)
 REASONS = ("resolved", "duplicate", "contradicted", "stale", "unsupported", "rejected", "irrelevant")
@@ -1185,8 +1186,10 @@ class Mind:
     def private(self, mid, on=True):
         return self._human(mid, "private", lambda data, x: x.update(private=bool(on)))
 
-    def add(self, type, text, **fields):
-        """Something the learner says about how they learn: stable and confirmed. A kind that isn't learnt is dropped."""
+    def add(self, type, text, via=None, **fields):
+        """Something the learner says about how they learn: stable and confirmed. A kind that isn't learnt is dropped.
+        via: who wrote it down for them (TEACHER: Tandem's teacher, which they asked): its history line, and the item's
+        `generated`, name it, so Memories shows who added it, with Undo; it is still their word (verified as theirs)."""
         type = KIND_OF.get(type, type)
         if type in NOT_LEARNED:
             return self.view()
@@ -1203,14 +1206,14 @@ class Mind:
                       and _norm_text(x["text"]) == _norm_text(text)), None)
             created = not x
             if created:
-                x = self._new(data, type, text, title=fields.get("title"), by=by, tags=fields.get("tags"),
+                x = self._new(data, type, text, title=fields.get("title"), by=via or by, tags=fields.get("tags"),
                               detail=_clip(fields.get("detail"), MAX_DETAIL))
-                self._log(data, "add", f"+{type} \"{x['title']}\" (from you)")
+                self._log(data, "add", f"+{type} \"{x['title']}\" (" + ("from you, by your teacher" if via else "from you") + ")")
             self._add_evidence(x, 1, fields.get("src") or "human", "human", "said so", 1.0, key=f"keep:{x['id']}")
             self._verify(data, x, by)
             self._touch(data, x, by)
             return x["id"], created
-        mid, created = self._mutate(fn, by, "add")
+        mid, created = self._mutate(fn, via or by, "add")
         # created: a new memory, not one that was there already (the chat's Undo may forget only the first kind)
         return {**self.view(), "id": mid, "created": created}
 
@@ -1248,6 +1251,24 @@ class Mind:
             self.forget(mid)
             return {"ok": True}
         raise ValueError('"op" is add, forget or evidence')
+
+    def retire(self, mid, by=None):
+        """A model's forget, which the learner asked for (Tandem's teacher: TEACHER): retired, not deleted, as "rejected"
+        (their word), with a history line by `by`, so Memories shows who took it out and Undo (or Restore) brings it
+        back. A goal or a pinned item is the learner's own to remove. -> the item's title."""
+        by = by or TEACHER
+
+        def fn(data):
+            x = self._get(data, mid)
+            if x["status"] == "deprecated" or x["type"] not in LEARNED:
+                raise LookupError("That memory is retired already (Memories lists it under Recently retired).")
+            if self.protected(x):
+                raise ValueError("That memory is a goal or pinned: only the learner removes it, on the Memories page.")
+            x.update(status="deprecated", reason="rejected")
+            self._touch(data, x, by)
+            self._log(data, "retire", f"retired \"{x['title']}\" (your teacher, as you asked)")
+            return x["title"]
+        return self._mutate(fn, by, "retire")
 
     def forget(self, mid, block=False):
         """Gone for good: the item and its evidence, any old question about it, and its text from the history (nothing to

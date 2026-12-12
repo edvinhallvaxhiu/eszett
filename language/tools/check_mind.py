@@ -1699,6 +1699,22 @@ def _run_page(tmp, fake):
     except ValueError:
         check(True, "restore refuses an item that isn't retired")
 
+    # The teacher's changes at the learner's word (mind.TEACHER): Memories names it in the history and on the chip (mind.js
+    # who, trust), run in node (review mind:5).
+    import subprocess
+    import mind
+    mj = (HERE.parent / "static" / "js" / "mind.js").read_text(encoding="utf-8")
+    cut = lambda head, end: mj[mj.index(head):mj.index(end, mj.index(head)) + len(end)]
+    js = (cut("const human = ", ";\n") + cut("export function trust(", "\n}\n").replace("export ", "") + cut("const who = ", "\n};\n")
+          + "console.log(JSON.stringify([who(%s), trust({verified: [{by: 'human:t'}], generated: {by: %s}})[1], trust({verified: [{by: 'human:t'}], generated: {by: 'human:t'}})[1]]));"
+          % (json.dumps(mind.TEACHER), json.dumps(mind.TEACHER)))
+    try:
+        got = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30).stdout)
+    except Exception as e:
+        got = repr(e)
+    check(got == ["Your teacher in Tandem", "From you, via your teacher", "From you"],
+          f"Memories: a change by Tandem's teacher is named so in an item's history, and a memory it added when asked says so ({got})")
+
     # Import: our own OKF bundle is evidence on the same ids (nothing new, retired stays retired); Claude-format files
     # and pasted text arrive as drafts; unknown keys go into extra; blocked text stays out.
     gone = m.apply_ops([{"op": "add", "type": "works", "text": "Dictations of short dialogues help a lot."}], None, "process:t")["ids"][0]

@@ -26,7 +26,8 @@ const TABS = [["known", "Current"], ["activity", "Activity"], ["retired", "Recen
 /* ---------- small pieces, shared with the Playground's compact list ---------- */
 const human = (x) => (x.verified || []).some((v) => String(v.by || "").startsWith("human:"));
 export function trust(x) {
-  if (human(x)) return ["confirmed", "From you", "ok", "You told Claude this or edited it"];
+  if (human(x)) return String(x.generated?.by || "").startsWith("teacher:") // (mind.py TEACHER: you asked your teacher to remember it)
+    ? ["confirmed", "From you, via your teacher", "ok", "You asked your teacher in Tandem to remember this"] : ["confirmed", "From you", "ok", "You told Claude this or edited it"];
   if ((x.verified || []).some((v) => String(v.by || "").startsWith("process:"))) return ["checked", "Checked by Claude", "accent", "Claude checked it against your records"];
   // Stable without your word: carried over from the old Playground memory, or backed by several of your records.
   if (x.status === "stable") return String(x.generated?.by || "").includes("migrate")
@@ -75,6 +76,7 @@ export const sourcesOf = (x) => [...new Set((x.evidence || []).slice().reverse()
 const who = (by) => {
   const b = String(by || "");
   if (b.startsWith("human:")) return "You";
+  if (b.startsWith("teacher:")) return "Your teacher in Tandem"; // (mind.py TEACHER: at your word, so Undo is yours)
   return { "process:ingest": "Claude, learning", "process:mind-lint": "Claude, tidying", "process:decay": "Daily recompute",
     "process:migrate-memory-json": "Carried over", "process:import": "Import" }[b] || (b.startsWith("process:") ? "Claude" : b || "—");
 };

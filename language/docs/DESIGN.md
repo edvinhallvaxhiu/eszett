@@ -679,7 +679,8 @@ The sidebar's **Tandem** (`#/de/tandem`): one endless conversation (thread `ag:<
 `language/app/agentic.py`) with a teacher who leads the learner through the course. The chat is the page, and whatever
 the teacher opens (the router's page area) shows beside it, in the right part of the main area
 (`static/js/teacher-mode.js`). The teacher acts only through tools (open a page, give, change or repeat a card of its
-own, mark sections done, change its plan, remember something in the Learner Mind, search its cards), served by an MCP
+own, mark sections done, change its plan, remember something in the Learner Mind (what it adds or takes out at
+the learner's word shows on Memories with Undo: it retires a memory, never deletes one), search its cards), served by an MCP
 shim (`language/app/tandem_tools.py`) that calls back into the app with a per-start secret; each call is applied at
 once on the server and answered in the same turn. Its own cards live in a hidden Playground session per day
 (`ag-YYYYMMDD`), indexed in `agentic/cards.md`. It hears "[App]" reports of what the learner finished; closing a page

@@ -1888,6 +1888,20 @@ def mind_more(tmp, A, fake):
     check(m and any(e.get("src") == "chat:ag:t" for e in items[m.group(1)]["evidence"]), "…credited to Tandem's conversation (chat:ag:t)")
     check(ag.tool("remember", {"asked": True, "type": "gap", "text": "Mixes up der and den"})["text"] == "Already remembered: Mixes up der and den",
           "…the same again: already remembered (nothing for Undo to take away)")
+    # (review mind:5, tandem-prompt-tools:5: Memories shows the teacher made it, with Undo; a forget retires, Undo brings it back)
+    hist = mind.history(m.group(1)) if m else []
+    check(m and items[m.group(1)]["generated"]["by"] == "teacher:tandem" and hist and hist[-1]["by"] == "teacher:tandem" and hist[-1]["before"] is None
+          and any(str(v.get("by")).startswith("human:") for v in items[m.group(1)]["verified"]),
+          "…its history line and its making are the teacher's (Memories: \"Your teacher in Tandem\", with Undo), still the learner's word")
+    r = ag.tool("remember", {"op": "forget", "id": m.group(1) if m else ""})
+    x = mind.item(m.group(1)) if m else {}
+    h = mind.history(m.group(1))[0] if m else {}
+    check(r["text"].startswith("Retired: ") and "can undo it" in r["text"] and x.get("status") == "deprecated" and x.get("reason") == "rejected"
+          and h.get("by") == "teacher:tandem" and h.get("op") == "retire" and h["before"]["status"] == "stable" and not h.get("redacted"),
+          f"the teacher's forget retires the memory, with a history line that is the teacher's, never deleting it ({r['text']})")
+    mind.undo(h.get("hid"))
+    check(mind.item(m.group(1))["status"] == "stable", "…and its Undo on Memories brings it back as it was")
+    check(ag.tool("remember", {"op": "forget", "id": "mnothing"})["isError"], "…a forget of no such memory is refused")
     check(ag.tool("remember", {"type": "works", "text": "Short cards"})["text"] == "Noted: Short cards", "a note: noted")
     de.post("action/remember", {"type": "goal", "text": "B1 by June"})
     x = next(x for x in mind.data()["items"] if x["text"] == "B1 by June")

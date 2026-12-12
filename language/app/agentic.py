@@ -5202,10 +5202,13 @@ class Agentic:
     def _t_remember(self, i):
         """The Learner Mind, called directly with this conversation as the source ("chat:ag:<profile>": the Memories page
         credits Tandem). An asked add names the new memory's id ("Remembered: … (m…)") for the teacher (a later forget
-        by id; the Memories page lists it too); a memory that was there already says so (nothing new to forget)."""
+        by id); a memory that was there already says so (nothing new to forget). The asked add and the forget are the
+        teacher's in Memories' history (mind.TEACHER), each with Undo there: a forget retires, never deletes (a model can
+        mishear "forget that"; only the learner deletes for good)."""
         op = i.get("op") or "add"
         if op == "add" and i.get("type") in ("life", "interest"):
             raise ValueError("Personal facts aren't remembered: only what helps teach them German.")
+        import mind as mind_mod
         mind, src = self.de.mind, "chat:" + self.thread()
         if mind.error:  # (as mind/note answered: the Memories page shows what's wrong with the store)
             raise RuntimeError(mind.error)
@@ -5214,15 +5217,18 @@ class Agentic:
             if not text or len(text) > 400:
                 raise ValueError('An add is one specific sentence in "text" (at most about 240 characters).')
             if i.get("asked"):
-                mid = self.de._remember({"type": i.get("type"), "text": text, "tags": i.get("tags")}, src=src).get("id")
+                mid = self.de._remember({"type": i.get("type"), "text": text, "tags": i.get("tags")}, src=src, via=mind_mod.TEACHER).get("id")
                 return f"Remembered: {text} ({mid})" if mid else f"Already remembered: {text}"
             mind.note({"op": "add", "type": i.get("type"), "text": text, "tags": i.get("tags") or []}, src=src)
             return f"Noted: {text}"
+        if op == "forget":
+            title = mind.retire(str(i.get("id") or ""), by=mind_mod.TEACHER)
+            return f"Retired: {title} (the learner sees in Memories that you took it out, and can undo it)"
         block = {"op": op, "id": i.get("id")}
         if op == "evidence":
             block.update(sign=i.get("sign"), note=_clean(i.get("note"), 300))
         mind.note(block, src=src)
-        return "Forgotten" if op == "forget" else "Evidence noted"
+        return "Evidence noted"
 
     def _day_items(self, s):
         """A container's cards and page cards together, newest (highest number) first."""
