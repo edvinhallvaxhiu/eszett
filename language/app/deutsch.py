@@ -5808,11 +5808,13 @@ READER_SYSTEM = ("You write graded German texts for a learner (comprehensible in
                  "German at exactly the stated level, mostly with words they know. A1: 80-150 words, very short "
                  "sentences, present tense. A2: 150-250 words. B1: 250-350. B2: 350-500, authentic style. C1: 450-650, demanding authentic style (essay, feature, commentary) with nuance and idiom. Split the "
                  "text into lines of one or two sentences, each with an English translation. For a dialogue, give each "
-                 "line a speaker. For a story or article, set p on each line that starts a new paragraph (paragraphs of "
+                 "line a speaker, and list the speakers with their gender (each is read in a voice of its own). For a story or article, set p on each line that starts a new paragraph (paragraphs of "
                  "2-5 lines, where a writer would break). glossary: the 6-12 words that are probably new, as they appear in the text, with the "
                  "dictionary form and meaning. questions: 4-5 comprehension questions, multiple choice, in German from A2.")
 READER_SCHEMA = {"type": "object", "required": ["title", "lines", "glossary", "questions"], "properties": {
     "title": {"type": "string"},
+    "speakers": {"type": "array", "description": "a dialogue: who speaks, for their voices", "items": {"type": "object", "required": ["name", "gender"],
+                 "properties": {"name": {"type": "string"}, "gender": {"type": "string", "enum": ["f", "m"]}}}},
     "lines": {"type": "array", "items": {"type": "object", "required": ["de", "en"], "properties": {
         "who": {"type": "string"}, "de": {"type": "string"}, "en": {"type": "string"},
         "p": {"type": "boolean", "description": "a story or article: this line starts a new paragraph"}}}},

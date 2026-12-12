@@ -2,7 +2,7 @@
 // the podcast course followed beside this one (its lessons ticked off, each with the units it goes with), and a
 // curated path through real German media, with logged time (input is most of the hours to C1).
 import { $, $$, esc, icon, ICONS, pageContext, toast, store, modal } from "/js/core.js";
-import { de, job, exercise, speak, prefetch, stopSpeaking, studyKind, linesHtml, sayBtn, deThread, LEVELS, ownKey, levelBand, hubTabs, fold, fmtDate, exerciseContext, addedText, fmtDuration, podRow, podTick, podCatchUp, answerOf, sittingDone, handInSpot, pageSecs, textSkill } from "./common.js";
+import { de, job, exercise, speak, prefetch, stopSpeaking, studyKind, linesHtml, sayBtn, deThread, LEVELS, ownKey, levelBand, hubTabs, fold, fmtDate, exerciseContext, addedText, fmtDuration, podRow, podTick, podCatchUp, answerOf, sittingDone, handInSpot, pageSecs, textSkill, castVoices, dialogueSpeakers } from "./common.js";
 import { wordPopup, followLine } from "./unit.js";
 
 const IDEAS = {
@@ -190,13 +190,18 @@ async function reader(view, id) {
   // being open: one left open in a window counted forever.)
   const lines = $$(".line", view);
   const reader = $(".reader", view), play = $("#play", view); // (the loop ends after an await: maybe while the page sleeps)
+  // A dialogue: a voice for each speaker, so it can be followed with the text hidden (cast again at each Play: Azure's
+  // status may have come since); a text with one speaker or none, the learner's own voice.
+  const speakers = dialogueSpeakers(r.lines, r.speakers);
+  let cast = castVoices(speakers);
+  const voiceOf = (ln) => { const v = cast.get(ln?.who) || {}; return { voice: v.voice, pitch: v.pitch }; };
   const playFrom = async (k) => {
-    playing = true; heard = true; play.innerHTML = `${ICONS.stop}Stop`;
+    playing = true; heard = true; cast = castVoices(speakers); play.innerHTML = `${ICONS.stop}Stop`;
     for (let i = k; i < r.lines.length && playing; i++) {
       lines.forEach((x) => x.classList.toggle("on", +x.dataset.i === i));
       followLine(reader, lines[i], revealed); // (within the text's own scroller only: the questions may share the page's)
-      if (r.lines[i + 1]) prefetch(r.lines[i + 1].de); // ready by the time it's its turn
-      await speak(r.lines[i].de);
+      if (r.lines[i + 1]) prefetch(r.lines[i + 1].de, voiceOf(r.lines[i + 1])); // ready by the time it's its turn
+      await speak(r.lines[i].de, voiceOf(r.lines[i]));
       if (playing) await new Promise((res) => setTimeout(res, 300));
     }
     playing = false; lines.forEach((x) => x.classList.remove("on")); play.innerHTML = `${ICONS.play}Play`;
@@ -217,7 +222,7 @@ async function reader(view, id) {
     if (!revealed) return;
     const w = e.target.closest(".w"), line = e.target.closest(".line");
     if (w) return wordPopup(w, r.lines[+line.dataset.i].de, null, `input:${r.id}`);
-    if (line) { playing = false; stopSpeaking(); speak(r.lines[+line.dataset.i].de); }
+    if (line) { playing = false; stopSpeaking(); speak(r.lines[+line.dataset.i].de, voiceOf(r.lines[+line.dataset.i])); }
   });
   $("#add-all")?.addEventListener("click", async (e) => {
     const b = e.currentTarget;

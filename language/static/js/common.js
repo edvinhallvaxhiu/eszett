@@ -469,6 +469,15 @@ export function castVoices(speakers) {
   }
   return out;
 }
+/** A dialogue's speakers for castVoices, in the order they first speak, when it has two or more ([]: one voice, the
+    learner's own): [{name, gender}] from the text's own list (a new Listen & read text has one), else guessed from the
+    name (a unit's texts give none): Frau, Oma, a woman's job (-erin, -istin…), a first name in -a or -e are women's. */
+const WOMAN = /^(frau|oma|mama|tante)\b|(erin|orin|istin|entin|ärztin)$|^(ayşe|aylin|selin|mei|ines|karin|doris|ruth|birgit|ingrid)\b|^(?!(luca|malte|uwe|ole)\b)[^\s.]+[ae](\s|$)/i;
+export function dialogueSpeakers(lines, given) {
+  const said = new Map((Array.isArray(given) ? given : []).filter((x) => x?.name).map((x) => [x.name, x.gender === "m" ? "m" : x.gender === "f" ? "f" : null]));
+  const names = [...new Set((lines || []).map((l) => l?.who).filter(Boolean))];
+  return names.length < 2 ? [] : names.map((name) => ({ name, gender: said.get(name) || (WOMAN.test(name.trim()) ? "f" : "m") }));
+}
 function castMac(speakers) {
   loadVoices();
   const pool = { f: voices.filter((v) => FEMALE.test(v.name)), m: voices.filter((v) => MALE.test(v.name)) };

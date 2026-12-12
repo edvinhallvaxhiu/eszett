@@ -6,7 +6,7 @@ again; minutes 0 (heard before) counts nothing; an unknown lesson is a 404; a un
 only, with the ones heard; another learner's ticks are their own; and the shared catalogue file is never written.
 The page's texts (node, common.js textSkill; input.js, unit.js read): a listening text shown before its last answer, or
 a unit's text seen with Listen only off, is Lesen evidence, Hören only when heard and hidden to the end; Listen only
-keeps the words from being looked up.
+keeps the words from being looked up; a dialogue is read with a voice per speaker (common.js dialogueSpeakers).
 
 Run: python3 language/tools/check_podcast.py
 """
@@ -80,6 +80,26 @@ def check_pages():
     cases = [{"shown": True, "heard": True}, {"shown": True, "heard": False}, {"shown": False, "heard": True}, {"shown": False, "heard": False}]
     run = subprocess.run([node, "-e", fn + f"console.log(JSON.stringify({json.dumps(cases)}.map(textSkill)))"], capture_output=True, text=True)
     check("textSkill: seen is Lesen, heard unseen is Hören, neither is nothing", run.stdout.strip() == '["lesen","lesen","hoeren",null]', run.stdout + run.stderr[:300])
+
+    # A dialogue read aloud: a voice per speaker (castVoices), its speakers from the text's own list or guessed by name
+    for name, src in (("input.js", inp), ("unit.js read", read)):
+        check(f"{name}: each line in its speaker's voice, the next one fetched in it too",
+              "cast = castVoices(speakers);" in src and "prefetch(" in src and "voiceOf(" in src[src.find("prefetch("):][:80]
+              and "].de, voiceOf(" in src and "dialogueSpeakers(" in src)
+    check("input.js: a new text's own speakers come first", "dialogueSpeakers(r.lines, r.speakers)" in inp)
+    if "export function dialogueSpeakers" not in c:
+        return check("common.js has dialogueSpeakers", False)
+    fn = c[c.index("const WOMAN = "):]
+    fn = fn[:fn.index("\n}\n") + 2].replace("export ", "")
+    lines = lambda *ws: [{"who": w, "de": "x"} for w in ws]
+    cases = [[lines("Tim", "Sofia", "Tim"), None], [lines("Frau Kaya", "Herr Demir"), None], [lines("Kellnerin", "Luca", "Malte", "Lea Hoffmann", "Dr. Lange", "Ayşe"), None],
+             [lines("Anna", "Kim"), [{"name": "Kim", "gender": "f"}, {"name": "Anna", "gender": "x"}]], [lines("Tim", "Tim"), None], [[{"de": "x"}], None]]
+    run = subprocess.run([node, "-e", fn + f"console.log(JSON.stringify({json.dumps(cases)}.map(([l, g]) => dialogueSpeakers(l, g).map((x) => x.name + ':' + x.gender))))"],
+                         capture_output=True, text=True)
+    want = [["Tim:m", "Sofia:f"], ["Frau Kaya:f", "Herr Demir:m"], ["Kellnerin:f", "Luca:m", "Malte:m", "Lea Hoffmann:f", "Dr. Lange:m", "Ayşe:f"],
+            ["Anna:f", "Kim:f"], [], []]
+    check("dialogueSpeakers: in order of speaking, the text's genders first, else by name; one speaker or none, the learner's own voice",
+          run.stdout.strip() == json.dumps(want, ensure_ascii=False, separators=(",", ":")), run.stdout + run.stderr[:300])
 
 
 def main():
