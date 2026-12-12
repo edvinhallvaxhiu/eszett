@@ -1062,13 +1062,15 @@ class Playground:
         elif skill and not again and isinstance(score, (int, float)):
             # A graded card at its level: well done shows that level, a weak result a bit below it. An easy card done well
             # shows nothing new (a warm-up below their level mustn't pull the estimate down). Only what the score has above
-            # guessing counts: picking from two options is half right by chance, so half right shows nothing.
+            # guessing counts: picking from two options is half right by chance, so half right shows nothing. "Done well"
+            # for the easy card is the raw score: 8 of 10 on Richtig/Falsch is only 0.6 above chance, yet a stronger
+            # learner's warm-up, not a sign they're weaker.
             from deutsch import LEVELS
             base = LEVELS.index(spec["level"]) + 1.5
             now_band = self.de.skill_bands(st).get(skill) or 0
             luck = _chance(spec)
             known = (score - luck) / (1 - luck)
-            if known > 0 and not (known >= 0.75 and base < now_band):
+            if known > 0 and not (score >= 0.75 and base < now_band):
                 self.de._evidence(st, skill, base * (1 if known >= 0.75 else 0.85 if known >= 0.5 else 0.7), src)
         # Each topic once per card, whether it came as a missed topic or an error's topic; filed under the point
         # Claude's assessment named for it, when it is one the learner's level offers (else the topic decides).

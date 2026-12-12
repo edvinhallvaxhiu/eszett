@@ -281,14 +281,14 @@ there meanwhile, and every other call is said on the reply's working line only w
 | `replace_card {card}` | Changes the card that is open now (same number; what was typed in it is lost). Refused when none is open. One an earlier day left open isn't changed there: it is set aside and this version is a card of today |
 | `repeat_card {ref}` | Sets an earlier card again, as a new card on today's canvas (its photos copied while their files exist), and opens it; a page card: its page opened again as a card of today |
 | `mark_done {unit, sections, undo?}` | Marks sections done, only those the app measures as ready (§7); `undo: true` takes the teacher's mark off the named ones. The result says a reminder this made due ("Now due: t…: …") |
-| `add_reminder` | A reminder: `text`, exactly one of `in_days` / `on` / `when`, optional `until` and `target` (§8). A text the learner removed in the last 30 days (`_was_removed`, as for the planner) is refused, saying so |
-| `update_reminder` | Changes a reminder, waiting or due: text, target, expiry or event; closes it (`status` done or dropped); or moves it (`in_days`, 0 = due now, or `on`), which brings a closed one back (an expired one without its old `until`; never one the learner removed). Closing and moving in one call is refused |
+| `add_reminder` | A reminder: `text`, exactly one of `in_days` / `on` / `when`, optional `until` and `target` (§8). A text the learner removed in the last 30 days (`_was_removed`, as for the planner) is refused, saying so, unless `asked: true` (the learner asked for it back themselves), which undoes their removal (`removed_by` goes from the old items) |
+| `update_reminder` | Changes a reminder, waiting or due: text, target, expiry or event; closes it (`status` done or dropped); or moves it (`in_days`, 0 = due now, or `on`), which brings a closed one back (an expired one without its old `until`; one the learner removed only with `asked: true`). A new text is checked as `add_reminder`'s. Closing and moving in one call is refused |
 | `list_reminders {status?, offset?, limit?}` | The whole timeline, one line each (open by default; or waiting, due, done, dropped, all), 40 at a time: the way past what `timeline` shows |
 | `list_tasks {status?, days?}` | The tasks of the last days (7 by default), open, done, deferred and dropped, with their ids |
-| `add_task` | Adds a task to today's list after the open ones; with `from` (a live reminder) it brings that reminder forward and takes its text and target when none is given. A text the learner removed is refused, as for `add_reminder` |
-| `update_task` | Changes one of today's tasks: text, why, target, or status (done, deferred, dropped, or open to reopen, never one the learner removed). A task from a reminder that is done closes the reminder too |
+| `add_task` | Adds a task to today's list after the open ones; with `from` (a live reminder) it brings that reminder forward and takes its text and target when none is given. A text the learner removed is refused, as for `add_reminder` (`asked: true` included) |
+| `update_task` | Changes one of today's tasks: text, why, target, or status (done, deferred, dropped, or open to reopen; one the learner removed only with `asked: true`). A new text is checked as `add_task`'s. A task from a reminder that is done closes the reminder too |
 | `write_notes {text}` | Rewrites the whole scratchpad (at most 2000 characters) |
-| `remember` | Changes the Learner Mind: `add` (a note for the maintainer; with `asked: true` a memory at once), `forget` (only when asked), `evidence`. Personal facts are refused. The source is the thread, `chat:ag:<profile>`. An asked add and a forget are the teacher's in the memory's history (`mind.TEACHER`: Memories says "Your teacher in Tandem", the asked one "From you, via your teacher"), each with Undo there; a forget retires the memory (`Mind.retire`, as "rejected"), never deletes it: a model can mishear "forget that", and only the learner deletes for good |
+| `remember` | Changes the Learner Mind: `add` (a note for the maintainer; with `asked: true` a memory at once), `forget` (only when asked), `evidence`. Personal facts are refused. The source is the thread, `chat:ag:<profile>`. An asked add and a forget are the teacher's in the memory's history (`mind.TEACHER`: Memories says "Your teacher in Tandem", the asked one "From you, via your teacher"), each with Undo there; a forget retires the memory (`Mind.retire`, as "rejected"), never deletes it: a model can mishear "forget that", and only the learner deletes for good. While it is retired its text is blocked, so the maintainer can't learn it again; Undo or Restore (Recently retired) unblocks it and brings it back as it was, a memory the learner had confirmed still confirmed |
 | `search_cards {query?, type?, since?, limit?}` | Every card it ever made and every page card, newest first, one line each with its ref (a page card's type is `page`, or its page's kind) |
 | `get_card {ref}` | One card in full: its items and answers, and how the learner did; a page card's page, who opened it, its submissions that day (or the texts written on it that day, which reported themselves: the Write page, a unit's Write step or Test out, `_texts_on`; or the tests that reported themselves on it that day, each as its report said it with its result's id: a Check's or Test out's card, the Prüfung's or one of its sets', a practice test's, `_tests_on`), the work on it not submitted yet (today's) and its section's state |
 | `get_unit {unit, step?}` | What one unit really has (§10a): without a step one line per step, in the page's order, with the section it counts for, its state and its address; with a step its parts in order, what each is, how far the learner got in it, its address and the ids of its results |
@@ -362,7 +362,8 @@ The Learner Mind's ingest of an `ag:` thread keeps only the text blocks of the t
 (the plan's among them) and what a Read returned never reach it. The one exception is `remember`, which comes in as a
 line "(already noted: …)" so the ingest doesn't apply it twice. The ingest reads the conversation in turn order, the
 "[App]" reports included, in chunks. `mind.brief` is given nothing from the plan. `AG_PROMPT` and `PLAN_SYSTEM` tell
-both writers that the learner can read the plan: write plainly and kindly, and respect a removal.
+both writers that the learner can read the plan: write plainly and kindly, and respect a removal (the teacher's tools
+bring one back only with `asked: true`, when the learner asks for it).
 
 ## 6. Cards
 
@@ -621,7 +622,8 @@ sections that come and go too, which are never hashed: they come first (`since_l
 `recent_chat`, which never come together) and `since_last_time` has a cap of its own (`SINCE_CAP`, 6000), so with
 `exam_mode`'s and a recap's they always fit. Past its cap the last lines of its longest lists aren't told: a line says
 how many come with the next message, which brings them first (`_since_fit`, `Coach._since_rest`, put back with the
-cursors when that message never reached the teacher).
+cursors when that message never reached the teacher). They are kept in the plan store (`since_rest`), since the cursor
+is already past them: a restart, or the other server answering next, still sends them.
 
 **Cursors.** `seen.ts` (with the section states then) moves forward at every learner message, after it was written to
 the process, and goes back when the turn ends before any answer (`on_turn_lost`, §3). Each server process also keeps its own cursor, the time and section states of its own last turn: when

@@ -1489,6 +1489,8 @@ def context(tmp, A, day):
     b1, _, sent1, _, _ = coach.context_block(page, "Unit", "", {}, "", session="s1")
     s1 = b1[b1.find("since last time:"):b1.find("\ncourse:")]
     coach.on_turn("ag:t", "user", "erst", None)
+    ag._coach = None  # (review2 F8: the app restarts before the next message; what didn't fit is kept in the store)
+    coach = ag.coach()
     ag._since = lambda st, data, held: {"where_they_stand": ["A1 unit 8 (a1-08): words ready"]}
     b2, _, _, _, _ = coach.context_block(page, "Unit", "", {}, "", session="s1")
     coach.on_turn("ag:t", "user", "zweit", None)
@@ -1501,7 +1503,11 @@ def context(tmp, A, day):
           f"a since_last_time past its cap: its first lines go, the rest named as coming with the next message ({len(s1)})")
     check(len(told) == 30 and "Mon 10:29" in b2 and not any(w[:15] in b1 and w[:15] in b2 for w in work)
           and "a1-08): words open" not in b1 + b2 and "a1-08): words ready" in b2 and "a1-07): words open" in b2 and "since_last_time" not in sent3,
-          f"…the next message brings them first, none twice, a unit's newer standing in place of its older; then nothing is left ({len(told)})")
+          f"…the next message brings them first, also after a restart, none twice, a unit's newer standing in place of its older; then nothing is left ({len(told)})")
+    ag._mutate(lambda d: d.__setitem__("since_rest", {"their_work": "a hand edit", "where_they_stand": ["A1 unit 3 (a1-03): words ready"]}))
+    check(coach._since_rest == {"where_they_stand": ["A1 unit 3 (a1-03): words ready"]},
+          f"…kept in the plan store, where a hand edit that isn't a list of lines is left out ({coach._since_rest})")
+    coach._since_rest = {}
     b, kind_off, _, _, _ = coach.context_block(None, "Unit", "", {}, "", session="s1")
     check("course" in b and kind_off == "full", "page context switched off: the server's sections still go")
 
@@ -1907,7 +1913,17 @@ def mind_more(tmp, A, fake):
           and h.get("by") == "teacher:tandem" and h.get("op") == "retire" and h["before"]["status"] == "stable" and not h.get("redacted"),
           f"the teacher's forget retires the memory, with a history line that is the teacher's, never deleting it ({r['text']})")
     mind.undo(h.get("hid"))
-    check(mind.item(m.group(1))["status"] == "stable", "…and its Undo on Memories brings it back as it was")
+    check(mind.item(m.group(1))["status"] == "stable" and not mind._blocked(mind.data(), "Mixes up der and den"),
+          "…and its Undo on Memories brings it back as it was, unblocked (review2 F5: the forget blocks it)")
+    # (review2 F5, F6) While it is forgotten the maintainer can't learn it again; Restore brings a confirmed one back confirmed.
+    ag.tool("remember", {"op": "forget", "id": m.group(1) if m else ""})
+    check(mind.propose([{"type": "gap", "text": "Mixes up der and den"}], "pg:q", "ingest") == []
+          and not any(x["text"] == "Mixes up der and den" and x["status"] != "deprecated" for x in mind.data()["items"]),
+          "…a memory the teacher forgot isn't learnt again by the maintainer while it is forgotten (blocked)")
+    mind.restore(m.group(1) if m else "")
+    x = mind.item(m.group(1)) if m else {}
+    check(x.get("status") == "stable" and not mind._blocked(mind.data(), "Mixes up der and den"),
+          f"…and Restore under Recently retired brings a memory the learner had confirmed back confirmed, unblocked ({x.get('status')})")
     check(ag.tool("remember", {"op": "forget", "id": "mnothing"})["isError"], "…a forget of no such memory is refused")
     check(ag.tool("remember", {"type": "works", "text": "Short cards"})["text"] == "Noted: Short cards", "a note: noted")
     de.post("action/remember", {"type": "goal", "text": "B1 by June"})
@@ -4893,6 +4909,26 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
           f"…the teacher can't reopen a task the learner removed, nor add it or a removed reminder again under the same words (tandem-prompt-tools:3) ({r['refused']})")
     check(bool(raises(lambda: de.post("ag/memory/remove", {"kind": "task", "id": t_mine}), ValueError, "closed already"))
           and bool(raises(lambda: de.post("ag/memory/remove", {"kind": "note", "id": "x"}), ValueError)), "…refuses a closed item and another kind")
+    # (review2 F4) Nor by rewriting another task or reminder into its words.
+    t_other = ag.tool("add_task", {"text": "Ten minutes of Review"})["text"].split("(")[-1].rstrip(")")
+    r1, r2 = ag.tool("update_task", {"id": t_other, "text": "A short card on sein"}), ag.tool("update_reminder", {"id": r_ev, "text": "Bring back greetings."})
+    check(r1["isError"] and r2["isError"] and "they don't want it back" in r1["text"] + r2["text"]
+          and next(t for t in ag.data()["tasks"] if t["id"] == t_other)["text"] == "Ten minutes of Review" and item(de, r_ev)["text"] == "Ask about the talk",
+          f"…nor rewrite another task or reminder into a removed one's words (update_task, update_reminder) ({r1['text']}; {r2['text']})")
+    # (review2 F3) When the learner asks for it back themselves, the teacher can: asked: true undoes their removal.
+    r1 = ag.tool("update_task", {"id": t_mine, "status": "open", "asked": True})
+    r2 = ag.tool("add_reminder", {"text": "Bring back greetings!", "in_days": 3, "asked": True})
+    t = next(t for t in ag.data()["tasks"] if t["id"] == t_mine)
+    check(not r1["isError"] and not r2["isError"] and t["status"] == "open" and "removed_by" not in t and "removed_by" not in item(de, r_wait)
+          and not ag._was_removed(ag.data(), "Bring back greetings") and not ag._was_removed(ag.data(), "A short card on sein"),
+          f"…but asked: true (they asked for it back) reopens the task and adds the reminder again, their removal undone ({r1['text']}; {r2['text']})")
+    de.post("ag/memory/remove", {"kind": "reminder", "id": r_ev})
+    r1 = ag.tool("update_reminder", {"id": r_ev, "in_days": 2})
+    r2 = ag.tool("update_reminder", {"id": r_ev, "in_days": 2, "asked": True})
+    check(r1["isError"] and "removed by the learner" in r1["text"] and not r2["isError"] and item(de, r_ev)["status"] == "waiting"
+          and "removed_by" not in item(de, r_ev), f"…and moving a reminder they removed brings it back only with asked: true ({r1['text']}; {r2['text']})")
+    check(all("asked" in next(x for x in A.TOOLS if x["name"] == n)["inputSchema"]["properties"]
+              for n in ("add_task", "update_task", "add_reminder", "update_reminder")), "…a flag of the four plan tools that add or bring back")
     for name, text in (("AG_PROMPT", A.AG_PROMPT), ("PLAN_SYSTEM", A.PLAN_SYSTEM)):
         check("never the learner or" not in text and "private plan" not in text and "Memories page" in text, f"{name}: the plan is no secret from the learner")
 

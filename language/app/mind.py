@@ -712,6 +712,8 @@ class Mind:
                     continue
                 hits = m.get("hits") or ([m["last"]] if m.get("last") else [])
                 ob["for"] += sum(0.5 ** (max(0, now - h) / hl) for h in hits)
+                # (a card's mistake adds a hit but no item evidence: its newest hit is a sign too, for GAP_QUIET)
+                ob["last_hit"] = max([ob.get("last_hit", 0)] + [h for h in hits if isinstance(h, (int, float))])
                 for ts, ok, *_ in m.get("tries") or []:  # (a newer try also names its point)
                     if now - ts <= 14 * 86400:
                         ob["right14" if ok else "wrong14"] += 1
@@ -782,8 +784,9 @@ class Mind:
 
     def recompute(self, by="process:decay"):
         """Objective evidence and confidence for every item, then: drafts that earned it become stable; a gap the
-        records show is fixed (confidence < 0.25, 5+ right and none wrong in 14 days; or no evidence for it in GAP_QUIET
-        days, none wrong in 14 and the app's records more against it than for it) is retired as resolved (with evidence
+        records show is fixed (confidence < 0.25, 5+ right and none wrong in 14 days; or no evidence for it and no mistake
+        on its topic in GAP_QUIET days, none wrong in 14 and the app's records more against it than for it, two right
+        answers or a mastered card at least) is retired as resolved (with evidence
         for a strength), unless the learner pinned it."""
         st, cards = self.de.state(), self.de.cards()
         later = self._later_level(st)
@@ -807,7 +810,10 @@ class Mind:
                 # (an evidence time that can't be read, from a hand edit or an import, isn't "long ago": not quiet then)
                 ev = [_ts(e.get("ts")) for e in x.get("evidence") or [] if e.get("sign", 1) > 0]
                 last = now if None in ev else max(ev, default=_ts(x.get("created")) or now)
-                quiet = now - last >= GAP_QUIET * 86400 and ob.get("against", 0) > ob.get("for", 0) and ob.get("wrong14", 0) == 0
+                last = max(last, ob.get("last_hit") or 0)
+                # (one right answer could be a guess, half the time on Richtig/Falsch: two, or a card mastered, are a record)
+                quiet = (now - last >= GAP_QUIET * 86400 and ob.get("against", 0) > ob.get("for", 0) and ob.get("against", 0) >= 0.8
+                         and ob.get("wrong14", 0) == 0)
                 if not (x["confidence"] < 0.25 and ob.get("right14", 0) >= 5 and ob.get("wrong14", 0) == 0) and not quiet:
                     continue
                 self._resolve(data, x, f"{ob['right14']} right and none wrong in 14 days" if ob.get("right14", 0) >= 5 and x["confidence"] < 0.25
@@ -1159,14 +1165,15 @@ class Mind:
 
     def restore(self, mid):
         """Recently retired → back: as it was before it was retired (stable if the learner had confirmed it, else a
-        draft), and off the blocked list if they had rejected it."""
+        draft), and off the blocked list if they had rejected it. Restoring is their word too, so a memory they had
+        confirmed comes back confirmed also after a retire they asked for (the teacher's forget: "rejected")."""
         def change(data, x):
             if x["status"] != "deprecated":
                 raise ValueError("That memory isn't retired.")
             h = _hash(x["text"])
             data["blocked"] = [b for b in data["blocked"] if b["hash"] != h]
             human = any(str(v.get("by", "")).startswith("human:") for v in x.get("verified") or [])
-            x.update(status="stable" if human and x.get("reason") != "rejected" else "draft", reason=None, superseded_by=None)
+            x.update(status="stable" if human else "draft", reason=None, superseded_by=None)
             self._log(data, "restore", f"\"{x['title']}\" is back")
         return self._human(mid, "restore", change)
 
@@ -1269,8 +1276,9 @@ class Mind:
 
     def retire(self, mid, by=None):
         """A model's forget, which the learner asked for (Tandem's teacher: TEACHER): retired, not deleted, as "rejected"
-        (their word), with a history line by `by`, so Memories shows who took it out and Undo (or Restore) brings it
-        back. A goal or a pinned item is the learner's own to remove. -> the item's title."""
+        (their word), and blocked, so the maintainer can't learn it again meanwhile; with a history line by `by`, so
+        Memories shows who took it out and Undo (or Restore) brings it back as it was, unblocked. A goal or a pinned item
+        is the learner's own to remove. -> the item's title."""
         by = by or TEACHER
 
         def fn(data):
@@ -1280,6 +1288,7 @@ class Mind:
             if self.protected(x):
                 raise ValueError("That memory is a goal or pinned: only the learner removes it, on the Memories page.")
             x.update(status="deprecated", reason="rejected")
+            self._block(data, x)
             self._touch(data, x, by)
             self._log(data, "retire", f"retired \"{x['title']}\" (your teacher, as you asked)")
             return x["title"]

@@ -451,6 +451,13 @@ def check_guessing(de):
     check([e["band"] for e in rec(ex, 0.5)] == [2.12], "typed items: the score counts whole (guessing gets nothing)")
     check(P._chance({"items": [{"type": "gap"}, {"type": "choice", "options": ["a", "b"]}]}) == 0.25 and P._chance({"sentences": ["x"]}) == 0,
           "…and a batch with choice items among them: chance is theirs only")
+    st = de.state()
+    st["evidence"] = [{"skill": "lesen", "band": 3.6, "src": "x", "ts": "2026-01-01T00:00:00"}] * 5
+    de.save(st)
+    rf = {"type": "reading", "level": "A2", "title": "rf", "questions": [{"prompt": "?", "options": ["Richtig", "Falsch"], "answer": 0}] * 10}
+    check(rec(rf, 0.8)[0]["band"] == 3.6, "an A2 reading card of Richtig/Falsch, eight of ten right, for a B1 reader: a warm-up done well, "
+          "no evidence (done well goes by the score, though it's only 0.6 above chance)")
+    check([e["band"] for e in rec(rf, 0.7)] == [1.75], "…seven of ten right on it (0.4 above chance): not done well, so it counts, well below its level")
 
 
 def check_listening():
