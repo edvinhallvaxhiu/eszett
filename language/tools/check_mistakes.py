@@ -2,7 +2,8 @@
 read-time resolver that files every mistake record under a point (a grammar point's id or a kind), and what reads it
 (Today, Progress and Grammar rank the same points; "Practise this" and "See it explained" go where they should), against
 a throwaway progress folder. Also: what Claude is offered and how its "point" is checked (an id it wasn't offered falls
-back to the topic), the exercises that know their own point, and that reading old records never rewrites them.
+back to the topic), the exercises that know their own point, that reading old records never rewrites them, that a
+Playground card done again books nothing, that a listening card books no topic, and that guessing is no evidence.
 
   python3 language/tools/check_mistakes.py
 """
@@ -353,6 +354,97 @@ def check_claude_paths(de, prog):
           "a Playground card files its errors under the points its assessment named, when they're valid")
 
 
+def check_repeats(de):
+    """A card done again (a repeat, a saved card tried again) is no evidence of their level: no skill estimate, an assessed
+    card's band included, and no topic booked as missed or got right. A card saved while open: its session's result is
+    its saved card's first try, so its first try from Saved is a repeat (and done from Saved first, the session's is)."""
+    pg = de.playground
+    st = de.state()
+    st["mistakes"], st["evidence"] = {}, []
+    de.save(st)
+    essay = {"spec": {"type": "essay", "level": "B1", "title": "e"}, "result": P._clean_result({"score": 0.8, "band": 3.2})}
+    pg._record(essay, "drill d1", again=True)
+    check(de.state()["evidence"] == [], "an assessed card done again: its band is no evidence")
+    pg._record(essay, "drill d1")
+    check([e["band"] for e in de.state()["evidence"]] == [3.2], "…done the first time, it is")
+    gaps = lambda r: {"spec": {"type": "gap_text", "level": "A1", "title": "g"}, "result": P._clean_result(r)}
+    pg._record(gaps({"score": 0.5, "missed_topics": ["Akkusativ"]}), "drill d2")
+    n = lambda t: (de.state()["mistakes"].get(t) or {}).get("n", 0)
+    tries = lambda t: len((de.state()["mistakes"].get(t) or {}).get("tries") or [])
+    check(n("Akkusativ") == 1, "(a missed topic is booked)")
+    pg._record(gaps({"score": 0.5, "missed_topics": ["Akkusativ", "Plural"], "right_topics": ["Akkusativ"]}), "drill d2", again=True)
+    pg._record(gaps({"score": 1, "right_topics": ["Akkusativ"]}), "drill d2", again=True)
+    check(n("Akkusativ") == 1 and tries("Akkusativ") == 1 and "Plural" not in de.state()["mistakes"],
+          "a card done again books no topic missed, nor one got right (remembered answers)")
+    ex = {"type": "exercises", "title": "x", "level": "A1", "intro": "Fill the gaps.", "items": [
+        {"type": "gap", "prompt": "Ich ___ Anna.", "answers": ["bin"]}, {"type": "gap", "prompt": "Du ___ Tom.", "answers": ["bist"]},
+        {"type": "gap", "prompt": "Er ___ hier.", "answers": ["ist"]}]}
+    sid = pg.new({})["id"]
+    pg.add_card(sid, dict(ex))
+    did = pg.save_drill({"sid": sid, "n": 1})["drill"]["id"]
+    pg.submit(sid, 1, {"score": 0.5, "summary": "x", "missed_topics": ["Plural"]})
+    drill = next(x for x in pg.drills()["items"] if x["id"] == did)
+    check([a["score"] for a in drill["attempts"]] == [0.5] and n("Plural") == 1,
+          "a card saved while open: done in its session, that is its saved card's first attempt, and booked")
+    pg.drill_attempt(did, {"score": 0, "missed_topics": ["Plural"]})
+    check(n("Plural") == 1, "…so its first try from Saved is a repeat: nothing booked")
+    pg.add_card(sid, dict(ex, title="y"))
+    did = pg.save_drill({"sid": sid, "n": 2})["drill"]["id"]
+    pg.drill_attempt(did, {"score": 0, "missed_topics": ["Plural"]})
+    check(n("Plural") == 2, "a card saved while open and tried from Saved first: that try is booked")
+    pg.submit(sid, 2, {"score": 0, "summary": "x", "missed_topics": ["Plural"]})
+    drill = next(x for x in pg.drills()["items"] if x["id"] == did)
+    check(n("Plural") == 2 and len(drill["attempts"]) == 1, "…then done in its session, that is the repeat (nothing booked, no attempt added)")
+    pg.add_card(sid, dict(ex, title="z"))
+    did = pg.save_drill({"sid": sid, "n": 3})["drill"]["id"]
+    pg.submit(sid, 3, {"score": 0, "summary": "x", "missed_topics": ["Plural"]})
+    d = pg.drills()
+    next(x for x in d["items"] if x["id"] == did)["attempts"] = []  # (saved open before the session's result was kept)
+    de._write(pg.dir / "drills.json", d)
+    pg.drill_attempt(did, {"score": 0, "missed_topics": ["Plural"]})
+    check(n("Plural") == 3, "a card saved open before that, done in its session: its first try from Saved is a repeat")
+    s = pg.session(sid)
+    s["cards"].append({**s["cards"][-1], "n": 4, "state": "open", "again": f"{sid}#1", "result": None, "drill": None})
+    pg._save(s)
+    did = pg.save_drill({"sid": sid, "n": 4})["drill"]["id"]
+    pg.submit(sid, 4, {"score": 0, "summary": "x", "missed_topics": ["Plural"]})
+    drill = next(x for x in pg.drills()["items"] if x["id"] == did)
+    check(n("Plural") == 3 and [a["score"] for a in drill["attempts"]] == [0],
+          "a repeat saved open and done in its session books nothing, and that is its saved card's first attempt")
+
+
+def check_guessing(de):
+    """A card picked from options isn't evidence of what guessing gives: only the score above chance counts (half right
+    on pairs of words shows nothing; a typed card's score counts whole)."""
+    pg = de.playground
+    st = de.state()
+    st["evidence"] = []
+    de.save(st)
+    ear = {"type": "ear", "level": "A2", "title": "e", "pairs": [{"options": ["Hütte", "Hüte"], "answer": 0}] * 6}
+    rec = lambda spec, score: (pg._record({"spec": spec, "result": P._clean_result({"score": score})}, "drill d9"), de.state()["evidence"][-1:])[1]
+    check(rec(ear, 0.5) == [] and rec(ear, 0.4) == [], "an ear card half right (pairs of words: chance) is no evidence")
+    check([e["band"] for e in rec(ear, 5 / 6)] == [2.12], "…five of six right counts as two of three beyond chance: a bit below its level")
+    st = de.state()
+    st["evidence"] = []
+    de.save(st)
+    q = {"prompt": "?", "options": ["a", "b", "c", "d"], "answer": 0}
+    check([e["band"] for e in rec({"type": "reading", "level": "A2", "title": "r", "questions": [q] * 4}, 0.75)] == [2.12],
+          "a reading card's four-option questions, three of four right: two of three beyond chance")
+    ex = {"type": "exercises", "level": "A2", "title": "x", "items": [{"type": "gap", "prompt": "Ich ___ da.", "answers": ["bin"]}] * 4}
+    check([e["band"] for e in rec(ex, 0.5)] == [2.12], "typed items: the score counts whole (guessing gets nothing)")
+    check(P._chance({"items": [{"type": "gap"}, {"type": "choice", "options": ["a", "b"]}]}) == 0.25 and P._chance({"sentences": ["x"]}) == 0,
+          "…and a batch with choice items among them: chance is theirs only")
+
+
+def check_listening():
+    """A missed listening question, dictation sentence or pair of words is hearing, not grammar: cards/listen.js sends
+    no missed topic (the card's focus tags were booked as weaknesses)."""
+    js = (HERE.parent / "static" / "js" / "cards" / "listen.js").read_text(encoding="utf-8")
+    check("missed_topics" not in js.replace("(no missed_topics", "") and "spec.focus" not in js,
+          "a listening, dictation or ear card books no topic as missed (its focus isn't a grammar weakness)")
+    check('itemError("", r.given, sents[i])' in js, "…a dictation sentence written wrong is still a review card, with no topic")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="check-mistakes-"))
     try:
@@ -363,6 +455,9 @@ def main():
         check_file()
         check_resolver(de, de.state())
         check_records(de, prog)
+        check_repeats(de)
+        check_listening()
+        check_guessing(de)
         check_claude_paths(de, prog)
         de.shutdown(stt=False)
     finally:

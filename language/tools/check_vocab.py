@@ -591,6 +591,28 @@ console.log(JSON.stringify(out));
           "15 words at a time unless they chose, 5 at least, on the page as on the server")
     check("first.get(w) === 1 ? 1 : rounds.missed(w) ? 3 : first.get(w)" in unit and "results.push({ de: w.de, grade:" in unit,
           "a word is saved once it is learned: missed the first time is Again; missed later is Good at most")
+    # The words card's answer (its form's submit, cut out and run): a miss is typed once correctly before going on, as
+    # in the Words step, and only the first answer to an asking counts.
+    a = card.index("form.onsubmit = (e) => {") + len("form.onsubmit = ")
+    handler = card[a:card.index("\n      };\n", a) + len("\n      }")]
+    test = code + r"""
+let answered = false, counted = false, lastAnswer = "", shown = 0;
+const rounds = [wordRounds([0], 3)], g = 0, i = 0, ask = rounds[0].next(), w = { de: "der Tisch", en: "table" }, groups = [[0]], total = 3;
+const el = () => ({ classList: { toggle() {} }, style: {}, textContent: "", focus() {} });
+const $ = () => el(), $$ = () => [], body = {}, form = {}, out = { innerHTML: "" }, inp = { value: "", readOnly: false, focus() {} };
+const check = (a, ans) => ({ ok: ans.includes(a) }), answersFor = (de) => [de], right = (k) => rounds[0].right(k), got = () => right(0);
+const show = () => { shown++; }, tell = () => {}, quiet = () => true, speak = () => {}, ICONS = { check: "", x: "" }, sayBtn = () => "", esc = (x) => x, how = "";
+const submit = eval("(" + HANDLER + ")"), ev = { preventDefault() {} }, steps = [];
+const step = (typed) => { inp.value = typed; submit(ev); steps.push([answered, inp.readOnly, inp.value, rounds[0].missed(0), rounds[0].right(0), shown, /Type it once correctly to move on/.test(out.innerHTML)]); };
+["der Tsch", "die Tisch", "der Tisch", ""].forEach(step);
+console.log(JSON.stringify(steps));
+""".replace("HANDLER", json.dumps(handler))
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    steps = json.loads(done.stdout) if done.returncode == 0 else done.stderr.strip()[:300]
+    check(steps == [[False, False, "", 1, 0, 0, True], [False, False, "", 1, 0, 0, True], [True, True, "der Tisch", 1, 0, 0, False], [True, True, "", 1, 0, 1, False]],
+          f"the words card: a miss shows the answer and is typed once correctly to move on; only the first answer counts ({steps})")
+    check("Type it once correctly to move on. It comes back in a later round." in card and "Type it once correctly to move on. It comes back in a later round." in unit,
+          "…in the Words step's words")
 
 
 def check_returns():

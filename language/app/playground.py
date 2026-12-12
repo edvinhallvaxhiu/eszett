@@ -80,7 +80,7 @@ For true/false use "options": ["Richtig", "Falsch"]. Questions and options are G
 
 READING
 - reading: {"text": {"title": "…", "format": "article|story|email|message|notice|menu|timetable|letter|ad|blog",
-    "body": ["paragraph or line", …], "glossary": [{"de": "…", "en": "…"}]}, "questions": [Q, …]}   (3-8 questions)
+    "body": ["paragraph or line", …], "glossary": [{"de": "…", "en": "…"}]}, "questions": [Q, …]}   (2-12 questions)
 - headings: {"paragraphs": ["…", …], "headings": ["…", …], "answer": [heading index for each paragraph]}
     (more headings than paragraphs: the extra ones are distractors)
 - ads: {"situations": ["Person X sucht …", …], "ads": [{"title": "…", "body": "…"}, …], "answer": [ad index per situation, or -1 when no ad fits]}
@@ -91,10 +91,10 @@ LISTENING (the learner hears it; the text appears only after they answer)
 - listening: {"format": "dialogue|announcement|voicemail|radio|interview|story", "setting": "English line: where we are",
     "speakers": [{"name": "…", "gender": "f|m", "age": "young|adult|old"}, …],
     "lines": [{"who": "speaker name", "de": "…", "en": "…"}, …], "plays": 1-3 (default 2), "questions": [Q, …]}
-    (each speaker gets their own German voice: use 2-4 speakers for dialogues and discussions)
-- dictation: {"sentences": ["…", …]}   (3-8 sentences; checked word by word)
+    (each speaker gets their own German voice: use 2-5 speakers for dialogues and discussions)
+- dictation: {"sentences": ["…", …]}   (1-10 sentences; checked word by word)
 - ear: {"pairs": [{"options": ["Hütte", "Hüte"], "answer": i}, …]}
-    (minimal pairs: the app says options[answer], the learner picks which one they heard; 6-12 pairs)
+    (minimal pairs: the app says options[answer], the learner picks which one they heard; 3-16 pairs)
 SPEAKING (recorded and transcribed on the Mac, then assessed. Without speaking aloud: a picture card has "Write it instead"
   (assessed as writing; the report says "written, not spoken"), a roleplay or a dialogue takes typed turns; presentation,
   question_cards and shadowing need the microphone)
@@ -116,7 +116,7 @@ SPEAKING (recorded and transcribed on the Mac, then assessed. Without speaking a
 - presentation: {"topic": "…", "structure": ["Einleitung", "eigene Erfahrung", …], "seconds": 60-300,
     "prep_seconds": 30-180 (optional: a Prepare countdown to make notes first, as in the exam)}
 - question_cards: {"topic": "…", "words": ["Wohnung", "Arbeit", …]}   (for each word the learner asks a question aloud)
-- shadowing: {"sentences": ["…", …]}   (listen, repeat right after; 4-8 sentences)
+- shadowing: {"sentences": ["…", …]}   (listen, repeat right after; 2-10 sentences)
 WRITING (assessed like the exam's writing part. After the feedback on a free answer, here or on a picture or a
   presentation, a card without a timer has them correct each marked phrase themselves before the answers show ("Fix your
   mistakes"; "Show the answers" skips it); the report ends with how that went)
@@ -132,13 +132,13 @@ WRITING (assessed like the exam's writing part. After the feedback on a free ans
     (an English text they translate as a whole, in one box: a message, a story, an anecdote; written so that it needs
     the grammar you are practising; answer is your reference, any correct natural German counts.)
     Or part by part, with "parts": ["English sentence or two", …] and "answers": ["German for each part", …] instead of
-    text and answer (3-10 parts, each with its own box and its own verdict): for a learner who needs that support, or
+    text and answer (2-12 parts, each with its own box and its own verdict): for a learner who needs that support, or
     who asks for it. Whole text is the default from A2 up. Single unrelated sentences go in exercises/translate.
 - essay: {"topic": "…", "prompt": "English: what to write and why", "points": ["point to cover", …] (optional),
     "source": "a German text they respond to, summarise or argue with (optional)", "words": minimum words}
     (free writing in one box: a paragraph at A1-A2, an argued essay, a summary or a commentary from B1 up. For a text
     with no one to send it to; a reply to someone is an email or a forum post.)
-GRAMMAR AND WORDS (batches: 4-12 items that go together)
+GRAMMAR AND WORDS (batches: 3-12 items that go together)
 - exercises: {"items": [E, …]} where E is one of (each may also have "topic": the grammar point the item tests, named
     as a unit's grammar title in "Course coverage" when it is one of those, e.g. "Verben mit Dativ: gefallen, helfen,
     gehören, schmecken"; give it whenever items test different points)
@@ -150,7 +150,7 @@ GRAMMAR AND WORDS (batches: 4-12 items that go together)
     (articles, conjugation, prepositions, word order, error spotting ("Korrigieren Sie: …" as transform) all fit these)
 - lesson: {"body": "Markdown: the rule in plain words, a small table, the pitfall", "examples": [{"de": "…", "en": "…"}, …]}
     (not graded: the learner reads it and goes on; put the practice in the next card)
-- words: {"words": [{"de": "der Tisch", "en": "table", "ex": "example sentence"}, …]}   (new words, from any topic: they meet them one at a time, type each from its English until each was right 3 times (a miss takes one back), then tick which go into their review cards)
+- words: {"words": [{"de": "der Tisch", "en": "table", "ex": "example sentence"}, …]}   (new words, from any topic: they meet them one at a time, type each from its English until each was right 3 times (a miss takes one back and is typed again correctly), then tick which go into their review cards)
 STEERING THE SESSION
 - plan: {"body": "Markdown: today's plan and why (what you noticed in their history)"}
 - choice: {"question": "…", "options": [{"label": "…", "detail": "…"}, …]}   (the learner picks what comes next)
@@ -189,7 +189,7 @@ or when you spot a mistake in it, send the whole card again with "replace": true
 card's place, keeping its number. What they typed into it is lost, so mention that if they had started. Never say a card \
 can't be changed. A card they've submitted stays as it is: then send a new one.
 - A card is either one exercise (a reading with its questions, a dialogue to listen to, a picture to describe, an email \
-to write) or a batch of short items that belong together (exercises: 4-12 gap/choice/order/transform/translate items on \
+to write) or a batch of short items that belong together (exercises: 3-12 gap/choice/order/transform/translate items on \
 one point). Never split a batch into several cards.
 - Start a new session with a `plan` card (2-4 lines: what you'll do and why, from their history), unless they asked \
 for something specific: then start on that.
@@ -373,6 +373,15 @@ def _questions(d, k="questions", lo=1, hi=12):
         _index(q.get("answer"), len(opts), f"{k}[{i}].answer")
 
 
+SECONDS = {"picture": (60, 180), "presentation": (60, 300)}  # (a card's "seconds", as the catalog gives them)
+
+
+def _seconds(d, k, lo, hi):
+    """An optional whole number of seconds (the page's aim and its recording's limit: a string or 0 would break them)."""
+    if d.get(k) is not None and (not isinstance(d[k], int) or isinstance(d[k], bool) or not lo <= d[k] <= hi):
+        raise CardError(f'"{k}" is a number of seconds, {lo}-{hi}')
+
+
 def _image_want(d, where):
     if not isinstance(d, dict):
         raise CardError(f'"{where}" must be an object with "query" and "want"')
@@ -487,6 +496,7 @@ def _check_body(c):
     elif t == "picture":
         _image_want(c.get("image"), "image")
         _strings(c, "tasks", 1, 6)
+        _seconds(c, "seconds", *SECONDS["picture"])
     elif t == "roleplay":
         _str(c, "setting")
         _str(c, "role")
@@ -502,9 +512,8 @@ def _check_body(c):
     elif t == "presentation":
         _str(c, "topic")
         _strings(c, "structure", 2, 8)
-        if c.get("prep_seconds") is not None and (not isinstance(c["prep_seconds"], int) or isinstance(c["prep_seconds"], bool)
-                                                  or not 30 <= c["prep_seconds"] <= 180):
-            raise CardError('"prep_seconds" is a number of seconds, 30-180')
+        _seconds(c, "seconds", *SECONDS["presentation"])
+        _seconds(c, "prep_seconds", 30, 180)
     elif t == "question_cards":
         _str(c, "topic")
         _strings(c, "words", 2, 8)
@@ -573,6 +582,14 @@ def _check_body(c):
         for i, m in enumerate(_list(c, "memories", 0, 12, required=False)):
             if not isinstance(m, dict) or not m.get("text") or m.get("kind") not in MEMORY_KINDS:
                 raise CardError(f'memories[{i}] needs "text" and a "kind" ({", ".join(MEMORY_KINDS)})')
+
+
+def _chance(spec):
+    """What guessing scores on a card, 0-1: the mean, over its items, of 1 / the options an item offers (a question, a
+    gap, an ear pair, an exercise's choice item); an item typed or written offers none, so guessing gets it nothing."""
+    items = [x for x in spec.get("questions") or spec.get("gaps") or spec.get("pairs") or spec.get("items") or [] if isinstance(x, dict)]
+    odds = [1 / len(x["options"]) if isinstance(x.get("options"), list) and len(x["options"]) > 1 else 0 for x in items]
+    return sum(odds) / len(odds) if odds else 0
 
 
 def check_card(spec):
@@ -867,6 +884,12 @@ class Playground:
             except ValueError as e:
                 raise CardError(f"the block isn't valid JSON ({e})")
         replace = isinstance(spec, dict) and spec.pop("replace", False) is True
+        # A stored card done again, from before its seconds were checked: an odd one goes (the page's default stands).
+        if again and isinstance(spec, dict) and spec.get("type") in SECONDS:
+            try:
+                _seconds(spec, "seconds", *SECONDS[spec["type"]])
+            except CardError:
+                spec.pop("seconds")
         spec = check_card(spec)
         if is_container(sid) and spec["type"] in META:  # (no clock, no minutes, no wrap: the teacher steers in the chat)
             raise CardError(f"a {spec['type']} card has no place here: in Tandem you steer in the chat, so say it there")
@@ -988,8 +1011,9 @@ class Playground:
                     s["active"] = round((s.get("active") or 0) + min(float(mins), 90) * 60, 1)
             card["state"] = "done"
             card["done_at"] = _now()
-            # (a card done again may be remembered: no evidence of their level, as a drill done again)
-            self._record(card, f"playground {sid} #{n}", again=bool(card.get("again")))
+            # (a card done again may be remembered: no evidence of their level, as a drill done again; so is one saved
+            # while open and done from Saved first; asked first, so a repeat saved open gets its first attempt too)
+            self._record(card, f"playground {sid} #{n}", again=self._saved_tried(sid, card) or bool(card.get("again")))
             if card["spec"]["type"] == "wrap":
                 s["status"] = "ended"
             self._save(s)
@@ -999,10 +1023,29 @@ class Playground:
         self._indexed(sid)
         return {"card": card}
 
+    def _saved_tried(self, sid, card):
+        """Card (just done) was saved while open: its result becomes its drill's first attempt, as save_drill makes a
+        done card's, so its first try from Saved is a repeat. True when it was tried from Saved first: then this is the
+        card done again. (lock held)"""
+        try:  # (Saved's file unreadable: the card is still taken, as a first try)
+            d = card.get("drill") and self.drills()
+        except RuntimeError:
+            return False
+        drill = d and next((x for x in d["items"] if x["id"] == card["drill"] and (x.get("from") or {}).get("sid") == sid
+                            and x["from"].get("n") == card["n"]), None)
+        if not drill:
+            return False
+        if drill["attempts"]:
+            return True
+        if isinstance(card["result"].get("score"), (int, float)):
+            drill["attempts"].append({"ts": card.get("done_at"), "score": card["result"]["score"]})
+            self.de._write(self.dir / "drills.json", d)
+        return False
+
     def _record(self, card, src, again=False):
         """What a finished card shows about the learner: a skill estimate, the topics they missed (and, for topics they
-        have missed before, the ones they got right), mistake cards. again: a drill done before, whose answers they may
-        remember, so it's no evidence of their level."""
+        have missed before, the ones they got right), mistake cards. again: a card done before, whose answers they may
+        remember, so it's no evidence of their level: only its mistake cards are kept."""
         r, spec = card["result"], card["spec"]
         score = r.get("score")
         if spec["type"] in ("roleplay", "dialogue"):  # its debrief (deutsch._do_debrief) already kept the evidence, mistakes and cards
@@ -1012,16 +1055,21 @@ class Playground:
         skill = SKILL_OF.get(spec["type"])
         if skill == "sprechen" and (r.get("answers") or {}).get("written"):  # (described in writing: it shows their writing)
             skill = "schreiben"
-        if skill and isinstance(r.get("band"), (int, float)) and r["band"] > 0:
+        # (a card done again: its model answer, corrections and right answers were seen, so no estimate from it, an
+        # assessed one's band included, and below no topic missed or got right)
+        if skill and not again and isinstance(r.get("band"), (int, float)) and r["band"] > 0:
             self.de._evidence(st, skill, float(r["band"]), src)
-        elif skill and isinstance(score, (int, float)) and not again:
+        elif skill and not again and isinstance(score, (int, float)):
             # A graded card at its level: well done shows that level, a weak result a bit below it. An easy card done well
-            # shows nothing new (a warm-up below their level mustn't pull the estimate down).
+            # shows nothing new (a warm-up below their level mustn't pull the estimate down). Only what the score has above
+            # guessing counts: picking from two options is half right by chance, so half right shows nothing.
             from deutsch import LEVELS
             base = LEVELS.index(spec["level"]) + 1.5
             now_band = self.de.skill_bands(st).get(skill) or 0
-            if not (score >= 0.75 and base < now_band):
-                self.de._evidence(st, skill, base * (1 if score >= 0.75 else 0.85 if score >= 0.5 else 0.7), src)
+            luck = _chance(spec)
+            known = (score - luck) / (1 - luck)
+            if known > 0 and not (known >= 0.75 and base < now_band):
+                self.de._evidence(st, skill, base * (1 if known >= 0.75 else 0.85 if known >= 0.5 else 0.7), src)
         # Each topic once per card, whether it came as a missed topic or an error's topic; filed under the point
         # Claude's assessment named for it, when it is one the learner's level offers (else the topic decides).
         ids = self.de.point_ids(st)
@@ -1033,10 +1081,10 @@ class Playground:
                 point.setdefault(e["topic"], e["point"])
             if e.get("topic") and e.get("level"):
                 level.setdefault(e["topic"], e["level"])
-        wrong = list(dict.fromkeys([e["topic"] for e in r.get("errors") or [] if e.get("topic")] + list(r.get("missed_topics") or [])))
+        wrong = [] if again else list(dict.fromkeys([e["topic"] for e in r.get("errors") or [] if e.get("topic")] + list(r.get("missed_topics") or [])))
         for topic in wrong:  # (a later level's than theirs: counted apart, not a weakness: _mistake's free)
             self.de._mistake(st, topic, point=point.get(topic), level=level.get(topic), free=True)
-        for topic in dict.fromkeys(t for t in r.get("right_topics") or [] if t not in wrong):
+        for topic in dict.fromkeys(t for t in ([] if again else r.get("right_topics") or []) if t not in wrong):
             self.de._mistake(st, topic, ok=True)
         self.de.save(st)
         if r.get("errors") and st["settings"]["auto_cards"]:
@@ -1364,7 +1412,7 @@ class Playground:
             drill = {"id": did, "spec": spec, "type": spec["type"], "skill": skill, "category": CATEGORY.get(skill, "grammar"),
                      "level": spec["level"], "title": spec.get("title"), "focus": spec.get("focus") or [],
                      "saved": _now(), "attempts": [], "from": {"sid": req["sid"], "n": req["n"], "rev": card.get("rev") or 0} if req.get("sid") else None}
-            # The session's own result is the first attempt.
+            # The session's own result is the first attempt (a card saved open gets it when it's done: _saved_tried).
             if req.get("sid") and card.get("state") == "done" and isinstance((card.get("result") or {}).get("score"), (int, float)):
                 drill["attempts"].append({"ts": card.get("done_at"), "score": card["result"]["score"]})
             d["items"].insert(0, drill)
@@ -1407,7 +1455,16 @@ class Playground:
             drill["attempts"] = drill["attempts"][-30:]
             drill["last"] = result
             self.de._write(self.dir / "drills.json", d)
-            self._record({"spec": drill["spec"], "result": result}, f"drill {did}", again=len(drill["attempts"]) > 1)
+            # (a first try is a repeat too when its session card is done: one saved open before _saved_tried, or with no
+            # score to keep as an attempt)
+            src, card = drill.get("from") or {}, None
+            if len(drill["attempts"]) == 1 and src.get("sid"):
+                try:
+                    card = next((c for c in self.session(src["sid"])["cards"] if c["n"] == src.get("n")), None)
+                except (LookupError, RuntimeError):
+                    pass
+            again = len(drill["attempts"]) > 1 or bool(card and card.get("drill") == did and card.get("state") == "done")
+            self._record({"spec": drill["spec"], "result": result}, f"drill {did}", again=again)
         return {"drill": drill}
 
     # -- the teacher -------------------------------------------------------------

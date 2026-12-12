@@ -7,7 +7,7 @@ import { itemError, scoreLine, submitBar, keepOf, answersSaid, isAsleep, clip } 
 const TYPE_LABEL = { gap: "Fill the gap", choice: "Choose", order: "Put in order", transform: "Transform", translate: "Translate" };
 const rightAnswer = (it) => (it.type === "choice" ? it.options[it.answer] : (it.answers || [])[0] || "");
 
-/** 4-12 short items on one point; each is checked as it's answered, the card is finished once all are. */
+/** 3-12 short items on one point; each is checked as it's answered, the card is finished once all are. */
 function exercises(body, spec, ctx) {
   const items = spec.items;
   if (ctx.done) {
@@ -83,7 +83,7 @@ function lesson(body, spec, ctx) {
 /** New words, learnt on the card as a unit's Words step teaches its own (common.js wordRounds). A group of them
     (their setting at most, wordGroupSize; a longer list goes group by group) is met one word at a time, with its English, an example and
     its sound; then each is typed from its English, in rounds, until every one has been right WORD_RIGHT times (a miss
-    takes one back). Then they choose which go into their review cards. The practice can be stopped early, and gives no
+    takes one back, and is typed once correctly before going on, as in a unit's Words step). Then they choose which go into their review cards. The practice can be stopped early, and gives no
     score: words typed minutes after they were read say little about knowing them. How it went (the words missed,
     whether it was finished) goes in the card's result and report. */
 function words(body, spec, ctx) {
@@ -157,26 +157,36 @@ function words(body, spec, ctx) {
             placeholder="${/^(der|die|das)\s/i.test(w.de) ? "With der, die or das" : "In German"}"><button type="submit" class="btn primary">Check</button></form>
         <div class="pg-wp-out" aria-live="polite"></div></div>`;
       const form = $(".pg-wp-form", body), inp = $("input", form), out = $(".pg-wp-out", body);
-      const how = `Practising: each word typed from its English until right ${WORD_RIGHT} times (a miss takes one back; a noun needs its article).`;
+      const how = `Practising: each word typed from its English until right ${WORD_RIGHT} times (a miss takes one back and is typed once correctly; a noun needs its article).`;
       tell(`${how} Asked now: "${w.en}" (the answer isn't yours to give).`);
-      let answered = false;
+      let answered = false, counted = false;
       $(".pg-wp-skip", body).onclick = choose;
       form.onsubmit = (e) => {
         e.preventDefault();
         if (answered) return show();
-        answered = true;
         const r = check(inp.value.trim(), answersFor(w.de));
-        rounds[g].answer(i, r.ok, ask.counts);
-        lastAnswer = `for "${w.en}" they typed "${inp.value.trim().slice(0, 80) || "nothing"}", which the card marked ${r.ok ? "right" : `wrong (its answer: ${w.de})`}`;
+        if (!counted) { // (the first answer to this asking counts; after a miss, typing it correctly only moves on: unit.js learnSession)
+          counted = true;
+          rounds[g].answer(i, r.ok, ask.counts);
+          lastAnswer = `for "${w.en}" they typed "${inp.value.trim().slice(0, 80) || "nothing"}", which the card marked ${r.ok ? "right" : `wrong (its answer: ${w.de})`}`;
+          $$(".wr-dots i", body).forEach((d, n) => d.classList.toggle("on", n < right(i)));
+          $(".eyebrow", body).textContent = `In German · ${got()} of ${total} right`; // (the count and the bar with this answer in them)
+          $(".wr-bar i", body).style.width = `${Math.round((got() / total) * 100)}%`;
+        }
+        out.innerHTML = `<div class="pg-wp-right ${r.ok ? "ok-text" : "bad-text"}">${r.ok ? ICONS.check : ICONS.x}${sayBtn(w.de)}<b class="de-text">${esc(w.de)}</b></div>
+          ${r.ok ? (r.note ? `<div class="muted small">${r.note}</div>` : "") : `<div class="muted small">${r.note ? r.note + " " : ""}Type it once correctly to move on. It comes back in a later round.</div>`}${
+          w.ex ? `<div class="de-text small pg-wp-ex">${esc(w.ex)}</div>` : ""}`;
+        if (!quiet()) speak(w.de);
+        if (!r.ok) { // (its answer on screen, typed again before going on)
+          tell(`${how} Missed "${w.en}": its answer is on screen, and they type it once correctly to move on.`);
+          inp.value = "";
+          if (!quiet()) inp.focus({ preventScroll: true });
+          return;
+        }
+        answered = true;
         tell(`${how} The answer to "${w.en}" is on screen now.`);
         inp.readOnly = true;
-        out.innerHTML = `<div class="pg-wp-right ${r.ok ? "ok-text" : "bad-text"}">${r.ok ? ICONS.check : ICONS.x}${sayBtn(w.de)}<b class="de-text">${esc(w.de)}</b></div>
-          ${r.ok && r.note ? `<div class="muted small">${r.note}</div>` : ""}${w.ex ? `<div class="de-text small pg-wp-ex">${esc(w.ex)}</div>` : ""}`;
-        $$(".wr-dots i", body).forEach((d, n) => d.classList.toggle("on", n < right(i)));
-        $(".eyebrow", body).textContent = `In German · ${got()} of ${total} right`; // (the count and the bar with this answer in them)
-        $(".wr-bar i", body).style.width = `${Math.round((got() / total) * 100)}%`;
         $("button", form).textContent = rounds[g].open().length ? "Next" : g + 1 < groups.length ? "Next words" : "Done";
-        if (!quiet()) speak(w.de);
         $("button", form).focus({ preventScroll: true });
       };
       if (!quiet()) inp.focus({ preventScroll: true });

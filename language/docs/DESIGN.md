@@ -338,7 +338,8 @@ marks it `"ahead": true`, and Today counts it as a review card answered, once.
   at 0 (the server takes 0 to 100) new words are off, and Today and the unit say it's the learner's setting.
 - *How a word is learnt.* In a unit's Words step, a word bank pack and the teacher's words card alike (`common.js
   wordRounds`): up to 15 words (the setting `word_group`, "New words at a time": 5 at least; a longer batch goes in even groups) are met one at a time (heard, with an example), then each is typed from its English in
-  shuffled rounds until it has been right 3 times. A miss takes one right answer back and never resets the count; the
+  shuffled rounds until it has been right 3 times. A miss takes one right answer back, never resets the count and is
+  typed once correctly before going on (only the first answer to an asking counts); the
   same word never comes twice running, and when one word is left a learnt one is asked in between, so its last answer
   is recalled and not copied. A word is saved once it gets there. Its first answer sets its first review: missed is
   Again; right, quick and never missed after is Easy; else Good.
@@ -677,8 +678,18 @@ it remembers from earlier sessions.
   teacher's proposals on the wrap-up card: only what helps teach German (recurring errors, strengths, what works and
   doesn't, how they want to be taught, language goals), never personal facts. Nothing waits for the learner; they may
   edit, pin or forget anything in Memories. Every new session's teacher gets it.
+- **What a card books.** A graded card is evidence for its skill at its level: well done shows that level, a weak
+  result a bit below it, an easy card done well nothing. Only the part of its score above what guessing gives counts
+  (`playground.py _chance`: an item picked from two options is half right by chance, so half right shows nothing; a
+  typed item can't be guessed); an assessed card's band counts as it is. The topics a card books as missed (or got
+  right) are its items' own (a gap's, an exercise's, an error's; a grammar batch's or gap text's item without one
+  takes the card's first focus tag), never a hearing card's: a listening question, a dictation sentence or a pair of
+  words heard wrong is hearing, not a grammar weakness (a sentence written wrong still becomes a review card).
 - **Drills.** Any card can be saved (bookmark in its corner) and done again from Drills, filtered by skill and level;
-  each attempt is kept and counts as evidence.
+  each attempt is kept, but only a card's first try is evidence of their level (a skill estimate, the topics missed
+  or got right): one done again may be remembered. A card saved while still open has its session's result as its
+  first attempt once it's done there (or, tried from Saved first, that try is its first); one saved open before that
+  rule has no such attempt, but its session card is done, so its first try from Saved is a repeat too.
 
 ## 9c. Tandem
 

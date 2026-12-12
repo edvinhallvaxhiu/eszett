@@ -7262,7 +7262,7 @@ def playground_cards_area(tmp, A, day):
     sp = ag.coach().system_prompt()
     check(all(x in sp for x in ('not on exercises, dialogue, lesson or words cards', '"Write it instead"', "takes typed turns",
                                 '"help": "task|guide|model"', "Task only, English guide", '"prep_seconds": 30-180', "Fix your",
-                                "Show the answers", "type each from its English until each was right 3 times (a miss takes one back), then tick which go into their review cards", "Wikimedia Commons", "(photo)")),
+                                "Show the answers", "type each from its English until each was right 3 times (a miss takes one back and is typed again correctly), then tick which go into their review cards", "Wikimedia Commons", "(photo)")),
           "the catalog in the day's prompt says the clock, typed turns and Write it instead, the dialogue's help, prep_seconds, Fix your mistakes, the photo")
     check("the session's new words" not in sp, "…a words card isn't the session's")
 
@@ -7295,6 +7295,31 @@ def playground_cards_area(tmp, A, day):
     pres = {"type": "presentation", "title": "T", "level": "B1", "intro": "x", "topic": "Reisen", "structure": ["a", "b"], "seconds": 90}
     check(P.check_card({**pres, "prep_seconds": 60})["prep_seconds"] == 60 and raises(lambda: P.check_card({**pres, "prep_seconds": 5}), P.CardError, "prep_seconds")
           and "prep: spec.prep_seconds" in cjs["speak"], "a short talk's prep_seconds: checked, and the card's Prepare countdown reads it (126)")
+    # The catalog's ranges are what check_card takes: both ends kept, one past them refused (a listening card's lower end
+    # is a dialogue's two voices: one speaker is an announcement).
+    rng = lambda pat: tuple(map(int, re.search(pat, P.CATALOG).groups()))
+    q = {"prompt": "?", "options": ["Richtig", "Falsch"], "answer": 0}
+    probes = [("reading", rng(r"\((\d+)-(\d+) questions\)"), lambda n: {"text": {"title": "t", "format": "story", "body": ["x"]}, "questions": [q] * n}),
+              ("listening", rng(r"use (\d+)-(\d+) speakers"), lambda n: {"lines": [{"who": "S0", "de": "Hallo."}], "questions": [q],
+                                                                        "speakers": [{"name": f"S{i}", "gender": "f"} for i in range(n)]}),
+              ("dictation", rng(r"\((\d+)-(\d+) sentences; checked"), lambda n: {"sentences": ["Ich bin da."] * n}),
+              ("ear", rng(r"; (\d+)-(\d+) pairs\)"), lambda n: {"pairs": [{"options": ["Hütte", "Hüte"], "answer": 0}] * n}),
+              ("shadowing", rng(r"repeat right after; (\d+)-(\d+) sentences"), lambda n: {"sentences": ["Ich bin da."] * n}),
+              ("exercises", rng(r"batches: (\d+)-(\d+) items"), lambda n: {"items": [{"type": "gap", "prompt": "Ich ___ da.", "answers": ["bin"]}] * n}),
+              ("translation", rng(r"\((\d+)-(\d+) parts"), lambda n: {"parts": ["I am here."] * n, "answers": ["Ich bin da."] * n}),
+              ("picture", rng(r'"seconds": (\d+)-(\d+)\}'), lambda n: {"image": {"query": "q", "want": "w"}, "tasks": ["x"], "seconds": n}),
+              ("presentation", rng(r'"seconds": (\d+)-(\d+),'), lambda n: {"topic": "t", "structure": ["a", "b"], "seconds": n})]
+    takes = lambda t, body: not isinstance(answer(lambda: P.check_card({"type": t, "title": "T", "level": "A1", "intro": "x", **body})), Exception)
+    off = [(t, lo, hi) for t, (lo, hi), mk in probes if not (takes(t, mk(lo)) and takes(t, mk(hi)) and not takes(t, mk(hi + 1))
+                                                            and (t == "listening" or not takes(t, mk(lo - 1))))]
+    check(not off and "(exercises: %d-%d gap" % dict((t, r) for t, r, _ in probes)["exercises"] in P.PG_PROMPT,
+          f"the catalog's ranges (questions, speakers, sentences, pairs, items, parts, seconds) are check_card's ({off})")
+    check(not takes("picture", probes[7][2]("90")) and not takes("presentation", probes[8][2](0)), "…a talk's or a photo's seconds is a whole number in range")
+    old = {"type": "presentation", "title": "T", "level": "A1", "intro": "x", "topic": "t", "structure": ["a", "b"], "seconds": 30}
+    sx = pg.new({})["id"]
+    check("seconds" not in pg.add_card(sx, dict(old), again={"sid": sx, "n": 1, "ref": "x"})["card"]["spec"]
+          and raises(lambda: pg.add_card(sx, dict(old, replace=True)), P.CardError, "seconds"),
+          "…a stored card from before, done again, loses an odd seconds (the page's default) instead of being refused")
 
     # The cards' own reports (127-129, 133): the fix line never cut off, the goals not reached, the turns not right and the
     # help shown, the words added and left out; a role-play's and a dialogue's conversation kept for its review (121).
