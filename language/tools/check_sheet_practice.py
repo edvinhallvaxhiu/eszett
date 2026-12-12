@@ -4,7 +4,7 @@ never passes 100 (a request near the cap is trimmed to the room left, one at the
 its question's history (a judged answer replaces its result instead of adding one); Reset starts a new run and keeps the
 questions and their history; deleting questions deletes their history and their answers in the run; a wrong answer
 becomes one pending mistake card (labelled "sheet <level> <block>", the same mistake twice is one card) that a "that's
-right too" from Claude takes back (even once the card editor has it, until it's been reviewed); each profile keeps its own
+right too" from Claude takes back (even once the card editor has it, until it's been reviewed), with the slip it counted; each profile keeps its own
 file; the routes answer as the page uses them. And the job's failures: a Claude call that fails or answers nonsense on an
 empty bank is an error the page shows (the next try starts a new job); one that fails after a partial reply keeps what it
 had; a reply a little short isn't asked again. Repeats are told by what an exercise tests, not by an instruction many
@@ -314,8 +314,11 @@ def main():
         cards[ids[0]].update(curated=True, state="active")
         cards[ids[1]].update(curated=True, state="active", reps=1)
         de.save_cards(cards)
+        n3 = total(de.state())
         for q, wrong in zip(gq2, ("laufen", "rennen")):
             de.post(f"sheets/{L}/{B2}/practice/answer", {"q": q["id"], "ok": True, "answer": wrong, "judged": True, "run": run2})
+        check("'right too' takes back the slip each wrong answer counted (the key was too narrow, not the learner wrong)", total(de.state()) == n3 - 2
+              and not any(x.get("counted") for q in p.load("A1", B2)["questions"] if q["id"] in {y["id"] for y in gq2} for x in q["history"]), f"{n3} {total(de.state())}")
         check("'right too' takes back a card the editor already curated", ids[0] not in de.cards())
         check("…but not one they've reviewed", ids[1] in de.cards())
         # wrong choice answers whose prompt has no gap: a card each, with the question in it

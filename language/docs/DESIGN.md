@@ -57,7 +57,7 @@ Each unit is worked through in these steps:
 | Step | What you do | How it's checked |
 | --- | --- | --- |
 | **Words** | Meet the unit's words and phrases (audio, example sentence, article and plural), then they join the review queue | FSRS reviews, typed |
-| **Grammar** | A short explanation with tables and examples, then exercises: gaps, choices, word order, transformations, translations | Exact match with accepted answers. A miss you think is right (a choice too) goes to Claude to check |
+| **Grammar** | A short explanation with tables and examples, then exercises: gaps, choices, word order, transformations, translations | Exact match with accepted answers. A miss you think is right (a choice too) goes to Claude to check; when Claude agrees, the slip it counted is taken back |
 | **Read & listen** | The unit's dialogue or text, read aloud line by line, with an English line under each one that you can hide. Comprehension questions follow | Auto-checked |
 | **Sounds** (every A1 unit, a few at each later level) | Pronunciation focus (ü/ö, ch, r, final devoicing, word stress…): hear, repeat, Whisper transcribes you | The transcript matched against the target |
 | **Speak** | The mission's lines, the rescue phrases and the unit's dialogue said aloud; then a spoken mission with Claude in a role (receptionist, landlord, colleague, examiner) with goals to reach; then its corrected sentences said again, and a short talk (§4) | The drills: what Whisper heard against the sentence, on this Mac. The mission: Claude checks off the goals live, then a debrief |

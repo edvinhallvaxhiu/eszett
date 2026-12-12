@@ -748,7 +748,7 @@ id, the cheat-sheet blocks that cover it, `tandem_know.sheet_blocks`), its Exerc
 types and its Use it tasks, how many answered and right), its More practice (its other authored exercises and what Write
 10 more wrote, each answered and right) and its page's practice (`generated/fresh.json`: the set, answered, earlier sets),
 each with its address; and a head on the order, the 80% mark, what moves the section, the exercises' aids (Hint, Skip,
-Back, "I think mine is right too") and the rule's own page. Addresses: `#/de/unit/<id>/grammar?g=<rule>&part=exercises|more`
+Back, "I think mine is right too", which, upheld, takes back the slip it counted: `_exercise_mistake`) and the rule's own page. Addresses: `#/de/unit/<id>/grammar?g=<rule>&part=exercises|more`
 (`tandem_know.GRAMMAR_PARTS`; unit.js opens that half, the More practice fold open and brought into view when out of
 view, once; in Tandem the learner's own switch moves the card's address with it, `replaceState`), the Grammar page, a
 sheet at a block (`?block=`, sheets.js scrolls to it), a block's practice with a run's size and order for that visit and

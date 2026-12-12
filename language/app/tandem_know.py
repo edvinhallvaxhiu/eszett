@@ -491,7 +491,7 @@ def step_grammar(k):
                      "The section: the share right of the rule's own exercises (step, More practice, its page's practice) over at least "
                      "60% of the step's own; Write 10 more's, explainers' and cheat sheets' don't move it.",
                      "Each exercise has Hint, Skip and Back; under a wrong answer \"I think mine is right too\" has Claude re-check it "
-                     "(right when Claude agrees).",
+                     "(right when Claude agrees, and the slip it counted taken back).",
                      "A rule's own page #/de/grammar/<unit>/<id>: the explanation, their slips, its explainers; + /practice: 20 exercises "
                      "Claude writes (a wait the first time), kept until they press 20 new exercises; Reset blanks them, counted again. "
                      "Their wrong answers on a rule: get_result rule:<unit>/<id>."],
@@ -572,8 +572,8 @@ def step_read(k):
             "head": ["The text with a German voice: Play all reads it line by line, a line clicked is heard alone; Listen only hides "
                      "the text (to hear it first); English shows each line's translation; a word clicked is looked up by Claude, "
                      "with Add to my cards. Then its questions, beside it.",
-                     "The step is done once every question is answered, whatever the score (that is the read section); a wrong gap "
-                     "has \"I think mine is right too\". Submit sends their answers and the words they looked up and added "
+                     "The step is done once every question is answered, whatever the score (that is the read section); a wrong "
+                     "answer has \"I think mine is right too\". Submit sends their answers and the words they looked up and added "
                      f"(get_result read:{uid} has each question with their answer)."],
             "parts": [_part("text", f"\"{_clean(t.get('title'), 60)}\"", f"{kind}, {_plural(len(lines), 'line')}, read aloud",
                             looked_line(looked, added) or "no word looked up yet", part_href(uid, "read")),

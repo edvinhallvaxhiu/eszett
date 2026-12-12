@@ -534,6 +534,7 @@ class DeutschAPI:
         self.prog = Path(prog or os.environ.get("DEUTSCH_PROGRESS") or self.root / "progress")
         self.profile = profile or {"id": "me", "name": "Me"}
         self.closed = False  # set when the profile is removed: no more writes
+        self._slips = {}  # an exercise's wrong answer just counted -> its receipt, until Claude's word on it (_exercise_mistake)
         self.hub = hub
         self.lock = threading.RLock()
         self.syllabus = _read_json(self.root / "syllabus.json", {"levels": [], "units": []})
@@ -1690,7 +1691,7 @@ class DeutschAPI:
                 topic, point = g["title"], g["id"]
                 break
         ok = bool(req.get("ok"))
-        self._mistake(st, topic, ok=ok, src=f"card:{cid}", key=f"card:{cid}:{req.get('i')}:{_today()}:{'ok' if ok else 'x'}", point=point)
+        self._exercise_mistake(st, f"card:{cid}:{req.get('i')}", req, topic, ok=ok, src=f"card:{cid}", key=f"card:{cid}:{req.get('i')}:{_today()}:{'ok' if ok else 'x'}", point=point)
         self.save(st)
 
     def explainer_delete(self, cid):
@@ -3134,7 +3135,8 @@ class DeutschAPI:
                 self._write(self.prog / "generated" / "fresh.json", data)
                 self._unit_prog(st, uid).setdefault("ex_ts", {})[gid] = int(_now())
                 if req.get("topic"):  # (the rule's own exercises: filed under it)
-                    self._mistake(st, req["topic"], ok=bool(req.get("ok")), src=f"unit:{uid}", key=f"fresh:{uid}:{gid}:{cur['set']}:{i}:{'ok' if req.get('ok') else 'x'}", point=gid)
+                    self._exercise_mistake(st, f"fresh:{uid}/{gid}:{cur.get('set', 0)}:{i}", req, req["topic"], ok=bool(req.get("ok")), src=f"unit:{uid}",
+                                           key=f"fresh:{uid}:{gid}:{cur['set']}:{i}:{'ok' if req.get('ok') else 'x'}", point=gid)
                 self.save(st)
                 self.log_answer(f"grammar:{uid}/{gid}", req.get("ok"), req, key=f"{cur.get('set', 0)}:{i}")
                 return 200, {"ok": True}
@@ -3166,7 +3168,8 @@ class DeutschAPI:
                 if req.get("topic"):  # (a grammar point's exercise, "<id>:<i>", is filed under that point)
                     gid = str(req["key"]).split(":")[0]
                     point = gid if any(g["id"] == gid for g in (self.unit(uid) or {}).get("grammar") or []) else None
-                    self._mistake(st, req["topic"], ok=bool(req.get("ok")), src=f"unit:{uid}", key=f"ex:{uid}:{req['key']}:{_today()}:{'ok' if req.get('ok') else 'x'}", point=point)  # (a retry the other way counts too)
+                    self._exercise_mistake(st, f"unit:{uid}:{req['key']}", req, req["topic"], ok=bool(req.get("ok")), src=f"unit:{uid}",  # (a retry the other way counts too)
+                                           key=f"ex:{uid}:{req['key']}:{_today()}:{'ok' if req.get('ok') else 'x'}", point=point)
                 self.save(st)
                 self.log_answer(f"unit:{uid}", req.get("ok"), req, key=req["key"])
                 return 200, {"ok": True}
@@ -3881,6 +3884,25 @@ class DeutschAPI:
             self._mind("observe", role, src, "gap", f"Keeps getting \"{key_}\" wrong ({m['n']} times so far)",
                        tags=["topic:" + key_], w=w, key=f"mistakes:{_norm(key_)}:{m['n']}")
         return receipt
+
+    def _exercise_mistake(self, st, slot, req, topic, **kw):
+        """One exercise's answer counted on its topic (_mistake; kw: ok, src, key, point). Claude's word on an answer given
+        a moment ago ("I think mine is right too", req's judged) is that answer's verdict, not one more: right, it takes
+        back what the wrong answer counted (its receipt, kept here a while by slot, the page and the exercise:
+        _mistake_back; the key was too narrow, not the learner wrong) and counts a right try; wrong, it adds nothing. A
+        judged answer with no wrong one before it (a free answer, judged from the start) counts as any answer. What the
+        Learner Mind was told of the wrong one stays told, as with a speaking error dropped: it fades by itself."""
+        was = self._slips.pop(slot, None)
+        if req.get("judged") is True and was:
+            if not kw.get("ok"):
+                self._slips[slot] = was
+                return
+            self._mistake_back(st, was)
+        r = self._mistake(st, topic, **kw)
+        if r and not kw.get("ok"):
+            self._slips[slot] = r
+            while len(self._slips) > 200:  # (a dispute comes within minutes; older ones are let go)
+                self._slips.pop(next(iter(self._slips)))
 
     def _items_mistakes(self, st, items, src, key, points):
         """A Check's or a mixed review's answers ([{i, ok, topic, point?}]), each a try on its own topic, right ones too
