@@ -21,14 +21,21 @@ export async function render(view) {
     <section class="card" id="pl-intro">
       <p>${d.items} questions a level, from A1 up: the units' own grammar exercises and words, typed in German. A level passes at ${pc(d.pass)}; the test goes on to the next one and stops at the first level you don't pass. Then it proposes a unit to start at, and asks you before anything changes.</p>
       <p class="muted small">No answers are shown until the end. A question you don't know: leave it blank, it counts as not known. Nothing is marked as learnt and no Check is passed: the units before stay open, and Test out is there for any you know.</p>
-      ${d.last ? `<p class="muted small">Last taken on ${fmtDate(d.last.ts * 1000)}: ${d.last.level ? `${d.last.level} reached` : "A1 not passed"}, start proposed at ${unitName(d.last.meta)}${d.placed?.unit === d.last.unit && d.placed.ts >= d.last.ts ? " (you started there)" : ""}.</p>` : ""}
-      <div class="row-gap"><button class="btn primary" id="pl-start">${d.last ? "Take it again" : "Start with A1"}</button></div></section>
+      ${d.last ? `<p class="muted small">Last taken on ${fmtDate(d.last.ts * 1000)}: ${d.last.level ? `${d.last.level} reached` : "A1 not passed"}, start proposed at ${unitName(d.last.meta)}${d.placed?.unit === d.last.unit && d.placed.ts >= d.last.ts ? " (you started there)" : d.last.open ? "; your course hasn't moved there" : ""}.</p>` : ""}
+      <div class="row-gap" id="pl-last-ask"><button class="btn primary" id="pl-start">${d.last ? "Take it again" : "Start with A1"}</button>${d.last?.open ? `<button class="btn" id="pl-last-yes">Start there now</button>` : ""}</div></section>
     <p class="muted small" id="pl-so-far" hidden></p>
     <div id="pl-host"></div>
   </div></div>`;
   const host = $("#pl-host", view);
   let from = 0; // (its active time, from Start to the result: the teacher's report says it)
   const top = () => { const p = view.querySelector(".page"); if (p) p.scrollTop = 0; };
+  // (their yes: the course's current unit moves to the unit proposed, the server's own check of it; -> whether it moved)
+  const accept = async (btn, uid) => {
+    btn.disabled = true;
+    try { await de("placement/accept", { unit: uid }); } catch (err) { btn.disabled = false; toast(err.message); return false; }
+    refreshBadges();
+    return true;
+  };
 
   const runLevel = async (L) => {
     const { items } = await de("placement/" + L);
@@ -98,13 +105,9 @@ export async function render(view) {
     note = `The learner finished Find my level: ${lines}; ${r.level ? `${r.level} reached` : "A1 not passed"}; it proposes ${m.id} (${m.title}) and asks them whether to start there.`;
     top();
     $("#pl-yes", host)?.addEventListener("click", async (e) => {
-      e.currentTarget.disabled = true;
-      try {
-        await de("placement/accept", { unit: r.unit });
-      } catch (err) { e.currentTarget.disabled = false; return toast(err.message); }
+      if (!(await accept(e.currentTarget, r.unit))) return;
       $("#pl-ask", host).innerHTML = `<span class="muted small">Done: the course starts at ${unitName(m)}.</span><a class="btn primary" href="#/de/unit/${r.unit}">Go to the unit ${ICONS.arrowRight}</a>`;
       note = `The learner finished Find my level (${lines}) and said yes: the course's current unit is now ${m.id} (${m.title}).`;
-      refreshBadges();
       pageContext.changed();
     });
     $("#pl-no", host)?.addEventListener("click", () => {
@@ -115,16 +118,27 @@ export async function render(view) {
     pageContext.changed();
   };
 
-  $("#pl-start", view).onclick = () => {
+  // (the last result's proposal, still unanswered: its result page was left before the yes)
+  $("#pl-last-yes", view)?.addEventListener("click", async (e) => {
+    if (!(await accept(e.currentTarget, d.last.unit))) return;
+    d.last.open = false;
+    $("#pl-last-ask", view).innerHTML = `<span class="muted small">Done: the course starts at ${unitName(d.last.meta)}.</span><a class="btn primary" href="#/de/unit/${d.last.unit}">Go to the unit ${ICONS.arrowRight}</a><button class="btn ghost" id="pl-start">Take it again</button>`;
+    $("#pl-start", view).onclick = start;
+    note = `The learner said yes to Find my level's last proposal: the course's current unit is now ${d.last.unit} (${d.last.meta.title}).`;
+    pageContext.changed();
+  });
+  const start = () => {
     $("#pl-intro", view).hidden = true;
     from = pageSecs(host);
     runLevel(d.levels[0]).catch((err) => { $("#pl-intro", view).hidden = false; toast(err.message); });
   };
+  $("#pl-start", view).onclick = start;
   // What the teacher reads: while a level runs, how far (never its answers: exam mode); after, the result.
   pageContext.set(() => ({ label: "Deutsch · Find my level", thread: deThread(), examMode: !!live,
     context: { page: "Deutsch hub: Find my level, the placement test (12 questions a level from A1, 75% passes a level, it stops at the first not passed; it proposes a unit and moves the course only on their yes)",
       note: live ? `Taking Find my level, ${live.L}: ${live.results.filter(Boolean).length} of ${live.items.length} answered. No answers or hints on its questions.`
-        : note || "On its start screen, not started." } }));
-  // (Tandem: behind another card a test under way sleeps with its answers; its result being read keeps the stage)
+        : note || `On its start screen, not started.${d.last?.open ? ` Its last result proposes ${d.last.unit} (${d.last.meta.title}); no yes to it yet, so the course hasn't moved there.` : ""}` } }));
+  // (as a level test's page; but Tandem shows this one as a plain view, never kept behind a card, so the start page
+  // offers the last proposal again until the course is there: last.open)
   return { park: () => true, reading: () => ended };
 }

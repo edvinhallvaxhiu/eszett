@@ -3005,7 +3005,7 @@ class Agentic:
             p = r.get("proposed") if r.get("proposed") in self.de.meta else None
             rc.update(title="Find my level", result=_clean(d.split(": ", 1)[-1].split(",")[0], 40), href="#/de/placement")
             line = (f"Find my level (the placement test: 12 items a level from A1, 75% passes a level, it stops at the first not "
-                    f"passed): {_clean(d, 160)}" + (f"; it proposes {self._unit_title(p)} and asks them before the course moves" if p else ""))
+                    f"passed): {_clean(d, 160)}" + (f"; it proposes {self._unit_title(p)} and its page asks them before the course moves: let them answer there" if p else ""))
             score = None
         elif t == "testout":
             rc.update(what="Test out", result="Settled", href=f"#/de/unit/{uid}/testout")

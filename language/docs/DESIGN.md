@@ -102,10 +102,11 @@ step where a point has some, never a free one) and 4 words, spread over the leve
 level not passed. In that level the unit proposed is the first whose item was missed (with every level passed, C1's
 first missed, else its last unit; a unit whose Check is passed gives way to the next). The result is kept
 (`state.json` `placement`, the latest) and logged, so Tandem's teacher hears of it; the page says the level reached and
-the unit in plain words and asks first. Only a yes moves the current unit there, as the teacher's `set_current_unit`
-does, and records `placed` (`{level, unit, ts, reached}`). Nothing is marked learnt, no word is seeded as known and no
-Check is passed: the units before stay open, and Test out is there for them. Today offers it while the learner is on
-the first unit with fewer than 100 cards and hasn't taken it; the course map links it always.
+the unit in plain words and asks first (its start page offers the last proposal again until the course is there).
+Only a yes moves the current unit there, as the teacher's `set_current_unit` does, and records `placed` (`{level, unit,
+ts, reached}`). Nothing is marked learnt, no word is seeded as known and no Check is passed: the units before stay open,
+and Test out is there for them. Today offers it while the learner is on the first unit with fewer than 100 cards and
+hasn't taken it; the course map links it always.
 
 When a unit's exercises run out, **More practice** has Claude generate fresh items on the same grammar point, using
 the words you already know. They are checked the same way and kept, so they can be done again.

@@ -482,12 +482,16 @@ def run(prog, fake):
               line["type"] == "placement" and line.get("proposed") == a2[3] and "A1 12/12 · A2 8/12" in line["detail"]
               and ag.activity_class(line) == "done" and "Find my level" in said and f"({a2[3]})" in said and "asks them" in said, said)
         check("…and Today stops offering it", de3.overview(st)["place_offer"] is False)
+        code, got = de3.get("placement", {})
+        check("…its start page asks the last result's question again until it's answered (a result page left before the yes)",
+              code == 200 and got["last"]["unit"] == a2[3] and got["last"]["open"] is True, str(got.get("last")))
         check("yes to another unit than the one proposed: refused", de3.post("placement/accept", {"unit": a2[5]})[0] == 409)
         code, res = de3.post("placement/accept", {"unit": a2[3]})
         st = de3.state()
         check("yes: the current unit is the one proposed, its level the learner's; placed is recorded",
               code == 200 and de3.current_unit(st) == a2[3] and de3.learner_level(st)[0] == "A2"
               and st["placed"]["unit"] == a2[3] and st["placed"]["level"] == "A2" and st["placed"]["reached"] == "A1" and st["placed"]["ts"] > 0, str(st.get("placed")))
+        check("…and the start page no longer asks it", de3.get("placement", {})[1]["last"]["open"] is False)
         check("…the units before stay as they were: not passed, not clear, no word known", not any(de3._mastered(st, x) or de3._clear(st, x) for x in de3.order)
               and not de3.cards())
         rows = [json.loads(x) for x in (p3 / "log.jsonl").read_text().splitlines()]
@@ -499,7 +503,7 @@ def run(prog, fake):
     pj, cj = js("placement.js"), js("common.js")
     check("the page: the units' exercises marked as a test, exam mode while a level runs, the move only from its yes button",
           "test: true" in pj and "examMode: !!live" in pj and pj.count('de("placement/accept"') == 1 and "#pl-yes" in pj
-          and "if (test) {" in cj and 'result.innerHTML = `<span class="muted">Answered</span>`' in cj and "if (!test) $$(\".gap-in\"" in cj)
+          and "#pl-last-yes" in pj and "d.last?.open" in pj and "if (test) {" in cj and 'result.innerHTML = `<span class="muted">Answered</span>`' in cj and "if (!test) $$(\".gap-in\"" in cj)
     check("…its route, a link on the course map, and Today's offer", "#/de/placement" in js("path.js") and "s.place_offer" in js("today.js")
           and 'import("/language/js/placement.js")' in (ROOT.parent / "static" / "js" / "main.js").read_text(encoding="utf-8"))
 

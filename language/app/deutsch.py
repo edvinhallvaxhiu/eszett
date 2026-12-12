@@ -2675,8 +2675,11 @@ class DeutschAPI:
                              "current": self.current_unit(st), "levels_passed": {L: self.level_parts(st, L) for L in LEVELS},
                              "mixes": st.get("mix") or {}, "mix_after": self.mix_points()}
             if path == "placement":  # (Find my level's start: its rule, the last result and where it placed them)
-                cur, last = self.current_unit(st), st.get("placement")
-                last = {**last, "meta": self.meta[last["unit"]]} if isinstance(last, dict) and last.get("unit") in self.meta else None
+                cur, last, placed = self.current_unit(st), st.get("placement"), st.get("placed") or {}
+                # (open: its proposal still waits for their answer, so the start page asks it again: a result page left
+                # before the yes, by a reload or, in Tandem, a page the teacher opened over this view, which isn't kept)
+                last = {**last, "meta": self.meta[last["unit"]], "open": last["unit"] != cur and not self._mastered(st, last["unit"])
+                        and (placed.get("ts") or 0) < (last.get("ts") or 0)} if isinstance(last, dict) and last.get("unit") in self.meta else None
                 return 200, {"levels": list(LEVELS), "items": PLACE_ITEMS, "pass": PLACE_PASS, "last": last,
                              "placed": st.get("placed"), "current": {**self.meta[cur], "mastered": self._mastered(st, cur)} if cur else None}
             if m := re.fullmatch(rf"placement/({LEVEL_RX})", path):
