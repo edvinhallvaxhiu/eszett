@@ -447,9 +447,13 @@ RETURN_WHY = ("missed", "check", "asked", "host")
 
 def _missed_words(req, known):
     """A Words save's words the learner missed the first time (grade 1), the log line's `missed`: Tandem's submission tells
-    the teacher which. Only words of the batch's own list (known), at most 20."""
-    out = [str(r.get("de"))[:60] for r in req.get("results") or [] if isinstance(r, dict) and r.get("grade") == 1 and r.get("de") in known]
-    return {"missed": out[:20]} if out else {}
+    the teacher which; and those right the first time but missed in a later round (a result's optional `missed`, how
+    often), `slipped`: the words that took long, which get_result handin:… names. Only words of the batch's own list
+    (known), at most 20 each."""
+    rs = [r for r in req.get("results") or [] if isinstance(r, dict) and r.get("de") in known]
+    out = [str(r["de"])[:60] for r in rs if r.get("grade") == 1]
+    slipped = [str(r["de"])[:60] for r in rs if r.get("grade") != 1 and isinstance(r.get("missed"), int) and r["missed"] > 0]
+    return {**({"missed": out[:20]} if out else {}), **({"slipped": slipped[:20]} if slipped else {})}
 
 
 def _learnt_words(req, known):
@@ -3297,7 +3301,8 @@ class DeutschAPI:
                 if req["results"] or req.get("end"):  # (a save sent again, every word of it learnt already: no line)
                     self.log("words", f"{uid}: {len(req['results'])} words", **_batch_end(req), **_missed_words(req, byde), **_learnt_words(req, byde))
                 # (the page saves every 5 words: a session-long wait merges them into one ingest, not one Claude call each)
-                self._learn(f"unit:{uid}:words", {"results": [{"de": str(r.get("de"))[:60], "grade": r.get("grade")}
+                self._learn(f"unit:{uid}:words", {"results": [{"de": str(r.get("de"))[:60], "grade": r.get("grade"),
+                                                               **({"missed": r["missed"]} if isinstance(r.get("missed"), int) else {})}
                                                               for r in req["results"]][:60]},
                             delay=15 * 60)
                 return 200, {"status": self.unit_status(st, uid), "seen": seen}

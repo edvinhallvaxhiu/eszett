@@ -6865,6 +6865,11 @@ def words_review(tmp, A, day):
     detail = call("get_result", id=rid)["text"]
     check(" not met, " in out["text"] and " new today" in out["text"] and f"Words learnt (8): {words[0]['de']}" in detail and words[8]["de"] in detail,
           f"words submitted: the section with what isn't met and today's new words; the words learnt to look up ({out['text'][:400]!r})")
+    de.post(f"unit/{UID}/words", {"results": [{"de": words[9]["de"], "grade": 3, "missed": 2}, {"de": words[10]["de"], "grade": 3}], "end": True, "batch": 2})
+    line = [json.loads(x) for x in (de.prog / "log.jsonl").read_text().splitlines() if '"words"' in x][-1]
+    detail = call("get_result", id=re.search(r"get_result (handin:\S+)", ag.handin(f"unit:{UID}/words")["text"]).group(1))["text"]
+    check(line.get("slipped") == [words[9]["de"]] and f"Right the first time, then missed in a later round: {words[9]['de']}\n" in detail + "\n",
+          f"a word right the first time that took extra rounds (missed in a later one) is told apart: the log line's slipped, the detail names it ({line.get('slipped')}, {detail[-200:]!r})")
     bank = de.wordbank()["A1"][0]
     de.post(f"wordbank/{bank['id']}/words", {"results": [{"de": w["de"], "grade": 3} for w in bank["words"][:2]], "end": True, "batch": 2})
     out = ag.handin("words:A1")

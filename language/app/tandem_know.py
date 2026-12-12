@@ -2122,6 +2122,9 @@ def res_handin(ag, key):
     missed = [w for r in rows if r.get("type") == "words" for w in (r.get("missed") or []) if isinstance(w, str)]
     if missed:
         out.append("Words missed the first time: " + ", ".join(dict.fromkeys(missed)))
+    slipped = [w for r in rows if r.get("type") == "words" for w in (r.get("slipped") or []) if isinstance(w, str)]
+    if slipped:  # (right the first time, then missed in a later round: the words that took long)
+        out.append("Right the first time, then missed in a later round: " + ", ".join(dict.fromkeys(slipped)))
     out += [x[0].upper() + x[1:] for x in ag._cards_lines([r for r in rows if r.get("type") in ("leech", "cards")])]
     # (the Speak step's drills: each run's sentences said, the ones missed are its drill's result; Say it again after a
     # conversation; what they say they did outside, each item's latest line; the words looked up in a text)

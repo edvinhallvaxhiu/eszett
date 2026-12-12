@@ -676,7 +676,7 @@ const how = { key: "unit:a1-01", path: "unit/a1-01/words", done: (r) => { ended 
   while (n++ < 40 && asked()) { answer(asked().de); els.next.click(); }
   await tick(); await tick();
   const all = posts.flatMap((x) => x.body.results);
-  out.end = { ended: !!ended, last: posts[posts.length - 1].body.end === true, grades: Object.fromEntries(all.map((r) => [r.de, r.grade])),
+  out.end = { ended: !!ended, last: posts[posts.length - 1].body.end === true, grades: Object.fromEntries(all.map((r) => [r.de, r.grade])), missed: Object.fromEntries(all.map((r) => [r.de, r.missed ?? 0])),
     each: all.length, dropped: store.get(KEY, null) === null };
   // kept on another day: only the words learnt and not saved yet are owed; the rest starts again
   const old = { day: "Mon Jan 01 2024", right: { a: 3, b: 3, c: 1 }, missed: { c: 2 }, tries: { a: 3, b: 3, c: 3 }, first: { a: 3, b: 1, c: 1 }, met: ["a", "b", "c"], saved: ["a"] };
@@ -700,6 +700,7 @@ const how = { key: "unit:a1-01", path: "unit/a1-01/words", done: (r) => { ended 
     e = out["end"]
     check(e["ended"] and e["last"] and e["each"] == 3 and e["grades"] == {"der Tisch": 3, "die Lampe": 3, "gehen": 1},
           f"…each word saved once with its first answer's grade: Good, never Easy, though typed at once; gehen missed the first time, before the reload ({e})")
+    check(e["missed"] == {"der Tisch": 0, "die Lampe": 0, "gehen": 1}, f"…each with how often it was missed in its rounds, when it was (a word that took long is told apart) ({e['missed']})")
     check(e["dropped"], "…and the batch's end drops what the browser kept")
     check(out["stale"] == {"right": {"b": 3}, "missed": {}, "tries": {"b": 3}, "first": {"b": 1}, "met": ["b"], "saved": []} and out["fresh"] == 3,
           f"kept on another day, only a word learnt and not saved goes on (sent); the rest is met again ({out['stale']})")

@@ -242,7 +242,8 @@ export function learnSession(host, how, batch) {
   const keep = () => ended || store.set(key, { day: today, ...counts, first: Object.fromEntries(first), met: [...met], saved: [...saved] });
   const byDe = new Map(batch.map((w) => [w.de, w]));
   const learnt = (d) => (counts.right[d] || 0) >= WORD_RIGHT;
-  const result = (d) => ({ de: d, grade: first.get(d) === 1 ? 1 : 3 });
+  // (missed: how often it was missed in its rounds, so a word right the first time that took long is told apart)
+  const result = (d) => ({ de: d, grade: first.get(d) === 1 ? 1 : 3, ...(counts.missed[d] ? { missed: counts.missed[d] } : {}) });
   // (results: the batch's words learnt, those from before a reload first; outside: words learnt on this page before a
   // reload that are no longer in the batch and weren't saved, sent with the next save)
   const results = batch.filter((w) => learnt(w.de)).map((w) => result(w.de));
