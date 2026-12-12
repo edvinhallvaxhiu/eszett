@@ -669,7 +669,10 @@ it remembers from earlier sessions.
 - **Memories.** When a session ends, the Learner Mind's background maintainer (`language/app/mind.py`) learns from it, with the
   teacher's proposals on the wrap-up card: only what helps teach German (recurring errors, strengths, what works and
   doesn't, how they want to be taught, language goals), never personal facts. Nothing waits for the learner; they may
-  edit, pin or forget anything in Memories. Every new session's teacher gets it.
+  edit, pin or forget anything in Memories. Every new session's teacher gets it. A gap the app's records show fixed
+  retires by itself as resolved (unless pinned): 5 or more right and none wrong in 14 days, or, for one no longer met,
+  no evidence for it in 90 days (`GAP_QUIET`), none wrong in 14 and the records (right answers, mistake cards mastered)
+  more against it than for it.
 - **Drills.** Any card can be saved (bookmark in its corner) and done again from Drills, filtered by skill and level;
   each attempt is kept and counts as evidence.
 

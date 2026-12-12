@@ -68,6 +68,9 @@ NOT_LEARNED = ("life", "interest")  # never captured from anywhere; in old data,
 REASONS = ("resolved", "duplicate", "contradicted", "stale", "unsupported", "rejected", "irrelevant")
 EXAMS = ("Goethe", "telc", "ÖSD")
 HALF_LIFE = {"gap": 21, "strength": 45, "works": 90, "doesnt": 90}  # days; the rest don't fade
+# A gap with no evidence for it in this many days, and the app's records more against it than for it, is resolved: one
+# fixed and no longer met in Review never reaches the 14 days' 5 right answers, and would stay for ever (recompute).
+GAP_QUIET = 90
 KEEP_EVIDENCE = 12  # newest entries kept per item (evidence_count is the lifetime total)
 KEEP_KEYS = 200  # dedupe keys kept per item, so a replayed observation isn't counted twice
 LIMITS = {"add": 6, "merge": 10, "contradict": 10}  # applied per model run; what's over them is dropped, and logged
@@ -773,8 +776,9 @@ class Mind:
 
     def recompute(self, by="process:decay"):
         """Objective evidence and confidence for every item, then: drafts that earned it become stable; a gap the
-        records show is fixed (confidence < 0.25, 5+ right and none wrong in 14 days) is retired as resolved (with
-        evidence for a strength), unless the learner pinned it."""
+        records show is fixed (confidence < 0.25, 5+ right and none wrong in 14 days; or no evidence for it in GAP_QUIET
+        days, none wrong in 14 and the app's records more against it than for it) is retired as resolved (with evidence
+        for a strength), unless the learner pinned it."""
         st, cards = self.de.state(), self.de.cards()
         later = self._later_level(st)
 
@@ -794,9 +798,12 @@ class Mind:
                     out["promoted"].append(x["id"])
             for x in [x for x in data["items"] if x["type"] == "gap" and x["status"] != "deprecated" and not x.get("pinned")]:
                 ob = x["objective"]
-                if not (x["confidence"] < 0.25 and ob.get("right14", 0) >= 5 and ob.get("wrong14", 0) == 0):
+                last = max((_ts(e.get("ts")) or 0 for e in x.get("evidence") or [] if e.get("sign", 1) > 0), default=_ts(x.get("created")) or now)
+                quiet = now - last >= GAP_QUIET * 86400 and ob.get("against", 0) > ob.get("for", 0) and ob.get("wrong14", 0) == 0
+                if not (x["confidence"] < 0.25 and ob.get("right14", 0) >= 5 and ob.get("wrong14", 0) == 0) and not quiet:
                     continue
-                self._resolve(data, x, f"{ob['right14']} right and none wrong in 14 days", by)
+                self._resolve(data, x, f"{ob['right14']} right and none wrong in 14 days" if ob.get("right14", 0) >= 5 and x["confidence"] < 0.25
+                              else f"no sign of it in {GAP_QUIET} days, and the app's records show it right", by)
                 out["resolved"].append(x["id"])
             if any(out.values()):
                 self._log(data, "decay", f"promoted {len(out['promoted'])}, resolved {len(out['resolved'])}",
@@ -2313,7 +2320,7 @@ class Mind:
         # What was generated before, when nothing above wrote (and so rendered): its old pages and schema go too.
         schema = self.dir / "SCHEMA.md"
         if any((self.dir / "okf" / t).exists() for t in NOT_LEARNED + ("question",)) or (
-                schema.exists() and schema.read_text(encoding="utf-8") != SCHEMA_MD.format(version=VERSION)):
+                schema.exists() and schema.read_text(encoding="utf-8") != SCHEMA_MD.format(version=VERSION, quiet=GAP_QUIET)):
             self._render_soon(0)
         return out
 
@@ -2355,7 +2362,7 @@ class Mind:
         _put(self.dir / "index.md", self._index_md(data))
         _put(self.dir / "log.md", self._log_md(data))
         schema = self.dir / "SCHEMA.md"
-        text = SCHEMA_MD.format(version=VERSION)
+        text = SCHEMA_MD.format(version=VERSION, quiet=GAP_QUIET)
         if not schema.exists() or schema.read_text(encoding="utf-8") != text:
             _put(schema, text)
         okf = self.dir / "okf"
@@ -2894,7 +2901,7 @@ log.md and okf/ are generated from it. Edits go through the app (or Import), nev
 | type | meaning | maintainer may change or retire | half-life |
 |---|---|---|---|
 | goal | a language goal; an exam goal has fields {{exam, level, parts}}, target_date and the tag "exam" (one at a time) | no; past its date it retires itself | none |
-| gap | a recurring error pattern, with its rule | yes; objective evidence retires it | 21 d |
+| gap | a recurring error pattern, with its rule | yes; objective evidence retires it (resolved: 5+ right and none wrong in 14 days, or nothing for it in {quiet} days and the records against it) | 21 d |
 | strength | something reliably right | yes | 45 d |
 | works | a way of teaching that helps this learner | yes | 90 d |
 | doesnt | a way that fails or annoys them | yes | 90 d |

@@ -314,7 +314,8 @@ def run(tmp, args):
     now = time.time()
     st = json.loads((prog / "state.json").read_text(encoding="utf-8"))
     st["mistakes"] = {"Perfekt": {"n": 1, "last": now - 80 * 86400, "hits": [now - 80 * 86400], "tries": [[int(now - i * 3600), 1] for i in range(6)]},
-                      "Genitiv": {"n": 1, "last": now - 80 * 86400, "hits": [now - 80 * 86400], "tries": [[int(now - i * 3600), 1] for i in range(10)]}}
+                      "Genitiv": {"n": 1, "last": now - 80 * 86400, "hits": [now - 80 * 86400], "tries": [[int(now - i * 3600), 1] for i in range(10)]},
+                      "Akkusativ": {"n": 2, "last": now - 120 * 86400, "hits": [now - 120 * 86400], "tries": [[int(now - 86400), 1], [int(now - 2 * 86400), 1]]}}
     (prog / "state.json").write_text(json.dumps(st), encoding="utf-8")
     (prog / "cards.json").write_text(json.dumps({
         "m:a": {"id": "m:a", "kind": "mistake", "topic": "Perfekt", "streak": 3, "retired": now, "lapses": 0},
@@ -323,7 +324,23 @@ def run(tmp, args):
     g2 = de.mind.add("gap", "Forgets the Genitiv after wegen.", tags=["topic:Genitiv"])["id"]
     g3 = de.mind.add("gap", "Mixes up the Genitiv articles.", tags=["topic:Genitiv"])["id"]
     de.mind.pin(g3, True)
+    # (a gap fixed and no longer met: nothing for it in GAP_QUIET days, the records against it, though only 2 right lately)
+    g4, g5, g6 = (de.mind.propose([{"type": "gap", "text": t, "tags": [tag]}], "pg:a", "ingest")[0] for t, tag in (
+        ("Uses the dative after durch.", "topic:Akkusativ"), ("Uses the dative after für.", "topic:Akkusativ"), ("Mixes up the Konjunktiv forms.", "topic:Konjunktiv")))
+    old = M._iso(now - (M.GAP_QUIET + 10) * 86400)
+
+    def aged(data):
+        for x in data["items"]:
+            if x["id"] in (g4, g5, g6):
+                x["created"] = old
+                for e in x["evidence"]:
+                    e["ts"] = old if x["id"] != g5 else M._iso(now - 20 * 86400)
+    de.mind._mutate(aged, "process:t", "t")
     res = de.mind.recompute()
+    check(g4 in res["resolved"] and de.mind.item(g4)["reason"] == "resolved" and f"no sign of it in {M.GAP_QUIET} days" in de.mind.item(g4)["detail"]
+          and g5 not in res["resolved"] and g6 not in res["resolved"],
+          f"a gap with nothing for it in {M.GAP_QUIET} days and the app's records against it is resolved; not one seen lately, nor one the records say nothing about (review mind:4)")
+    check(f"nothing for it in {M.GAP_QUIET} days and the records against it" in M.SCHEMA_MD.format(version=1, quiet=M.GAP_QUIET), "…and the schema says so")
     check(g1 in res["resolved"] and de.mind.item(g1)["reason"] == "resolved" and de.mind.item(g1)["superseded_by"], "a fixed unprotected gap is resolved into a strength")
     check(g2 in res["resolved"] and de.mind.item(g2)["reason"] == "resolved", "a fixed gap the learner told it about is resolved too")
     check(g3 not in res["resolved"] and de.mind.item(g3)["status"] == "stable" and "asked" not in res, "a pinned one stays, and nothing is asked")
