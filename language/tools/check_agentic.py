@@ -7130,6 +7130,13 @@ def _check_tests_area(tmp, A, day):
     check(rows[0].get("point") == it["point"] and "point" not in rows[1], "…the answers keep their rule (a malformed one is dropped)")
     hr = call("get_result", id=out["text"].split("get_result ")[-1].strip().rstrip(".)"))["text"] if "get_result handin:" in out["text"] else ""
     check(f"[rule {it['point']}]" in hr, f"…the submission's detail names each wrong answer's rule ({hr[:200]!r})")
+    for i in range(K.HANDIN_WRONG + 2):
+        de.post(f"mix/{m0}/answer", {"i": i, "ok": False, "item": f"w{i} ___", "answer": "a", "expected": "b", "topic": "T"})
+    out = ag.handin(f"mix:{m0}")
+    hr = call("get_result", id=out["text"].split("get_result ")[-1].strip().rstrip(".)"))["text"] if "get_result handin:" in out["text"] else ""
+    check(f"\nDetails, the first {K.HANDIN_WRONG} wrong answers in full: get_result handin:" in out["text"] and "Every answer" not in out["text"]
+          and f"Wrong ({K.HANDIN_WRONG + 2}): " in hr and "; +2 more" in hr and f'"w{K.HANDIN_WRONG - 1} ___"' in hr and f'"w{K.HANDIN_WRONG} ___"' not in hr,
+          f"…the submission's footer says what its lookup gives: the first {K.HANDIN_WRONG} wrong answers in full, the rest counted (tandem-prompt-tools:4) ({out['text'][-90:]!r}, {hr[:120]!r})")
     check(not call("open_page", href=f"#/de/mix/{m0}?try={mt}")["isError"] and call("open_page", href=f"#/de/mix/{m0}?try=1")["isError"]
           and "point: d.items[i].point" in js["mix.js"], "…a past review opens as they saw it; one that never was is refused; mix.js sends each answer's rule")
 

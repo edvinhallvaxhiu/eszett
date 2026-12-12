@@ -3657,10 +3657,12 @@ class Agentic:
                 return
             text, rc = self._handin_text(scope, rows, secs, href, data)
             now, upto = _now(), rows[-1]["ts"]
-            # (its id: every answer it took, the wrong ones in full, is the teacher's to look up, tandem_know.res_handin;
-            # left off when the lookup would only say again what the report says: an item marked done, a step's mark)
+            # (its id: what it took, its first HANDIN_WRONG wrong answers in full, is the teacher's to look up,
+            # tandem_know.res_handin; left off when the lookup would only say again what the report says: an item marked
+            # done, a step's mark)
             if any(r["type"] in HANDIN_DETAIL for r in rows):
-                text += "\nEvery answer: get_result handin:" + f"{scope}@{upto:.3f}"
+                import tandem_know
+                text += f"\nDetails, the first {tandem_know.HANDIN_WRONG} wrong answers in full: get_result handin:" + f"{scope}@{upto:.3f}"
             # (kept: each page's last few, at most a week old, whose spans since_last_time leaves out; this page's one that
             # was let go is dropped, its work is in this one)
             claims = {k: [c for c in v if c["upto"] > now - 7 * 86400] for k, v in self._claims(data).items()}
