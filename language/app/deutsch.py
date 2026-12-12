@@ -458,6 +458,14 @@ def _fix_key(right):
     return " ".join(re.sub(r"[^\w\s]", " ", str(right or "").lower()).split())
 
 
+def _review_key(s):
+    """A typed answer as Review's check compares it at its most lenient (common.js check: norm, then bare): lower case,
+    quotes and apostrophes dropped, other punctuation and spacing aside, a hyphen kept. Two answers the same here pass
+    for each other."""
+    s = re.sub(r"[„“”\"‚‘’'«»]", "", str(s or "").lower())
+    return " ".join(re.sub(r"[^\w\s-]|_", " ", s).split())
+
+
 def mistake_id(cards, wrong, right):
     """The id of the card for the mistake `wrong` put right as `right` (_mistake_cards, a dropped error's card). Its
     first correction's card is "m:" and the wrong span (its norm_key), as every card made before had. The span is a short
@@ -5018,8 +5026,9 @@ class DeutschAPI:
         if isinstance(old, str) and re.fullmatch(r"\d{8}-\d{6}", old) and old != wid and (self.prog / "writing" / f"{old}.json").is_file():
             record["rewrite_of"] = old
         # A rewrite (Check again, a past text written again) is feedback: no evidence of their writing (its corrections and
-        # the model answer were to hand), and only the corrections the text it rewrites didn't have count as mistakes and
-        # become cards (the same wrong words are the same error, counted once).
+        # the model answer were to hand), for the course or the Learner Mind, no Test out score, and only the corrections
+        # the text it rewrites didn't have count as mistakes and become cards (the same wrong words are the same error,
+        # counted once).
         errs = [e for e in out.get("errors") or [] if isinstance(e, dict)]
         was = _read_json(self.prog / "writing" / f"{record['rewrite_of']}.json", {}) if record.get("rewrite_of") else {}
         had = {norm_key(str(e.get("wrong") or "")) for e in ((was if isinstance(was, dict) else {}).get("feedback") or {}).get("errors") or [] if isinstance(e, dict)} - {""}
@@ -5037,7 +5046,9 @@ class DeutschAPI:
             if req.get("unit") in self.meta:
                 p = self._unit_prog(st, req["unit"])
                 p["steps"]["write"] = p["steps"].get("write") or _now()
-            if testout:
+            # (a rewrite doesn't score Test out's text nor replace its part: it has no `clear`, and the page says it is
+            # feedback only)
+            if testout and not record.get("rewrite_of"):
                 record["clear"] = self._testout_scored(st, req["unit"], "write", record)  # (written with it below, for whoever reads the text later)
             self.save(st)  # (its minutes are counted by the page while you write)
             # (what became of its corrections as cards, which the feedback says: write.js cardsLine)
@@ -5051,10 +5062,11 @@ class DeutschAPI:
         self.log("write", task[:80], id=wid, words=record["words"], **({"unit": req["unit"]} if req.get("unit") in self.meta else {}),
                  **({"band": record["band"]} if isinstance(record["band"], (int, float)) else {}),
                  **({"task_kind": kind} if kind else {}), **({"rewrite_of": record["rewrite_of"]} if record.get("rewrite_of") else {}),
-                 **({"testout": True, "score": c.get("score"), "ok": bool(c.get("ok")), "mistakes": c.get("mistakes") or 0} if testout else {}),
+                 **({"testout": True, **({"score": c.get("score"), "ok": bool(c.get("ok")), "mistakes": c.get("mistakes") or 0} if c else {})} if testout else {}),
                  **({"secs": int(active)} if isinstance(active, (int, float)) and not isinstance(active, bool) and 1 <= active <= 6 * 3600 else {}))
-        self._take(out, "write:" + wid, "write")
-        self._learn("write:" + wid)
+        if not record.get("rewrite_of"):  # (a rewrite is no new evidence for the Learner Mind either: the text it rewrites gave it)
+            self._take(out, "write:" + wid, "write")
+            self._learn("write:" + wid)
         return record
 
     def _do_reader(self, req):
@@ -5603,25 +5615,30 @@ class DeutschAPI:
         in Review while the editor fails or waits. The first MISTAKE_CARDS errors only. A correction of capital letters
         only ("haus" → "Haus") makes no card, on purpose: Review never marks capitals wrong (common.js check: they pass
         with a warning), so such a card could never be failed; it still counts as a mistake (the kind "capitalisation",
-        _mistake) and the feedback says why it is no card. Returns the ids of the cards it made (a mistake with a card
-        already makes none: _mistake_again). tally: a dict that gets what became of each
-        error, as the feedback says it (write.js cardsLine): new, later (waits for a later level, parked), back (known
-        for good, back in Review), had (a card already), dropped (its card the editor dropped), caps (a capital letter
-        only), over (past MISTAKE_CARDS, then max: that number); only the counts that aren't 0."""
+        _mistake) and the feedback says why it is no card. Nor does one of punctuation only, or of punctuation and
+        capitals ("ich glaube dass" → "ich glaube, dass"), which Review doesn't mark wrong either. The same error twice
+        in one text is told once. Returns the ids of the cards it made (a mistake with a card already makes none:
+        _mistake_again). tally: a dict that gets what became of each error, as the feedback says it (write.js
+        cardsLine): new, later (waits for a later level, parked), back (known for good, back in Review), had (a card
+        already), dropped (its card the editor dropped), caps (a capital letter only), punct (punctuation only, or with
+        capitals), over (past MISTAKE_CARDS, then max: that number); only the counts that aren't 0."""
         cards, res, st = self.cards(), self._level_resolvers(), self.state()
         gate = self.gate_level(st)
-        made, n = [], {"over": max(0, len(errors) - MISTAKE_CARDS)}
+        made, seen, n = [], set(), {"over": max(0, len(errors) - MISTAKE_CARDS)}
 
         def count(k):
             n[k] = n.get(k, 0) + 1
 
         for e in errors[:MISTAKE_CARDS]:
             wrong, right = (e.get("you_said") or e.get("wrong") or "").strip(), (e.get("better") or e.get("right") or "").strip()
-            if not wrong or not right or norm_key(wrong) == norm_key(right):
+            if not wrong or not right or _review_key(wrong) == _review_key(right):
                 if wrong and right and " ".join(wrong.split()) != " ".join(right.split()):
-                    count("caps")
+                    count("caps" if norm_key(wrong) == norm_key(right) else "punct")
                 continue
             cid = mistake_id(cards, wrong, right)
+            if cid in seen:  # (the same error again in this text: told once, as what its first became)
+                continue
+            seen.add(cid)
             if cid in cards:
                 c = cards[cid]
                 count("back" if self._mistake_again(cards, cid, src) else "dropped" if c.get("dropped") else "later" if c.get("state") == "parked" else "had")

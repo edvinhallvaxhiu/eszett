@@ -93,7 +93,8 @@ practice only adds to what's done and right. Units whose Check was passed before
 **Test out.** On a unit not yet clear: the Check, a short conversation (5-8 turns, the mission's first four goals) and a
 short text (half the task's words), each scored as above; the talk needs at least five turns from the learner (one
 whose feedback couldn't be written isn't a try: it is scored once *Get feedback again* writes it, unless a later
-Test out talk was scored meanwhile), and a
+Test out talk was scored meanwhile), the text's Check again is feedback only (§6: a rewrite doesn't score the part, so
+each opening of the text starts afresh, also in Tandem), and a
 Check passed the usual way counts for the Check part. All three passed mark the unit clear (`tested_out`, with the
 scores) and put its words into Review as known: a review state with a stability of 21-35 days, due on days spread
 around that, never one of the day's new cards ("seeded"), nor a review sitting in Done today or a word known until its
@@ -665,16 +666,20 @@ feedback (structured, from Claude) gives:
 - An estimated level.
 - A model version at one level above yours.
 - *Rewrite it*: you fix it yourself and get rechecked. A rewrite (`rewrite_of`) is feedback: it is no evidence of your
-  writing level (the corrections and the model answer were to hand), and only corrections the text it rewrites didn't
-  have (other wrong words) count as mistakes and become cards. A unit's task still counts for its unit.
+  writing level (the corrections and the model answer were to hand), nor for the Learner Mind, it doesn't score or
+  replace Test out's text part (the page says so), and only corrections the text it rewrites didn't have (other wrong
+  words) count as mistakes and become cards. A unit's task still counts for its unit. A Prüfung's task keeps its draft
+  and its last marked text apart from the same task practised on the Write page, so its first marking is its own.
 
 Errors become mistake cards, one for each wrong span and its correction (`mistake_id`: a span is short, "der", so the
 same span put right another way is another mistake and another card; the first keeps the id of the span alone), from
 the first twelve errors of a text (`MISTAKE_CARDS`). The feedback says what became of them (the record's `cards`): how
 many became cards, came back into Review, already had a card, wait for a later level, were dropped by the card editor
-before, are a capital letter only, or came past the twelve; with the setting *Only in the debrief*, that none did. A
-correction of capitals only makes no card on purpose: Review never marks capitals wrong (they pass with a warning), so
-the card could never be failed; it still counts as a mistake of the kind *capitalisation*.
+before, are a capital letter only, are punctuation only, or came past the twelve; with the setting *Only in the
+debrief*, that none did. A correction of capitals only makes no card on purpose: Review never marks capitals wrong (they
+pass with a warning), so the card could never be failed; it still counts as a mistake of the kind *capitalisation*. Nor
+does a correction of punctuation only, or of punctuation and capitals (`_review_key`), which Review doesn't mark wrong
+either. The same error twice in one text is one card, and told once.
 
 ## 7. Input: Hören & Lesen
 
