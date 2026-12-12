@@ -226,17 +226,18 @@ export const afterBatch = (key) => { const was = justEnded === key; justEnded = 
     how: {intro (hidden meanwhile), key (the page's: unit:<id>, pack:<id>), path (its save: unit/<id>/words,
     wordbank/<id>/words), done(the last answer)}. The last save says the batch ended (end, the batch's count, its active
     seconds), so Tandem's Submit can say the batch finished and how long it took (agentic.py ACTIVITY "words"); the
-    teacher hears of it when the learner hands the page's work in.
+    teacher hears of it when the learner hands the page's work in. Its count is every word the batch learnt that day,
+    those saved before a reload too (the page then leaves them out of the batch it gives, as the server knows them).
     Nothing learnt is lost on a reload or a closed tab: the batch's progress is kept in the browser under the page's key
     for this learner (keptRounds), and the words not saved yet go as the page closes. Started again the same day, the
-    batch goes on: words met or tried are not met again, each word's counts and first answer stand, and so does its time. Its end
-    drops it. */
+    batch goes on: words tried, or whose group's practice had begun, are not met again (a word only shown before the
+    reload is shown again), each word's counts and first answer stand, and so does its time. Its end drops it. */
 export function learnSession(host, how, batch) {
   if (how.intro) how.intro.hidden = true;
   const key = ownKey(`learn.${how.key}`), today = new Date().toDateString();
   const kept = keptRounds(store.get(key, null), today);
   // (each by a word's German: counts, wordRounds' {right, missed, tries}; first, its first answer's grade; met, the
-  // words shown; saved, the words the server has taken)
+  // words whose group's practice began; saved, the words the server has taken)
   const counts = { right: kept.right, missed: kept.missed, tries: kept.tries };
   const first = new Map(Object.entries(kept.first)), met = new Set(kept.met), saved = new Set(kept.saved), flying = new Set();
   let ended = false; // (the batch's end saved: nothing kept after it)
@@ -284,11 +285,13 @@ export function learnSession(host, how, batch) {
     meeting = groups[g].filter((w) => !met.has(w.de) && !counts.tries[w.de]);
     return meeting.length ? meet(0) : practise();
   };
-  const practise = () => { rounds = wordRounds(groups[g].map((w) => w.de), WORD_RIGHT, counts); recall(); };
+  // (met once the group's practice begins, not as a word is shown: a word on screen for a moment before a reload, or
+  // hours before the batch goes on, would otherwise be asked from its English without being met again)
+  const practise = () => { meeting.forEach((w) => met.add(w.de)); keep(); rounds = wordRounds(groups[g].map((w) => w.de), WORD_RIGHT, counts); recall(); };
   const meet = (k) => {
     phase = "meet";
     const w = meeting[k], n = batch.indexOf(w) + 1, lastOne = k === meeting.length - 1;
-    met.add(w.de); keep();
+    keep(); // (its time so far)
     host.innerHTML = `<section class="card learn-card">
       <div class="learn-top"><span class="eyebrow">New word ${n} of ${batch.length}</span><span class="muted small">${esc(w.pos)}</span></div>
       <div class="learn-de">${sayBtn(w.de)}<span class="de-text">${esc(w.de)}</span></div>
@@ -360,7 +363,10 @@ export function learnSession(host, how, batch) {
     host.innerHTML = `<section class="card"><p>Saving…</p></section>`;
     state("");
     let r;
-    try { r = await save({ end: true, batch: results.length, secs: secs() }); }
+    // (the batch's words learnt that day, from the kept record: after a reload, a word saved before it is no longer in
+    // the batch the page gives, though its time is in secs)
+    const all = Object.keys(counts.right).filter(learnt).map(result);
+    try { r = await save({ end: true, batch: all.length, secs: secs() }); }
     catch (e) { // nothing is lost: what wasn't saved goes again with the retry
       host.innerHTML = `<section class="card"><p>Couldn't save your words: ${esc(e.message)}</p><div class="row-gap"><button class="btn primary" id="save-again">Try again</button></div></section>`;
       $("#save-again", host).onclick = finish;
@@ -368,8 +374,8 @@ export function learnSession(host, how, batch) {
     }
     ended = true;
     try { localStorage.removeItem(key); } catch {} // (the batch ended: nothing to go on from)
-    const right = results.filter((x) => x.grade > 1).length;
-    toast(`${results.length} words learned · ${right} right first time`);
+    const right = all.filter((x) => x.grade > 1).length;
+    toast(`${all.length} words learned · ${right} right first time`);
     refreshBadges();
     await how.done(r);
   };

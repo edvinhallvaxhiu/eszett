@@ -409,7 +409,9 @@ marks it `"ahead": true`, and Today counts it as a review card answered, once.
   same word never comes twice running, and when one word is left a learnt one is asked in between, so its last answer
   is recalled and not copied. A word is saved once it gets there (in a unit or a pack: every 5 words, at the batch's
   end and as the page closes, so a reload loses none, and the server takes a word once; a batch under way is kept in
-  the browser for that page and learner, and started again the same day it goes on where it was, no word met again).
+  the browser for that page and learner, and started again the same day it goes on where it was: a word tried, or in a
+  group whose practice had begun, is not met again, and a word only shown before the reload is shown again; its end
+  counts every word the batch learnt that day, those saved before a reload too).
   Its first answer sets its first review: missed is Again, right is Good. Never Easy: a word typed minutes after it was
   shown says little about whether it will last, and Easy would put its first review 16 days out (Good: 3).
 - *What counts.* New vocabulary: a unit's Words step, a word bank pack, and words and phrases the learner adds (the word
