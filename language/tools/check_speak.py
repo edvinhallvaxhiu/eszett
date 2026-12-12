@@ -316,7 +316,7 @@ __BLOCK__
 __ANSWERED__
   out.answered = !b.has.has("veiled"); out.helpAfterAnswer = helped.text;
   const c = claudeTurn(); out.cVeiled = c.has.has("veiled");
-  toggle.onchange({ target: { checked: false } });
+  toggle.onchange({ target: { checked: false, blur() {} } });
   out.off = !c.has.has("veiled") && stored["p1.speak.hideText"] === false && !claudeTurn().has.has("veiled");
   return out;
 }

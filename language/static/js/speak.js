@@ -438,6 +438,7 @@ function session(view, sess, opt) {
   $("#hide-text", view).onchange = (e) => {
     opt.hideText = e.target.checked;
     store.set(ownKey("speak.hideText"), opt.hideText);
+    e.target.blur(); // (Space is the microphone's again, not this switch's)
     if (!opt.hideText) $$(".turn.veiled", turns).forEach(unveil);
   };
   const paintClaude = (el, text, done) => {
