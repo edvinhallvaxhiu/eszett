@@ -337,6 +337,59 @@ console.log(JSON.stringify({ on: run(true), off: run(false) }));
     check('store.get(ownKey("speak.hideText"), false) === true' in js, "it starts off, unless the learner turned it on")
 
 
+def check_leave():
+    """Leaving a live conversation by the sidebar, a link or the back key asks first once the learner has said something
+    (speak.js onNav, in the words of Tandem's role-play card: playground.js); Leave goes on, Cancel stays; not in Tandem,
+    not before a turn, nor once it has ended. Run in node, with a stand-in for the Navigation API."""
+    node = shutil.which("node")
+    if not node:
+        print("skip  speak.js's leave guard needs node")
+        return
+    js = (HERE.parent / "static" / "js" / "speak.js").read_text(encoding="utf-8")
+    pg = (HERE.parent / "static" / "js" / "playground.js").read_text(encoding="utf-8")
+    note = js[js.index("const leaveNote ="):js.index("\n", js.index("const leaveNote ="))]
+    block = js[js.index("  // Leaving by the sidebar"):js.index("  const onHide = ()")]
+    test = """
+__NOTE__
+async function run(c) {
+  let listener = null, asked = [], went = [];
+  const window = { navigation: { addEventListener: (t, fn) => { listener = fn; }, traverseTo: (k) => went.push("traverse " + k), navigate: (u, o) => went.push("navigate " + u + " " + o.history) } };
+  const location = { href: "app#/de/speak?mode=free" };
+  const document = { getElementById: () => ({ classList: { contains: (x) => x === "teacher-mode" && !!c.tandem } }) };
+  const confirmDialog = async (o) => { asked.push(o); return c.yes; };
+  const meta = { mode: c.mode || "free" }, sess = { turns: c.turns || [] };
+  let stopped = !!c.stopped, said = (sess.turns || []).filter((t) => t.who === "you").length, leaveOk = false;
+__BLOCK__
+  let prevented = false;
+  listener({ cancelable: c.cancelable !== false, navigationType: c.type || "push", destination: { url: "app#/de/review", key: "k1", sameDocument: true }, preventDefault: () => { prevented = true; } });
+  await new Promise((r) => setTimeout(r, 0));
+  return { prevented, asked, went };
+}
+const you = [{ who: "partner", text: "Hallo" }, { who: "you", text: "Hallo!" }];
+const out = {};
+for (const [k, c] of Object.entries({ said: { turns: you, yes: true }, cancel: { turns: you, yes: false }, back: { turns: you, yes: true, type: "traverse" },
+    none: { turns: [{ who: "partner", text: "Hallo" }], yes: true }, tandem: { turns: you, tandem: true }, ended: { turns: you, stopped: true },
+    stuck: { turns: you, cancelable: false }, thema: { turns: you, yes: false, mode: "thema" } })) out[k] = await run(c);
+console.log(JSON.stringify(out));
+""".replace("__NOTE__", note).replace("__BLOCK__", block)
+    done = subprocess.run([node, "--input-type=module", "-e", test], capture_output=True, text=True)
+    r = json.loads(done.stdout) if done.returncode == 0 else {}
+    check(bool(r), f"speak.js's leave guard runs ({done.stderr.strip()[:300]})")
+    if not r:
+        return
+    a = r["said"]["asked"]
+    check(r["said"]["prevented"] and len(a) == 1 and a[0]["ok"] == "Leave" and r["said"]["went"] == ["navigate app#/de/review push"],
+          "once they have said something, leaving asks first, and Leave goes where they were going")
+    card = "A conversation ends when you leave it. End it first (End & get feedback)."
+    check(card in pg and a[0]["body"] == "A conversation ends when you leave it. End it first (End & feedback).",
+          f"in the words of Tandem's role-play card, with this page's End ({a[0]['body']})")
+    check(r["cancel"]["prevented"] and r["cancel"]["went"] == [], "Cancel stays in the conversation")
+    check(r["back"]["went"] == ["traverse k1"], "the back key, allowed, goes back")
+    check(not any(r[k]["prevented"] or r[k]["asked"] for k in ("none", "tandem", "ended", "stuck")),
+          "nothing is asked before their first turn, in Tandem (its panel keeps the page), once it has ended, or where the browser can't wait")
+    check("End it first (Submit for review)" in r["thema"]["asked"][0]["body"], "a Thema talk names its own button")
+
+
 def check_edges(de, fake):
     # A start overtaken while it plans (a reload, a quick back and forth) doesn't become the conversation.
     later = {}
@@ -842,6 +895,7 @@ def main():
         check_tags()
         check_page_parse()
         check_hide_text()
+        check_leave()
         check_debrief(de, fake)
         check_edges(de, fake)
         check_rule(de)

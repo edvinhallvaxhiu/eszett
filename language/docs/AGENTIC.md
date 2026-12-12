@@ -168,7 +168,8 @@ do it only while they are the page on stage (`core.js inFront`).
 role-play card's conversation on the canvas, from the moment its Start is pressed) isn't put behind another card, nor
 the panel closed: the learner is told, gently, that a speaking session ends when you leave it. What the teacher opens
 meanwhile waits on the rail, marked new. Browser back still leaves it, as before: a page with something live never
-sleeps (`core.js sleepPage`), it is unmounted, which ends the conversation.
+sleeps (`core.js sleepPage`), it is unmounted, which ends the conversation. (Outside Tandem, the Speak page asks first:
+DESIGN §4, Leaving.)
 
 **Nothing in the panel moves by itself** (R43). The text read aloud (a unit's Read & listen, a Listen & read text) keeps
 its spoken line in view only within the text's own scroller, never the page's: in the panel the text and its questions

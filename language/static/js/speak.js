@@ -1,6 +1,6 @@
 // Deutsch · Speak: voice conversations with Claude. You talk; Whisper (on this Mac) hears you; Claude answers in German
 // and its reply is spoken as it streams. Ends in a debrief: your mistakes, better phrases, a level estimate.
-import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, store, apiHeaders, renderMarkdown, mayFocus, render as redraw } from "/js/core.js";
+import { $, $$, esc, icon, ICONS, pageContext, toast, refreshBadges, store, apiHeaders, renderMarkdown, mayFocus, render as redraw, confirmDialog } from "/js/core.js";
 import { de, job, onServer, speak, prefetch, stopSpeaking, sayBtn, refreshAzure, bandName, studyKind, busyStudying, diffWords, deThread, LEVELS, ownKey, hubTabs, fold, fmtDate, addedText, fmtDuration, hardBreaks, followEnd } from "./common.js";
 import { voiceMeter } from "./voice-meter.js";
 import { Mic, hear } from "./mic.js";
@@ -259,6 +259,8 @@ function prepare(view, { t, p }, onStart) {
 }
 
 /* ======================= a session ======================= */
+// (the words of Tandem's role-play card, playground.js leaving, with this page's own End)
+const leaveNote = (meta) => `A conversation ends when you leave it. End it first (${meta.mode === "thema" ? "Submit for review" : "End & feedback"}).`;
 // Where Back goes: a unit's mission back to its unit, a practice test's Sprechen to its test, anything else to Speak.
 // A guided dialogue opened from a Playground card goes back to that card, which takes its review (cards/speak.js).
 const GUIDED_CARD = "de.guided.card"; // sessionStorage: {key, spec, back} of the card that opened it
@@ -370,7 +372,7 @@ async function begin(view, s, vs, req, here, resumed) {
   // (Tandem's panel asks before it puts this page behind another card: a conversation ends when its page goes, as when
   // the learner leaves it for another page, so the panel stays on it and says so)
   return { unmount() { current?.stop(); current = null; },
-    leaving: () => (current?.live ? "A speaking session ends when you leave it. End it first." : "") };
+    leaving: () => (current?.live ? leaveNote(meta) : "") };
 }
 
 function session(view, sess, opt) {
@@ -380,6 +382,7 @@ function session(view, sess, opt) {
   let state = "idle", mic = null, stopped = false, paused = false, replyText = "", spokenUpTo = 0, replyEl = null, replyDone = true;
   let pending = null; // a turn Whisper heard, in view before it is sent: {text, secs, timer, wait}
   let editedSecs = []; // the speaking time of a heard turn moved to the typing field: it goes with what is sent from there
+  let said = (sess.turns || []).filter((t) => t.who === "you").length, leaveOk = false; // (their turns: leaving asks once there is one, onNav)
   const ttsQueue = [];
   let ttsBusy = false, hushed = false; // hushed: Space interrupted the reply still streaming in
   let sayTail = null; // the reply's last sentence, sent to the voice at </say> before the reply was done (queueSentences)
@@ -713,6 +716,7 @@ function session(view, sess, opt) {
     } catch (e) { toast(e.message); listen(); }
   };
   const send = async (text, extra = {}, how = null) => {
+    said++;
     $(".help-row", turns)?.remove(); // (help was for the line this answers)
     $$(".turn.veiled", turns).forEach(unveil); // (answered: its text is theirs to read now)
     addTurn("you", `<div class="bubble de-text">${esc(text)}</div>`);
@@ -950,6 +954,21 @@ function session(view, sess, opt) {
     } catch (e) { toast(e.message); location.hash = "#/de/speak"; }
   };
 
+  // Leaving by the sidebar, a link or the back key once they have said something: asked first, in the words and the
+  // dialog Tandem's panel uses for its card's conversation. Not in Tandem, whose panel keeps a live page itself
+  // (teacher-mode.js); and only where the browser lets a navigation wait (the Navigation API's navigate, cancelable).
+  const onNav = (e) => {
+    const to = e.destination;
+    if (stopped || leaveOk || !said || !e.cancelable || !to.sameDocument || to.url === location.href || document.getElementById("app")?.classList.contains("teacher-mode")) return;
+    e.preventDefault();
+    confirmDialog({ title: "Leave this conversation?", body: leaveNote(meta), ok: "Leave" }).then((yes) => {
+      if (!yes || stopped) return;
+      leaveOk = true;
+      if (e.navigationType === "traverse") window.navigation.traverseTo(to.key);
+      else window.navigation.navigate(to.url, { history: e.navigationType === "replace" ? "replace" : "push" });
+    });
+  };
+  window.navigation?.addEventListener("navigate", onNav);
   const onHide = () => { // the page is going away (a reload, a profile switch, quitting): still end the process
     if (!stopped) fetch("/api/de/voice/drop", { method: "POST", keepalive: true,
       headers: { ...apiHeaders, "Content-Type": "application/json" }, body: JSON.stringify({ session: sid, soon: true }) });
@@ -960,6 +979,7 @@ function session(view, sess, opt) {
     stopped = true;
     liveSet(null);
     window.removeEventListener("pagehide", onHide);
+    window.navigation?.removeEventListener("navigate", onNav);
     if (!ended) de("voice/drop", { session: sid }).catch(() => {}); // left without feedback: end its Claude process
     dropHeard(); // (a turn heard but not yet sent goes with the session)
     interrupt(); off(); clearInterval(clock); clearInterval(monoClock); busyStudying(false);

@@ -243,6 +243,10 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
   they were made). One over that still gets its whole feedback and its mistake cards, but its page says plainly that it
   was mostly typed and doesn't count for speaking, and nothing of it is booked as speaking (`mostly_typed` on the
   record). Without speech recognition, or when the page couldn't open the microphone, typing counts.
+- **Leaving:** A conversation ends when its page goes, without feedback. Once the learner has said something, leaving
+  it by the sidebar, a link or the back key asks first, in the words Tandem's role-play card uses ("A conversation ends
+  when you leave it. End it first (End & feedback)."): *Leave* goes on, *Cancel* stays (`speak.js onNav`, where the
+  browser lets a navigation wait: the Navigation API). In Tandem the panel keeps a live page itself (AGENTIC.md).
 - **Rescue phrases:** What a learner says when they're lost, honoured by the partner in role: "Noch einmal, bitte.",
   "Langsamer, bitte.", "Wie bitte?", "Ich verstehe das nicht.", "Was bedeutet …?", "Wie sagt man … auf Deutsch?",
   "Einen Moment, bitte."; from B1 also "Können Sie das bitte anders erklären?", "Mir fällt das Wort nicht ein." and
