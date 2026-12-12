@@ -163,10 +163,12 @@ def main():
         # A save sent again (as the page closed, then when the batch goes on after a reload): a word learnt already is
         # taken once, its card and the log as they were (unit.js learnSession, deutsch.py _words_met).
         was, lines = de.cards()["w:" + deutsch.norm_key(u["words"][0]["de"])], (Path(tmp) / "log.jsonl").read_text().count('"words"')
+        de.mind._queue(lambda q: q.update(jobs=[]))  # (the batch's own ingest gone: a resend must queue none)
         de.post("unit/a1-01/words", {"results": [{"de": u["words"][0]["de"], "grade": 1}]})
-        check("a word's save sent again changes nothing: one answer, no second log line",
+        check("a word's save sent again changes nothing: one answer, no second log line, nothing for the Learner Mind",
               de.cards()["w:" + deutsch.norm_key(u["words"][0]["de"])] == was and was["reps"] == 1
-              and (Path(tmp) / "log.jsonl").read_text().count('"words"') == lines, str(de.cards()["w:" + deutsch.norm_key(u["words"][0]["de"])]))
+              and (Path(tmp) / "log.jsonl").read_text().count('"words"') == lines and not de.mind.jobs(),
+              str([de.cards()["w:" + deutsch.norm_key(u["words"][0]["de"])], de.mind.jobs()]))
         code, r = de.post("unit/a1-01/words", {"results": [{"de": u["words"][1]["de"], "grade": 3}], "end": True, "batch": 15})
         last = [json.loads(x) for x in (Path(tmp) / "log.jsonl").read_text().splitlines() if '"words"' in x][-1]
         check("…with the batch's end: the end is logged, its words not counted again", last.get("end") is True and last["detail"].endswith(": 0 words")

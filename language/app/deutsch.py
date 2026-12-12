@@ -3298,13 +3298,13 @@ class DeutschAPI:
                 if seen >= len(u["words"]):
                     p["steps"]["words"] = p["steps"].get("words") or _now()
                 self.save(st)
-                if req["results"] or req.get("end"):  # (a save sent again, every word of it learnt already: no line)
+                if req["results"] or req.get("end"):  # (a save sent again, every word of it learnt already: no line, nothing to learn from)
                     self.log("words", f"{uid}: {len(req['results'])} words", **_batch_end(req), **_missed_words(req, byde), **_learnt_words(req, byde))
-                # (the page saves every 5 words: a session-long wait merges them into one ingest, not one Claude call each)
-                self._learn(f"unit:{uid}:words", {"results": [{"de": str(r.get("de"))[:60], "grade": r.get("grade"),
-                                                               **({"missed": r["missed"]} if isinstance(r.get("missed"), int) else {})}
-                                                              for r in req["results"]][:60]},
-                            delay=15 * 60)
+                    # (the page saves every 5 words: a session-long wait merges them into one ingest, not one Claude call each)
+                    self._learn(f"unit:{uid}:words", {"results": [{"de": str(r.get("de"))[:60], "grade": r.get("grade"),
+                                                                   **({"missed": r["missed"]} if isinstance(r.get("missed"), int) else {})}
+                                                                  for r in req["results"]][:60]},
+                                delay=15 * 60)
                 return 200, {"status": self.unit_status(st, uid), "seen": seen}
             if m := re.fullmatch(r"wordbank/([a-z0-9-]+)/words", path):
                 # Words met in a word bank pack: each becomes a card, as in a unit's Words step.
