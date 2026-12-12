@@ -480,7 +480,8 @@ def check_again(de):
     change = de._editor_log(cards["m:mit der zug"], "retired", "right three times in a row, the last after a week or more")
     cards["m:mit der zug"].update(suspended=True, retired=now - 86400)
     cards["m:mit die bahn"] = mistake_card("m:mit die bahn", "mit die Bahn", "mit der Bahn")
-    cards["m:mit der bahn"] = mistake_card("m:mit der bahn", "mit der Bahn", "mit der Bahn!", curated=True, suspended=True, merged_into="m:mit die bahn")
+    # (a correction of punctuation only makes no card, check_no_cards: the merged one is a real mistake)
+    cards["m:mit den bahn"] = mistake_card("m:mit den bahn", "mit den Bahn", "mit der Bahn", curated=True, suspended=True, merged_into="m:mit die bahn")
     cards["m:mit die bahn"].update(suspended=True, retired=now - 86400)
     cards["m:ich bin gegangen"] = mistake_card("m:ich bin gegangen", "ich bin gegangen", "ich ging", suspended=True, dropped="not a real mistake")
     cards["m:in die schule"] = mistake_card("m:in die schule", "in die Schule", "in der Schule")
@@ -490,7 +491,7 @@ def check_again(de):
     D.DeutschAPI.curate_async = lambda self: None
     try:
         made = de._mistake_cards([{"wrong": "mit der Zug", "right": "mit dem Zug", "topic": "Dativ"},
-                                  {"wrong": "mit der Bahn", "right": "mit der Bahn!", "topic": "Dativ"},
+                                  {"wrong": "mit den Bahn", "right": "mit der Bahn", "topic": "Dativ"},
                                   {"wrong": "ich bin gegangen", "right": "ich ging", "topic": "Präteritum"},
                                   {"wrong": "in die Schule", "right": "in der Schule", "topic": "Dativ"}], "writing 20261212-100000")
     finally:
@@ -501,7 +502,7 @@ def check_again(de):
           and c["streak"] == 3 and c["returned"].get("was") == "retired" and c["returned"].get("where") == "writing",
           "a mistake known for good, made again: back in Review due now, its memory and its right answers in a row kept, its face saying where")
     m = cards["m:mit die bahn"]
-    check(not m.get("suspended") and m["due"] <= time.time() and cards["m:mit der bahn"].get("merged_into") == "m:mit die bahn",
+    check(not m.get("suspended") and m["due"] <= time.time() and cards["m:mit den bahn"].get("merged_into") == "m:mit die bahn",
           "…one merged into another card: that card comes back, the merged one stays merged")
     check(cards["m:ich bin gegangen"].get("suspended") and cards["m:ich bin gegangen"].get("dropped") and "returned" not in cards["m:ich bin gegangen"],
           "…one the card editor dropped: the drop stands")
@@ -643,6 +644,32 @@ def check_tally(de):
     check("Your corrections are now review cards" not in wjs and "cardsLine(rec.cards)" in wjs, "the feedback no longer says every correction is a review card")
 
 
+def check_no_cards(de):
+    """A correction of punctuation only, or of punctuation and capitals, makes no card (Review's check passes the wrong
+    text, so the card could never be failed), and the feedback says so; the same error twice in one text is one card,
+    told once (not "already has a card": there was none before this text)."""
+    curate = D.DeutschAPI.curate_async
+    D.DeutschAPI.curate_async = lambda self: None
+    n = {}
+    try:
+        made = de._mistake_cards([{"wrong": "nach hause", "right": "nach Hause.", "topic": "Großschreibung"},
+                                  {"wrong": "ich glaube dass", "right": "ich glaube, dass", "topic": "Komma"},
+                                  {"wrong": "geht's", "right": "gehts", "topic": "Apostroph"},
+                                  {"wrong": "zum Fußball Spiel", "right": "zum Fußball-Spiel", "topic": "Bindestrich"},
+                                  {"wrong": "mit die Bus", "right": "mit dem Bus", "topic": "Dativ"},
+                                  {"wrong": "mit die Bus", "right": "mit dem Bus", "topic": "Dativ"}], "writing 20261212-130000", None, n)
+    finally:
+        D.DeutschAPI.curate_async = curate
+    cards = de.cards()
+    check(made == ["m:zum fußball spiel", "m:mit die bus"] and not any(k.startswith(("m:nach hause", "m:ich glaube dass", "m:geht's")) for k in cards),
+          f"a correction of punctuation only, or punctuation and capitals, makes no card; a hyphen Review does check makes one ({made})")
+    check(n == {"punct": 3, "new": 2}, f"…and the same error twice in one text is one card, not one said to have had a card before ({n})")
+    if shutil.which("node"):
+        line = cards_line(n)
+        check(line == "Of your corrections, 2 became review cards; 3 are punctuation only (or punctuation and capitals): no cards, as Review doesn't mark either wrong.",
+              f"…and the feedback says so: {line}")
+
+
 def check_rewrite(de):
     """A rewrite (Check again, rewrite_of) is feedback only: no writing evidence, its errors that the text it rewrites had
     aren't counted again nor carded, and only a new error is."""
@@ -653,10 +680,19 @@ def check_rewrite(de):
     two = {"wrong": "wegen den Regen", "right": "wegen des Regens", "why": "w", "topic": "Genitiv", "point": "", "level": "A1"}
     out = {"corrected": "x", "scores": {"task": 2, "coherence": 2, "vocabulary": 2, "structures": 2}, "band": 1.5, "summary": "s",
            "next_focus": "n", "model_text": "m", "errors": [one]}
-    first = fake_write(de, out, {"task": "Über mich", "text": "Ich wohne hier seit drei Jahre."})
-    time.sleep(1.1)  # (a text's id is its second)
-    again = fake_write(de, {**out, "band": 3.5, "errors": [dict(one, right="seit drei Jahren."), two]},
-                       {"task": "Über mich", "text": "Ich wohne hier seit drei Jahre, wegen den Regen.", "rewrite_of": first["id"]})
+    took = []  # (what the Learner Mind was given: its evidence, mind.take, and the maintainer's ingest jobs, mind.enqueue)
+    real_take, real_enqueue = de.mind.take, de.mind.enqueue
+    de.mind.take = lambda out, src, role, **kw: took.append(("take", src))
+    de.mind.enqueue = lambda kind, ref, **kw: took.append((kind, ref))
+    try:
+        first = fake_write(de, {**out, "memory_refs": [{"id": "g-dativ", "sign": -1, "note": "n"}]}, {"task": "Über mich", "text": "Ich wohne hier seit drei Jahre."})
+        time.sleep(1.1)  # (a text's id is its second)
+        again = fake_write(de, {**out, "band": 3.5, "errors": [dict(one, right="seit drei Jahren."), two], "memory_refs": [{"id": "g-dativ", "sign": -1, "note": "n"}]},
+                           {"task": "Über mich", "text": "Ich wohne hier seit drei Jahre, wegen den Regen.", "rewrite_of": first["id"]})
+    finally:
+        de.mind.take, de.mind.enqueue = real_take, real_enqueue
+    check(took == [("take", f"write:{first['id']}"), ("ingest", f"write:{first['id']}")],
+          f"a rewrite is no new evidence for the Learner Mind: only the text it rewrites was taken and learnt from ({took})")
     st = de.state()
     check(again.get("rewrite_of") == first["id"] and [e["src"] for e in st["evidence"] if e["skill"] == "schreiben"] == [f"writing {first['id']}"],
           "a rewrite books no writing evidence (its corrections and the model answer were to hand)")
@@ -771,6 +807,7 @@ def main():
         check_again(de)
         check_ids(de)
         check_tally(de)
+        check_no_cards(de)
         check_rewrite(de)
         check_refresh(de, prog)
         de.shutdown(stt=False)

@@ -155,7 +155,7 @@ in a box of its own; the server keeps the cards (§6).
 | A grammar rule (`grammar.js`), a cheat sheet (`sheets.js`, not fitted for print while behind), a Listen & read text (`input.js`, its voice stops), an explainer (`explainers.js`, its keys not while asleep) | Sleep, with their half, their place and their answers |
 | A word bank pack (`wordbank.js`), Vocabulary (`vocab.js`) | Sleep, a batch or an exercise under way where it was, the voice stopped |
 | A level test (`path.js`), a mixed review (`mix.js`), a Prüfung part (`exam.js`), a practice test part (`tests.js`) | Sleep with their answers. An exam's clock is the time of day: it goes on, said again when it comes back; its audio stops and its keys are let go |
-| Everything else (Review, Speak, Write, the Plan, a plain view…) | Unmounted as on leaving it, and drawn again at its address, scrolled back. Find my level (`placement.js`) is a plain view: a level under way is lost, and its start page offers the last proposal again until the course is there. Write keeps its draft itself, and in Tandem the text last marked on a task comes back with its feedback for 12 hours (`write.js` `KEEP_MS`), so the rewrite can go on after another card was on stage; the manual course's box starts empty after feedback, as before |
+| Everything else (Review, Speak, Write, the Plan, a plain view…) | Unmounted as on leaving it, and drawn again at its address, scrolled back. Find my level (`placement.js`) is a plain view: a level under way is lost, and its start page offers the last proposal again until the course is there. Write keeps its draft itself, and in Tandem the text last marked on a task comes back with its feedback for 12 hours (`write.js` `KEEP_MS`), so the rewrite can go on after another card was on stage (a Prüfung's task keeps its own, apart from the same task practised, `draftName`); the manual course's box starts empty after feedback, as before |
 
 **A page that loads too late.** When the learner (or the teacher) has gone on while a page was loading, the page is
 dropped as it lands, and what it drew in its box goes (with the page asleep there, if it painted over one). The page on
@@ -851,8 +851,9 @@ the unit itself, not from a row, for a unit not started too); `#/de/write/<id>` 
 again with that text in the box and its feedback under it (a unit's counts for its unit; a Prüfung's or a test's is
 feedback only). Records: a text keeps what it was for (`kind`: unit, free, exam, pruefung, test, testout; `label`, the whole
 task, `task_de`, `task_en`, `points`, `min_words`) and the text it rewrites (`rewrite_of`: Check again after feedback, or a
-past text written again; feedback only: no evidence of their level, and only corrections that text didn't have count as
-mistakes and become cards, `_do_write`); a Test out text keeps its score (`clear`), and its log line says it. Reports (`_write_line`):
+past text written again; feedback only: no evidence of their level nor for the Learner Mind, no Test out score, and only
+corrections that text didn't have count as mistakes and become cards, `_do_write`); a Test out text that is no rewrite
+keeps its score (`clear`), and its log line says it. Reports (`_write_line`):
 "Writing, <what it was for>: N words (the task asks M), level shown A2, criteria task 3/4, …, K corrections (their points),
 J on this unit's grammar", then a rewrite's corrections then and now, Test out's score against its bar (passed, not yet, or
 too short), what a Prüfung or a practice test counted it as, the step done, and `write:<id>`; `get_result write:` adds the

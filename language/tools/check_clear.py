@@ -341,8 +341,21 @@ def run(prog, fake):
     short = " ".join(["Ich wohne in Berlin."] * 2)
     rec = de._do_write({"unit": tid, "level": "A1", "task": "t", "text": short, "testout": True})
     check("a text under the short minimum fails", rec["clear"]["ok"] is False and not de.state()["units"][tid].get("tested_out"))
-    t0 = time.time()
     body = " ".join(["Ich wohne in Berlin."] * 6)
+    # A rewrite (Check again, its corrections and the model answer to hand) is feedback only: it doesn't score the part
+    # nor replace it, and its log line has no score (write.js says so on the page).
+    was = dict(de.state()["units"][tid]["testout"]["write"])
+    time.sleep(1.1)  # (a text's id is its second: the rewrite's is another)
+    again = de._do_write({"unit": tid, "level": "A1", "task": "t", "text": body, "testout": True, "rewrite_of": rec["id"]})
+    st = de.state()
+    line = next((e for e in de.recent(5) if e["type"] == "write" and e.get("id") == again["id"]), {})
+    check("a rewrite of Test out's text scores nothing: the part stays as it was, nothing tested out",
+          again.get("rewrite_of") == rec["id"] and "clear" not in again and st["units"][tid]["testout"]["write"] == was
+          and not st["units"][tid].get("tested_out") and line.get("testout") and "score" not in line, f"{again.get('clear')} {line}")
+    ujs = (ROOT / "static" / "js" / "unit.js").read_text(encoding="utf-8")
+    check("…and the page says it is feedback only", "Feedback only: a rewrite doesn't score Test out's text" in ujs and "if (!c) {" in ujs)
+    time.sleep(1.1)
+    t0 = time.time()
     rec = de._do_write({"unit": tid, "level": "A1", "task": "t", "text": body, "testout": True})
     st = de.state()
     check("all three passed: tested out, with the scores", rec["clear"]["ok"] and rec["clear"]["tested_out"] and st["units"][tid]["tested_out"]["check"] == 0.9)

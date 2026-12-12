@@ -216,6 +216,16 @@ console.log(JSON.stringify(r));"""], capture_output=True, text=True)
         out = json.loads(done.stdout) if done.returncode == 0 else done.stderr[:200]
         check(out == [True, False, False, False, True, True, False],
               f"…firstMarking: an opening's first marking counts, Check again and a rewrite drawn again don't, one not recorded leaves it to the next ({out})")
+        # A Prüfung's task keeps its draft and (Tandem) its last marked text apart from the same task practised on the
+        # Write page: a practice text drawn again would make the Prüfung's first marking a rewrite that counted for nothing.
+        code = wjs[wjs.index("const draftName = "):wjs.index("\n", wjs.index("const draftName = ")) + 1]
+        done = subprocess.run([node, "-e", code + """const x = {level: "B1", task_en: "Write an e-mail to a friend about your holiday plans."};
+console.log(JSON.stringify([draftName({...x, kind: "exam"}), draftName({...x, kind: "pruefung"}), draftName({unit: "a1-01", kind: "unit", task_en: "Hallo"}), draftName({test: "t1", kind: "test", task_en: "Hallo"})]));"""],
+                              capture_output=True, text=True)
+        out = json.loads(done.stdout) if done.returncode == 0 else done.stderr[:200]
+        check(out == ["draft.free.Write an e-mail to a friend about your h", "draft.free.pruefung.Write an e-mail to a friend about your h",
+                      "draft.a1-01.Hallo", "draft.test.t1.Hallo"] and "ownKey(draftName(t))" in wjs and "`${draftKey}.fb`" in wjs,
+              f"…a Prüfung's task keeps its draft and last marked text apart from the same task practised, whose draft stays where it was ({out})")
 
 
 def main():

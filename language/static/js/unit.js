@@ -1104,10 +1104,16 @@ function testoutStep(body, ctx) {
     writeTask($("#write-host", body), { unit: id, level: u.level, task_en: u.write.task_en, task_de: u.write.task_de, points: u.write.points, min_words: wmin, testout: true,
       onDone: (rec) => {
         const c = rec.clear;
-        // (the text is marked: the teacher reads how that part went, beside the text and its feedback, writingContext)
-        setContext(ctx, "testout", { testout, note: `The learner finished Test out's short text: ${pc(c?.score)} of its bar ${pc(c?.bar)}, ${c?.ok ? "passed" : "not passed yet"}`
-          + `${c?.mistakes ? ` (${c.mistakes} mistake${c.mistakes === 1 ? "" : "s"} on the unit's grammar)` : ""}${c?.tested_out ? "; with it the unit is tested out" : ""}.` });
-        toast(c?.tested_out ? "Unit clear: tested out" : c?.ok ? "Writing passed" : `Not yet: ${pc(c?.score)}`);
+        // (the text is marked: the teacher reads how that part went, beside the text and its feedback, writingContext. A
+        // rewrite, Check again with the corrections to hand, is feedback only: no score, the part stays as it was)
+        if (!c) {
+          setContext(ctx, "testout", { testout, note: "The learner checked a rewrite of Test out's short text: feedback only, it doesn't score the part, which stays as it was." });
+          $(".fb-host", body)?.insertAdjacentHTML("beforeend", `<p class="muted small">Feedback only: a rewrite doesn't score Test out's text, as the corrections were to hand. The part stays as it was.</p>`);
+        } else {
+          setContext(ctx, "testout", { testout, note: `The learner finished Test out's short text: ${pc(c.score)} of its bar ${pc(c.bar)}, ${c.ok ? "passed" : "not passed yet"}`
+            + `${c.mistakes ? ` (${c.mistakes} mistake${c.mistakes === 1 ? "" : "s"} on the unit's grammar)` : ""}${c.tested_out ? "; with it the unit is tested out" : ""}.` });
+          toast(c.tested_out ? "Unit clear: tested out" : c.ok ? "Writing passed" : `Not yet: ${pc(c.score)}`);
+        }
         const back = document.createElement("div");
         back.className = "row-gap step-end";
         back.innerHTML = `<span class="spacer"></span><a class="btn primary" href="#/de/unit/${id}/testout">${ICONS.arrowLeft}Back to Test out</a>`;
