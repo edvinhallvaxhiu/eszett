@@ -1,15 +1,21 @@
-"""Check the podcast course (language/content/podcast.json; deutsch.py podcast, podcast_for, "podcast/listened") against
+"""Check the Listen & read page's podcast course (language/content/podcast.json; deutsch.py podcast, podcast_for, "podcast/listened") against
 throwaway progress folders: the catalogue itself (three seasons of 40 lessons, ids unique and in order, every unit a
 lesson goes with in the syllabus, a link and a topic on each); a lesson ticked as heard is kept in that learner's
 state.json with its time counted as input on the day, ticked again replaces the time, taken back takes the time off
 again; minutes 0 (heard before) counts nothing; an unknown lesson is a 404; a unit's payload carries its own lessons
 only, with the ones heard; another learner's ticks are their own; and the shared catalogue file is never written.
+The page's texts (node, common.js textSkill; input.js, unit.js read): a listening text shown before its last answer, or
+a unit's text seen with Listen only off, is Lesen evidence, Hören only when heard and hidden to the end; Listen only
+keeps the words from being looked up.
 
 Run: python3 language/tools/check_podcast.py
 """
 
 import hashlib
+import json
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -53,7 +59,31 @@ def minutes(de):
     return round(sum(d.get("input", 0) for d in de.state()["time"].values()), 2)
 
 
+def check_pages():
+    """The texts' evidence (common.js textSkill, run in node) and how input.js and unit.js's read step use it."""
+    js = {n: (ROOT / "static" / "js" / n).read_text(encoding="utf-8") for n in ("common.js", "input.js", "unit.js")}
+    inp, read = js["input.js"], js["unit.js"][js["unit.js"].find("function read(body, ctx)"):js["unit.js"].find("function sounds(body, ctx)")]
+    check("a listening text: shown before the last answer, Lesen evidence and the page says so; heard and hidden, Hören",
+          "textSkill({ shown: !listen || peeked, heard })" in inp and "if (skill) de(\"evidence\", { skill, band" in inp
+          and "if (on && listen && !peeked && n < r.questions.length) { peeked = true;" in inp and "PEEK[1]" in inp and "heard = true;" in inp)
+    check("a unit's text: Listen only keeps its words from being looked up, and its answers are Hören only when it stayed hidden",
+          "if (w && !hideText) return wordPopup(" in read and "let shown = !hideText, heard = false;" in read
+          and "if (!hideText && !reported) shown = true;" in read and "const skill = textSkill({ shown, heard });" in read and 'skill: "lesen"' not in read)
+    node = shutil.which("node")
+    if not node:
+        return print("skip  common.js textSkill needs node")
+    c = js["common.js"]
+    if "export const textSkill" not in c:
+        return check("common.js has textSkill", False)
+    fn = c[c.index("export const textSkill"):]
+    fn = fn[:fn.index(";\n") + 1].replace("export ", "")
+    cases = [{"shown": True, "heard": True}, {"shown": True, "heard": False}, {"shown": False, "heard": True}, {"shown": False, "heard": False}]
+    run = subprocess.run([node, "-e", fn + f"console.log(JSON.stringify({json.dumps(cases)}.map(textSkill)))"], capture_output=True, text=True)
+    check("textSkill: seen is Lesen, heard unseen is Hören, neither is nothing", run.stdout.strip() == '["lesen","lesen","hoeren",null]', run.stdout + run.stderr[:300])
+
+
 def main():
+    check_pages()
     src = ROOT / "content" / "podcast.json"
     before = hashlib.sha256(src.read_bytes()).hexdigest()
     with tempfile.TemporaryDirectory() as tmp:

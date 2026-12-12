@@ -2,7 +2,7 @@
 // the podcast course followed beside this one (its lessons ticked off, each with the units it goes with), and a
 // curated path through real German media, with logged time (input is most of the hours to C1).
 import { $, $$, esc, icon, ICONS, pageContext, toast, store, modal } from "/js/core.js";
-import { de, job, exercise, speak, prefetch, stopSpeaking, studyKind, linesHtml, sayBtn, deThread, LEVELS, ownKey, levelBand, hubTabs, fold, fmtDate, exerciseContext, addedText, fmtDuration, podRow, podTick, podCatchUp, answerOf, sittingDone, handInSpot, pageSecs } from "./common.js";
+import { de, job, exercise, speak, prefetch, stopSpeaking, studyKind, linesHtml, sayBtn, deThread, LEVELS, ownKey, levelBand, hubTabs, fold, fmtDate, exerciseContext, addedText, fmtDuration, podRow, podTick, podCatchUp, answerOf, sittingDone, handInSpot, pageSecs, textSkill } from "./common.js";
 import { wordPopup, followLine } from "./unit.js";
 
 const IDEAS = {
@@ -12,6 +12,10 @@ const IDEAS = {
   B2: ["Die Vier-Tage-Woche", "Wie KI den Journalismus verändert", "Wohnungsnot in München", "Der Wert von Dialekten"],
   C1: ["Die Zukunft der Demokratie", "Was Bäume miteinander sprechen", "Das Paradox der Wahlfreiheit", "Warum wir Verschwörungstheorien glauben"],
 };
+
+// A listening text's line under its title: before, and once its text was shown before the last answer (textSkill).
+const PEEK = ["Listen first: the text is hidden until you've answered the questions (shown before that, it counts as reading, not listening).",
+  "The text was shown before the questions were done: this one counts as reading, not listening."];
 
 /** q (Tandem's teacher, agentic.py page_label): kind=read|listen&level=&topic= fills a new text's form in, its button
     marked (the learner presses it: Claude writes only then); show=podcast&season= puts the podcast first, at that season. */
@@ -120,18 +124,19 @@ async function logTime(what) {
 async function reader(view, id) {
   const r = await de("reader/" + id);
   const listen = r.kind === "listen";
-  let playing = false, showEn = false, revealed = !listen;
+  // (peeked: a listening text shown before its last answer, so its answers are reading's, not listening's; heard: played)
+  let playing = false, showEn = false, revealed = !listen, peeked = false, heard = false;
   const gloss = r.glossary || [];
   // The text on the left; questions and words in a panel beside it that stays in view, so answering never means
   // scrolling back up to find the line (stacked on a narrow window).
   view.innerHTML = `<div class="page read-fixed"><div class="page-inner read-page">
     <a class="back top" href="#/de/input">${ICONS.arrowLeft}Listen &amp; read</a>
     <div class="page-head"><div><h1 class="de-text">${esc(r.title)}</h1>
-      <p class="sub">${r.level} · ${listen ? "Listen first: the text is hidden until you've answered the questions." : "Read it, listen to it, click any word you don't know."}</p></div></div>
+      <p class="sub" id="read-sub">${r.level} · ${listen ? PEEK[0] : "Read it, listen to it, click any word you don't know."}</p></div></div>
     <div class="read-layout fixed">
       <section class="reader fade-top">
         <div class="reader-bar"><button class="btn" type="button" id="play">${ICONS.play}Play</button>
-          <span class="seg"><button type="button" id="t-en" aria-pressed="false">English</button></span>${listen ? `<span class="seg"><button type="button" id="t-show" aria-pressed="false">Show text</button></span>` : ""}</div>
+          <span class="seg"><button type="button" id="t-en" aria-pressed="false">English</button></span>${listen ? `<span class="seg"><button type="button" id="t-show" aria-pressed="false" title="Shown before the questions are done, it counts as reading">Show text</button></span>` : ""}</div>
         ${linesHtml(r.lines)}
       </section>
       <aside class="card read-side">
@@ -154,7 +159,7 @@ async function reader(view, id) {
   const lines = $$(".line", view);
   const reader = $(".reader", view), play = $("#play", view); // (the loop ends after an await: maybe while the page sleeps)
   const playFrom = async (k) => {
-    playing = true; play.innerHTML = `${ICONS.stop}Stop`;
+    playing = true; heard = true; play.innerHTML = `${ICONS.stop}Stop`;
     for (let i = k; i < r.lines.length && playing; i++) {
       lines.forEach((x) => x.classList.toggle("on", +x.dataset.i === i));
       followLine(reader, lines[i], revealed); // (within the text's own scroller only: the questions may share the page's)
@@ -168,6 +173,7 @@ async function reader(view, id) {
   $("#t-en").onclick = (e) => { showEn = !showEn; e.target.classList.toggle("on", showEn); e.target.setAttribute("aria-pressed", String(showEn)); $$(".line-en", view).forEach((x) => (x.hidden = !showEn)); };
   const setRevealed = (on) => {
     revealed = on;
+    if (on && listen && !peeked && n < r.questions.length) { peeked = true; $("#read-sub", view).textContent = `${r.level} · ${PEEK[1]}`; }
     $(".lines", view).classList.toggle("blurred", !on);
     const b = $("#t-show");
     if (b) { b.textContent = on ? "Hide text" : "Show text"; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }
@@ -199,15 +205,15 @@ async function reader(view, id) {
         reveal();
         $("#qs-done", view).innerHTML = `<div class="qs-done ${right / n >= 0.75 ? "good" : ""}"><b>${right} of ${n} right</b><span class="muted small">${right / n >= 0.75 ? "Gut gemacht! The text is now open: click words you didn't know." : "Read it again with English on, then try the words."}</span></div>${handInSpot({ below: true })}`; // (in Tandem: the text's end, offered here)
         sittingDone({ what: "exercises", n, wrong: n - right, secs: pageSecs(view) - from, title: r.title, where: `input:${r.id}`, href: `#/de/input/${r.id}` });
-        const band = levelBand(r.level) * (right / n >= 0.75 ? 1 : 0.85);
-        de("evidence", { skill: listen ? "hoeren" : "lesen", band, src: `reader ${r.id}` });
+        const band = levelBand(r.level) * (right / n >= 0.75 ? 1 : 0.85), skill = textSkill({ shown: !listen || peeked, heard });
+        if (skill) de("evidence", { skill, band, src: `reader ${r.id}` });
         toast(`${right} of ${n} right`);
       }
     } });
   });
   pageContext.set(() => ({ label: `Deutsch · ${r.title}`, thread: deThread(),
     context: { page: `Deutsch hub: a graded ${listen ? "listening dialogue" : "reading text"} (${r.level})`, text: r.lines.map((l) => (l.who ? l.who + ": " : "") + l.de).join("\n"),
-      note: listen && !revealed ? "Listening task: the learner hasn't seen the text; don't quote it or answer the questions for them." : "", ...(exerciseContext() || {}) },
+      note: listen && !revealed ? "Listening task: the learner hasn't seen the text; don't quote it or answer the questions for them." : peeked ? "They showed the text before the questions were done: counted as reading, not listening." : "", ...(exerciseContext() || {}) },
     suggestions: ["Explain the grammar in the second sentence.", "What does this text say, in simple German?", "Ask me three questions about it."] }));
   // (Tandem: behind another card, or with the panel closed, the text sleeps with its answered questions; its voice stops)
   return { unmount() { playing = false; stopSpeaking(); }, park() { playing = false; stopSpeaking(); return true; } };

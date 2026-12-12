@@ -58,7 +58,7 @@ Each unit is worked through in these steps:
 | --- | --- | --- |
 | **Words** | Meet the unit's words and phrases (audio, example sentence, article and plural), then they join the review queue | FSRS reviews, typed |
 | **Grammar** | A short explanation with tables and examples, then exercises: gaps, choices, word order, transformations, translations | Exact match with accepted answers. A miss you think is right goes to Claude to check |
-| **Read & listen** | The unit's dialogue or text, read aloud line by line, with an English line under each one that you can hide. Comprehension questions follow | Auto-checked |
+| **Read & listen** | The unit's dialogue or text, read aloud line by line, with an English line under each one that you can hide. Listen only hides the text (a word can't be looked up then). Comprehension questions follow | Auto-checked: Hören evidence if the text was heard and stayed hidden to the last answer, else Lesen |
 | **Sounds** (every A1 unit, a few at each later level) | Pronunciation focus (ü/ö, ch, r, final devoicing, word stress…): hear, repeat, Whisper transcribes you | The transcript matched against the target |
 | **Speak** | The mission's lines, the rescue phrases and the unit's dialogue said aloud; then a spoken mission with Claude in a role (receptionist, landlord, colleague, examiner) with goals to reach; then its corrected sentences said again, and a short talk (§4) | The drills: what Whisper heard against the sentence, on this Mac. The mission: Claude checks off the goals live, then a debrief |
 | **Write** | A writing task of the level's kind (A1: a text message; B2: an argued forum post or formal complaint; C1: a discussion contribution or a formal e-mail) | Claude's feedback against the Goethe criteria, with corrections and a rewrite |
@@ -591,7 +591,8 @@ Errors become mistake cards.
   5% new), on a topic you choose. It has a glossary and audio, line by line, and three comprehension questions. Click
   any word to add it to your cards with its example sentence.
 - **Listening practice:** a generated dialogue is read out without the text (the text is revealed afterwards), with
-  questions in the Goethe Hören format.
+  questions in the Goethe Hören format. Show text shows it sooner, and the page says the answers then count as reading:
+  only a text heard and kept hidden to its last answer is Hören evidence.
 - **The outside path:** a curated list per level (DW *Nicos Weg* A1-B1, Easy German, *Slow German*, *Deutsch – warum
   nicht?*, *Langsam gesprochene Nachrichten*, *Tagesschau in 100 Sekunden*, ARD Mediathek…), each with **Log time**.
 - Logged minutes count toward the hour target and the projected date.

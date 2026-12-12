@@ -1,6 +1,6 @@
 // Deutsch · a unit: its steps as tabs (Words, Grammar, Read & listen, Sounds, Speak, Write, Check).
 import { $, $$, esc, ICONS, renderMarkdown, pageContext, toast, setupFade, refreshBadges, go, store, confirmDialog, mayFocus, inFront } from "/js/core.js";
-import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, pageSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp, handInSpot, answerOf, pastResult, inTandem, wordRounds, evenGroups, wordGroupSize, WORD_RIGHT } from "./common.js";
+import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, pageSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, textSkill, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp, handInSpot, answerOf, pastResult, inTandem, wordRounds, evenGroups, wordGroupSize, WORD_RIGHT } from "./common.js";
 import { exerciseRunner } from "./grammar-practice.js";
 import { videoRow, wireVideo } from "./video.js";
 import { Mic, hear } from "./mic.js";
@@ -474,6 +474,8 @@ function read(body, ctx) {
   const t = u.text;
   // (?part=listen, Tandem's teacher: the step opens with Listen only on, the text hidden to hear it first)
   let showEn = false, hideText = ctx.part === "listen", playing = false;
+  // (shown: the text seen before the last answer, so the answers are reading's; heard: played. textSkill picks the evidence)
+  let shown = !hideText, heard = false;
   const looked = []; // (words looked up in the text this visit, for the teacher's view of the page)
   body.classList.add("wide");
   body.innerHTML = `<div class="read-layout fixed">
@@ -491,7 +493,7 @@ function read(body, ctx) {
   const lines = $$(".line", body);
   const reader = $(".reader", body), play = $("#play", body); // (the loop ends after an await: maybe while the page sleeps)
   const playFrom = async (k) => {
-    playing = true; play.innerHTML = `${ICONS.stop}Stop`;
+    playing = true; heard = true; play.innerHTML = `${ICONS.stop}Stop`;
     for (let i = k; i < t.lines.length && playing; i++) {
       lines.forEach((x) => x.classList.toggle("on", +x.dataset.i === i));
       followLine(reader, lines[i], !hideText);
@@ -505,15 +507,16 @@ function read(body, ctx) {
   if (hideText) $(".lines", body).classList.add("blurred");
   $("#t-en").onclick = (e) => { showEn = !showEn; e.target.classList.toggle("on", showEn); e.target.setAttribute("aria-pressed", String(showEn)); $$(".line-en", body).forEach((x) => (x.hidden = !showEn)); pageContext.changed(); };
   $("#t-hide").onclick = (e) => {
-    hideText = !hideText; e.target.classList.toggle("on", hideText); e.target.setAttribute("aria-pressed", String(hideText)); $(".lines", body).classList.toggle("blurred", hideText); pageContext.changed();
+    hideText = !hideText; if (!hideText && !reported) shown = true; e.target.classList.toggle("on", hideText); e.target.setAttribute("aria-pressed", String(hideText)); $(".lines", body).classList.toggle("blurred", hideText); pageContext.changed();
     // (Tandem: the card's address follows Listen only, so a return to it draws the text as they left it)
     if (inTandem() && inFront(body)) history.replaceState(null, "", `#/de/unit/${id}/read${hideText ? "?part=listen" : ""}`);
   };
   body.querySelector(".lines").addEventListener("click", (e) => {
     const w = e.target.closest(".w");
     const line = e.target.closest(".line");
-    if (w) return wordPopup(w, t.lines[+line.dataset.i].de, id, `read:${id}`).then((x) => { if (x) { looked.push(x); pageContext.changed(); } });
-    if (line) { playing = false; stopSpeaking(); lines.forEach((x) => x.classList.remove("on")); line.classList.add("on"); speak(t.lines[+line.dataset.i].de).then(() => line.classList.remove("on")); }
+    // (Listen only: a word can't be looked up, which would show it; the click plays its line)
+    if (w && !hideText) return wordPopup(w, t.lines[+line.dataset.i].de, id, `read:${id}`).then((x) => { if (x) { looked.push(x); pageContext.changed(); } });
+    if (line) { heard = true; playing = false; stopSpeaking(); lines.forEach((x) => x.classList.remove("on")); line.classList.add("on"); speak(t.lines[+line.dataset.i].de).then(() => line.classList.remove("on")); }
   });
   const qs = $("#qs", body);
   const results = new Array(t.questions.length).fill(null); // per question: a recheck replaces its first answer
@@ -531,7 +534,8 @@ function read(body, ctx) {
         reported = true;
         ctx.markDone("read", { right, n: answered, end: true });
         $(".side-foot", body)?.insertAdjacentHTML("beforeend", handInSpot()); // (in Tandem: the text's end, offered here)
-        de("evidence", { skill: "lesen", band: levelBand(u.level) * (right / answered >= 0.75 ? 1 : 0.85), src: `unit ${id} text` });
+        const skill = textSkill({ shown, heard });
+        if (skill) de("evidence", { skill, band: levelBand(u.level) * (right / answered >= 0.75 ? 1 : 0.85), src: `unit ${id} text` });
         toast(`${right} of ${answered} right`);
       }
     } });
