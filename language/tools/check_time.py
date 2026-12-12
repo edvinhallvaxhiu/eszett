@@ -276,7 +276,8 @@ def check_plan():
         st["units"].pop("a1-01")
         de.save(st)
         check("…and for a learner placed past it, with none of the first unit's steps done", any(b["kind"] == "speak" for b in de.overview(de.state())["plan"]["blocks"]))
-        # The exam's last weeks: one of its parts first, a focus part first (the weakest of them), and it is the day's step
+        # The exam's last weeks: one of its parts first, a focus part first (the weakest of them), and the day's step when
+        # the learner is on its level
         day = lambda n: (dt.date.today() + dt.timedelta(days=n)).isoformat()
         st = de.state()
         st["settings"]["daily_minutes"] = 60
@@ -292,7 +293,16 @@ def check_plan():
         st["settings"]["daily_minutes"] = 20
         de.save(st)
         b = de.overview(de.state())["plan"]["blocks"]
-        check("…on a 20-minute goal it is the step that stays (reviews and speaking as ever, the unit not)", [x["kind"] for x in b] == ["test", "review", "speak"], str(b))
+        check("…on a 20-minute goal, an exam above the current unit's level isn't the step: the unit stays, the exam's part waits for room",
+              [x["kind"] for x in b] == ["review", "unit", "speak"], str(b))
+        st = de.state()
+        st["current"] = next(u for u in de.order if de.meta[u]["level"] == "B1")
+        de.save(st)
+        b = de.overview(de.state())["plan"]["blocks"]
+        check("…on the exam's level, its part is the step that stays (reviews and speaking as ever, the unit not)", [x["kind"] for x in b] == ["test", "review", "speak"], str(b))
+        st = de.state()
+        st["current"] = de.order[1]
+        de.save(st)
         de.mind.set_exam("Goethe", "B1", day(deutsch.EXAM_WEEKS * 7 + 1), ["Sprechen"])
         check("…a day further out, the plan as before", de.overview(de.state())["plan"]["blocks"][0]["kind"] == "review")
         # Today's line: whether the forecast reaches the exam's level (B1's 650 h, 7 h done at an hour a day) by the date
@@ -304,6 +314,28 @@ def check_plan():
         de.mind.set_exam("Goethe", "B1", day(-3))
         ov = de.overview(de.state())
         check("…the exam past its date: no exam block", ov["exam"]["days_left"] == -3 and all(x["kind"] != "test" for x in ov["plan"]["blocks"]), str(ov["plan"]["blocks"]))
+    # An earlier level's Prüfung not complete (A1 and A2 clear, one A2 part not passed) on a learner now on B1: the B1
+    # unit's step stays on a 20-minute goal; the Prüfung comes when it fits, and is the step once they are on its level.
+    with tempfile.TemporaryDirectory() as tmp:
+        de = deutsch.DeutschAPI(ROOT / "content", Hub(), None, prog=Path(tmp), stt=None)
+        st = de.state()
+        st["settings"]["daily_minutes"] = 20
+        for u in de.order:
+            if de.meta[u]["level"] in ("A1", "A2"):
+                st["units"][u] = {"steps": {}, "ex": {}, "check": {}, "tested_out": {"ts": time.time()}}
+        st["levels"]["A2"] = {"parts": {p: 1.0 for p in deutsch.LEVEL_PARTS if p != "sprechen"}}
+        b1 = next(u for u in de.order if de.meta[u]["level"] == "B1")
+        st["current"] = b1
+        de.save(st)
+        b = de.overview(de.state())["plan"]["blocks"]
+        check("a 20-minute goal, on B1 with one A2 Prüfung part not passed: the B1 unit's step is in the plan, the Prüfung waits for room",
+              any(x["kind"] == "unit" and b1 in x["href"] for x in b) and not any(x["title"] == "Prüfung A2" for x in b)
+              and sum(x["minutes"] for x in b) <= 35, str(b))
+        st = de.state()
+        st["settings"]["daily_minutes"] = 60
+        de.save(st)
+        b = de.overview(de.state())["plan"]["blocks"]
+        check("…on a 60-minute goal both", [x["kind"] for x in b][:2] == ["test", "unit"] and b[0]["title"] == "Prüfung A2", str(b))
 
 
 def check_today_exam():

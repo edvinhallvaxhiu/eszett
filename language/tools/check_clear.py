@@ -522,8 +522,31 @@ def run(prog, fake):
               and not de3.cards())
         rows = [json.loads(x) for x in (p3 / "log.jsonl").read_text().splitlines()]
         check("…its line is the course's, not work the teacher is told of again", rows[-1].get("placed") is True and ag.activity_class(rows[-1]) == "none")
-        de3._unit_prog(st, a2[3])["check"] = {"best": 0.9, "passed": time.time()}
+        # (the placed unit's Check passed: the course goes on after it, not back to A1, Unit 1, and its level, Today and
+        # the course map with it)
+        code, res = de3.post(f"unit/{a2[3]}/check", {"score": 0.9, "missed_topics": []})
+        st = de3.state()
+        check("the placed unit's Check passed: next is the unit after it, and the current unit, level, Today and course map follow",
+              code == 200 and res["next"] == a2[4] and de3.current_unit(st) == a2[4] and st.get("current") == a2[4]
+              and de3.learner_level(st)[0] == "A2" and de3.overview(st)["current"]["id"] == a2[4] and de3.get("syllabus", {})[1]["current"] == a2[4], str(res.get("next")))
+        de3._unit_prog(st, a2[4])["tested_out"] = {"ts": time.time()}
+        check("…a Test out of the current unit goes on after it too", de3.current_unit(st) == a2[5])
+        st.pop("current", None)
+        check("…with nothing picked, from Find my level's unit on, the open one after it", de3.current_unit(st) == a2[5])
+        for x in de3.order[de3.order.index(a2[3]):]:
+            de3._unit_prog(st, x)["tested_out"] = {"ts": time.time()}
+        check("…back to the start only when nothing after it is open", de3.current_unit(st) == a1[0])
+        st = de3.state()
         check("a proposed unit whose Check is passed gives way to the next", de3.placement_result(st, {"A1": right(a1), "A2": right(a2, (a2[3], a2[4], a2[5], a2[6]))})["unit"] == a2[4])
+        # (no placement, the unit picked by the teacher's set_current_unit: its Check passed goes on after it too, not
+        # back to the first open unit)
+        b1 = [x for x in de3.order if de3.meta[x]["level"] == "B1"]
+        st.pop("placed", None)
+        st["current"] = b1[2]
+        de3.save(st)
+        code, res = de3.post(f"unit/{b1[2]}/check", {"score": 0.9, "missed_topics": []})
+        check("…a unit picked without Find my level, its Check passed: next is the unit after it", code == 200 and res["next"] == b1[3]
+              and de3.state().get("current") == b1[3], str(res.get("next")))
     # (the page: a test whose key comes at its end, exam mode while a level runs, the move only on yes; where it's offered)
     js = lambda f: (ROOT / "static" / "js" / f).read_text(encoding="utf-8")
     pj, cj = js("placement.js"), js("common.js")
@@ -533,6 +556,9 @@ def run(prog, fake):
     check("…blind is its own mode: a unit's Check (test) still marks each answer right or wrong, and the teacher's context has no blind item's key or result",
           "blind: true" not in js("unit.js") and "test: true, onResult" in js("unit.js") and "const me = { host, ex, topic, test: test || blind, blind };" in cj
           and "if (!blind) out.result" in cj)
+    check("…and, as the Check, no Hint button (its text not in the page either) and no English line under a gap",
+          "const hint = ex.hint && !test && !blind;" in cj and "${hint ? `<button class=\"hint-btn\"" in cj
+          and "${hint ? `<div class=\"ex-hint" in cj and 'ex.type === "gap" && !test && !blind ? `<div class="ex-en' in cj)
     check("…its route, a link on the course map, and Today's offer", "#/de/placement" in js("path.js") and "s.place_offer" in js("today.js")
           and 'import("/language/js/placement.js")' in (ROOT.parent / "static" / "js" / "main.js").read_text(encoding="utf-8"))
 

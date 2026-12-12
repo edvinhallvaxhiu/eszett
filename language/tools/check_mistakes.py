@@ -735,6 +735,8 @@ def check_refresh(de, prog):
     sp = de.state()["refresh"]["pts"]
     check(sp[a]["step"] == 4 and sp[a]["due"] == day(D.REFRESH_LADDER[3]) and sp[weak]["step"] == 0 and sp[weak]["due"] == day(1),
           f"…right: the ladder's next gap; wrong: back to its start, due tomorrow; an answer counted once ({sp[a]}, {sp[weak]})")
+    wg_id = weak.split("/")[1]
+    hit = next(((k, v["pts"][wg_id]) for k, v in de.state()["mistakes"].items() if (v.get("pts") or {}).get(wg_id)), (None, 0))
     de.post("refresh/answer", {"i": ib, "ok": True, "judged": True, "item": said(its[ib]["ex"]), "answer": "y"})
     check(de.state()["refresh"]["pts"][weak]["step"] == 1 and de.state()["refresh"]["pts"][weak]["due"] == day(1), "…Claude's word that a wrong answer is right makes it right")
     rb = [x for x in de.plan(de.state(), {"due": 0}, None)["blocks"] if x["kind"] == "refresh"]
@@ -746,7 +748,8 @@ def check_refresh(de, prog):
           "…each answer in answers.jsonl, under its point")
     m = de.state()["mistakes"]
     wk = next(k for k in m if (m[k].get("pts") or {}).get(weak.split("/")[1]))
-    check(m[wk]["pts"][weak.split("/")[1]] == 2 and len(m[wk]["tries"]) == 3, f"…and in the mistakes, as the unit's exercises are: what trips you up moves with it ({m[wk]})")
+    check(hit == (wk, 2) and m[wk]["pts"][wg_id] == 1 and m[wk]["n"] == 1 and [t[1] for t in m[wk]["tries"]] == [0, 1],
+          f"…and in the mistakes, as the unit's exercises are: the wrong answer counted, and taken back when Claude says it is right ({hit}, {m[wk]})")
     check(f"{a}" not in [f"{u}/{g['id']}" for u, g in de.refresh_due(de.state())], "…a point answered isn't due again today")
     for i in range(len(its)):
         de.post("refresh/answer", {"i": i, "ok": True})

@@ -7173,6 +7173,18 @@ def _check_tests_area(tmp, A, day):
     except Exception as ex:
         got = repr(ex)
     check(got == [True, "dim right wrong", "dim dim wrong"], f"…a retake draws the questions the failed try didn't ask first, then the rest; a choice in a test shows only the pick as wrong (run in node) ({got})")
+    check('$$(".past-result, .check-keys-fold", body).forEach((x) => x.remove())' in uj,
+          "…Start on an earlier try's result (?try=) takes its keys off the page too, not only its result")
+    at = uj.find("function checkResult(")
+    cr = uj[at:uj.index("\n}\n", at) + 2] if at >= 0 else ""
+    try:
+        got = json.loads(subprocess.run(["node", "-e", cr + "const was = checkResult({ ok: false, answer: 'a', judged: true, explain: 'No: den.' }, null);"
+                                         " console.log(JSON.stringify([checkResult({ ok: false, answer: 'a', judged: true }, was).judge,"
+                                         " checkResult({ ok: true, judged: true, explain: 'Right too.' }, was).judge ?? null, checkResult({ ok: false, judged: true }, null).judge ?? null]))"],
+                                        capture_output=True, text=True, timeout=30).stdout)
+    except Exception as ex:
+        got = repr(ex)
+    check(got == ["No: den.", None, None], f"…Claude's word on a disputed item survives the Check resumed (its verdict restored without it), and a right one has none (run in node) ({got})")
     errs = []
     for uid, u in units.items():
         t = call("get_unit", unit=uid, step="check")["text"]
@@ -7763,7 +7775,7 @@ def repair_round(tmp, A, day):
     bad = [(u, g["id"], i) for u, x in units.items() for g in x.get("grammar") or [] for i, ex in enumerate(g.get("exercises") or [])
            if not str(ex.get("prompt") or " / ".join(ex.get("words") or [])).strip()]
     uj, pj = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8"), (HERE.parent / "static" / "js" / "path.js").read_text(encoding="utf-8")
-    check(not bad and 'item: r?.item || items[i].ex.prompt || (items[i].ex.words || []).join(" / ")' in uj and "expected: r.expected, item: r.item, ...(r.explain && !r.ok ? { judge: r.explain } : {}) };" in uj
+    check(not bad and 'item: r?.item || items[i].ex.prompt || (items[i].ex.words || []).join(" / ")' in uj and "expected: r.expected, item: r.item, ...(judge ? { judge } : {}) };" in uj and "results[i] = checkResult(r, results[i]);" in uj
           and 'item: x?.item || items[i].ex.prompt || (items[i].ex.words || []).join(" / ")' in pj,
           f"every exercise type gives what was asked (an order exercise its words), and the Check and the written test send it (98) ({bad[:3]})")
     check('"": they' not in "\n".join(K.wrong_lines({"wrong": [{"item": "", "answer": "Sie wohnen wo?", "expected": "Wo wohnen Sie?"}]})),

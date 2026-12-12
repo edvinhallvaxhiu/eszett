@@ -103,7 +103,7 @@ first real review. A word already in learning or review keeps its own memory.
 one by one (`#/de/placement`, `language/static/js/placement.js`; `placement_items` and `placement_result` in
 `language/app/deutsch.py`). No Claude call: each level is 12 items from its units, 8 grammar exercises (held out of the
 step where a point has some, never a free one) and 4 words, spread over the level's units in order, answered as a test
-(no key until the end; an answer typed and not checked is marked as it stands when the level is done, one left empty
+(no Hint, no English line under a gap, no key until the end; an answer typed and not checked is marked as it stands when the level is done, one left empty
 counts as not known). It runs from A1; a level passes at 75% and the test goes on to the next, stopping at the first
 level not passed. In that level the unit proposed is the first whose item was missed (with every level passed, C1's
 first missed, else its last unit; a unit whose Check is passed gives way to the next). The result is kept
@@ -111,7 +111,12 @@ first missed, else its last unit; a unit whose Check is passed gives way to the 
 the unit in plain words and asks first (its start page offers the last proposal again until the course is there).
 Only a yes moves the current unit there, as the teacher's `set_current_unit` does, and records `placed` (`{level, unit,
 ts, reached}`). Nothing is marked learnt, no word is seeded as known and no Check is passed: the units before stay open,
-and Test out is there for them. Today offers it while the learner is on the first unit with fewer than 100 cards and
+and Test out is there for them. A unit passed (its Check or its Test out) moves the current unit on to the next unit
+after it in course order that has steps and isn't passed, from `placed`'s unit when none is picked, and back to the first
+open unit only when nothing after it is open: so a placed learner goes on from there, not back to A1, Unit 1, and so do
+their level, Today and the course map (`current_unit`). Like the unit Check, Find my level is marked in the page and
+the server takes the result it is sent (`placement_result` reads each item's right or wrong; the items' keys are in the
+page). Today offers it while the learner is on the first unit with fewer than 100 cards and
 hasn't taken it; the course map links it always.
 
 When a unit's exercises run out, **More practice** has Claude generate fresh items on the same grammar point, using
@@ -130,7 +135,8 @@ keeps it for the day (`refresh.today`): one question for each of up to six point
 of the point's own exercises (the unit's, all of them, and its rule's fresh set where there is one; never a free answer,
 which is Claude's to mark), one not answered anywhere in the last 7 days where the point has another. It is practice:
 marked one by one with the key shown, each answer recorded as the unit's exercises are (the mistakes under its point,
-right ones too, and `answers.jsonl`, `where` "refresh" with its `point`), its time counted as study. Today offers it as
+right ones too, and `answers.jsonl`, `where` "refresh" with its `point`; Claude's word that a wrong one is right
+after all takes back the mistake it counted), its time counted as study. Today offers it as
 one line while points are due and the day's set isn't done ("Grammar refresh: 6 questions", about 40 seconds a
 question). The mixed reviews (one after every fourth unit of a level, twelve of the last four units' core exercises,
 from the course map) stay as they were.
@@ -864,13 +870,16 @@ Unit file schema (abridged):
 
 Shorter budgets drop blocks in reverse order but always keep reviews, the course's next step (the unit step, or the
 level's Prüfung once its units are clear: with many cards due, reviews alone would fill a 20-minute day) and speaking.
+A Prüfung or exam block of another level than the current unit's (an earlier level's part not passed while the learner
+is on the next, an exam above where they are) isn't that step: the unit step is, its room kept first, and the other
+level's block comes only when it fits beside it.
 Speaking joins the plan once the learner is past the first unit (a later unit is current, by its steps or placed
 there): before that, speech recognition still needs its download and they have little to say, and the unit's own Speak
 step has them saying its lines aloud.
 
 The learner's exam (Settings: exam, level, date, the parts to focus on) changes the plan in its last 6 weeks
 (`EXAM_WEEKS`): a block of one of its parts comes first, on the level's Prüfung page (a focus part first, the one with
-the lowest score), and is the step a short budget keeps. Under the countdown Today says in one line whether the hours
+the lowest score), and is the step a short budget keeps while the current unit is on the exam's level. Under the countdown Today says in one line whether the hours
 forecast (§8) reaches the exam's level before the date or after it; once the date has passed the countdown says how many
 days ago, and the plan is as before. Tandem's planner is told the same (`PLAN_SYSTEM`).
 

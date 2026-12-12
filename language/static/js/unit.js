@@ -921,7 +921,8 @@ function checkStep(body, ctx) {
       <p class="muted small">20 questions from this unit: its grammar and its words (type them in German, nouns with their article). It's a test: no hints, and a wrong answer is only marked wrong; the keys and explanations come with your result. 80% passes it and moves you on. You can take it as often as you like, or straight away if you already know this; a retake after a fail asks first what the last try didn't.</p>
       <div class="row-gap"><button class="btn primary" type="button" id="start">Start the check</button></div></section>
     <div id="check-host"></div>`;
-  $("#start").onclick = () => { $(".past-result", body)?.remove(); runCheck($("#check-host"), ctx); pageContext.changed(); };
+  // (an earlier try's result and its keys both go: none of its keys stay on the page while the new Check runs)
+  $("#start").onclick = () => { $$(".past-result, .check-keys-fold", body).forEach((x) => x.remove()); runCheck($("#check-host"), ctx); pageContext.changed(); };
   // (before Start, the teacher reads where the Check stands; while it runs, runCheck says how far: checkNote)
   const tries = (d.progress?.check?.tries || []).length;
   setContext(ctx, "check", { note: `On the Check's start screen, not started. ${best ? `Best so far ${Math.round(best * 100)}%, ${d.status.mastered ? "passed" : "not passed (80% passes)"}` : "Not taken yet (80% passes)"}${tries ? `; ${tries} ${tries === 1 ? "try" : "tries"}` : ""}.` });
@@ -953,6 +954,13 @@ function keysFold(rows) {
     <div class="ex-answer">Answer: <b class="de-text">${esc(x.expected || "")}</b> ${x.expected ? sayBtn(String(x.expected).replace(/ \| /g, " … ")) : ""}</div>
     ${x.explain ? `<div class="ex-explain">${renderMarkdown(x.explain, { wordsOnly: true })}</div>` : ""}${x.judge ? `<div class="judge bad"><b>Claude:</b> ${esc(x.judge)}</div>` : ""}</li>`;
   return fold(`${rows.length === 1 ? "The one" : `The ${rows.length}`} you missed, with the keys`, `<ol class="check-keys">${rows.map(row).join("")}</ol>`, { open: true, cls: "check-keys-fold" });
+}
+
+/** A Check item's result from exercise()'s onResult; was: the one kept. judge: Claude's word on a disputed one. A verdict
+    restored on resume comes back without it, so the kept one stays: the result's keys still say why. */
+function checkResult(r, was) {
+  const judge = r.explain ? (!r.ok ? r.explain : null) : was?.judge;
+  return { ok: r.ok, answer: r.answer, judged: !!r.judged, expected: r.expected, item: r.item, ...(judge ? { judge } : {}) };
 }
 
 function runCheck(host, ctx, testout = false, resumed = false) {
@@ -994,7 +1002,7 @@ function runCheck(host, ctx, testout = false, resumed = false) {
     const h = document.createElement("div"); list.appendChild(h);
     exercise(h, { ...it.ex, explain: undefined }, { n: i + 1, seed: i + 5, topic: it.topic, restore: results[i], test: true, onResult: (r) => {
       if (results[i] && !r.judged) return;
-      results[i] = { ok: r.ok, answer: r.answer, judged: !!r.judged, expected: r.expected, item: r.item, ...(r.explain && !r.ok ? { judge: r.explain } : {}) };
+      results[i] = checkResult(r, results[i]);
       keep();
       count();
       pageContext.changed();
