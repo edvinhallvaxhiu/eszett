@@ -659,6 +659,12 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
     done = true;
     Object.assign(me, { answer, ok });
     activate();
+    if (test) {
+      host.classList.add("is-answered");
+      $$("input, textarea, .tok, .option", host).forEach((x) => (x.disabled = true));
+      result.innerHTML = `<span class="muted">Answered</span>`;
+      return onResult?.({ ok, answer, topic, judged: false, item, expected: ex.type === "choice" ? ex.options[ex.answer] : (ex.answers || [])[0] });
+    }
     host.classList.toggle("is-right", ok);
     host.classList.toggle("is-wrong", !ok);
     $$("input, textarea, .tok, .option", host).forEach((x) => (x.disabled = true));
@@ -701,7 +707,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
       const variants = ex.answers.map((a) => a.split(" | "));
       const r = variants.map((v) => v.map((part, k) => check(parts[k], [part]))).find((rs) => rs.every((x) => x.ok));
       const note = r?.map((x) => x.note).filter(Boolean).join(" ");
-      $$(".gap-in", host).forEach((inp, k) => inp.classList.add(r ? "right" : check(parts[k], variants.map((v) => v[k])).ok ? "right" : "wrong"));
+      if (!test) $$(".gap-in", host).forEach((inp, k) => inp.classList.add(r ? "right" : check(parts[k], variants.map((v) => v[k])).ok ? "right" : "wrong"));
       finish(!!r, answer, note ? `<div class="small muted">${note}</div>` : "");
     } else if (ex.type === "order") {
       const answer = $$(".order-built .tok", host).map((t) => t.textContent).join(" ").replace(/ ([.,!?;:])/g, "$1");
@@ -729,7 +735,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
   if (ex.type === "choice") $$(".option", host).forEach((b) => b.addEventListener("click", () => {
     if (done) return;
     const i = +b.dataset.i;
-    $$(".option", host).forEach((o, k) => o.classList.add(opt(k, i)));
+    $$(".option", host).forEach((o, k) => o.classList.add(test ? (k === i ? "picked" : "dim") : opt(k, i)));
     finish(i === ex.answer, ex.options[i]);
   }));
   if (ex.type === "order") {

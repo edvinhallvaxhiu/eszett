@@ -155,7 +155,7 @@ in a box of its own; the server keeps the cards (§6).
 | A grammar rule (`grammar.js`), a cheat sheet (`sheets.js`, not fitted for print while behind), a Listen & read text (`input.js`, its voice stops), an explainer (`explainers.js`, its keys not while asleep) | Sleep, with their half, their place and their answers |
 | A word bank pack (`wordbank.js`), Vocabulary (`vocab.js`) | Sleep, a batch or an exercise under way where it was, the voice stopped |
 | A level test (`path.js`), a mixed review (`mix.js`), a Prüfung part (`exam.js`), a practice test part (`tests.js`) | Sleep with their answers. An exam's clock is the time of day: it goes on, said again when it comes back; its audio stops and its keys are let go |
-| Everything else (Review, Speak, Write, the Plan, a plain view…) | Unmounted as on leaving it, and drawn again at its address, scrolled back. Write keeps its draft itself, and in Tandem the text last marked on a task comes back with its feedback for 12 hours (`write.js` `KEEP_MS`), so the rewrite can go on after another card was on stage; the manual course's box starts empty after feedback, as before |
+| Everything else (Review, Speak, Write, the Plan, a plain view…) | Unmounted as on leaving it, and drawn again at its address, scrolled back. Find my level (`placement.js`) is a plain view: a level under way is lost, and its start page offers the last proposal again until the course is there. Write keeps its draft itself, and in Tandem the text last marked on a task comes back with its feedback for 12 hours (`write.js` `KEEP_MS`), so the rewrite can go on after another card was on stage; the manual course's box starts empty after feedback, as before |
 
 **A page that loads too late.** When the learner (or the teacher) has gone on while a page was loading, the page is
 dropped as it lands, and what it drew in its box goes (with the page asleep there, if it painted over one). The page on
@@ -215,7 +215,8 @@ bring it back.
   (a reference page, a rule or a cheat sheet, may be a card of the day beside it; what is already a card of today isn't
   opened again just to show it), no answers while something is open, exercises are cards never chat, the gate, the tools and the rules they
   can't check, the plan, time, after time away, the first message (how Tandem works, with a line on Submit; for someone
-  who knows some German, `set_current_unit` to where they are and that unit's Check or a Test out to confirm it), short
+  who knows some German, Find my level on the course map or `set_current_unit` to where they are, and that unit's Check
+  or a Test out to confirm it), short
   replies, exam mode, and the map of the course's parts (§10a). `open_page` of a
   practice page, while the learner has never submitted anything, reminds the teacher to say once how Submit works (the
   pill leaves that line out). It reuses the Playground's scope rule ("Stay inside what they've
@@ -971,7 +972,8 @@ A change that needs more than the budget belongs in a lookup.
 
 The teacher hears of the learner's work when the learner **submits it**: a practice page sends nothing by itself,
 however far they get. Only something that is an answer in itself (a unit's Check, a writing task's feedback, a
-conversation ended with its feedback, a test part, a card of the teacher's) reports on its own submit.
+conversation ended with its feedback, a test part, Find my level's result, a card of the teacher's) reports on its own
+submit. (A yes to Find my level's proposal moves the course, which `course` says: its line is `none`.)
 
 **One table.** `Agentic.ACTIVITY` (agentic.py, next to `report()`) classes every kind of line `DeutschAPI.log` writes,
 and the answers that write none, as `done`, `handin`, `progress`, `card` or `none`, by one test: did the learner press

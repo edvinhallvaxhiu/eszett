@@ -27,7 +27,7 @@ Size: S (a day or less), M (a few days), L (weeks).
 | 6 | **An input habit.** One click for "today's story", prefetched and written from the words due. | M | |
 | 7 | **A writing rewrite loop.** The attempts at one task kept in one record, with "fixed 4 of 6". | S/M | |
 | 8 | **Honest metrics.** Pace over the days since starting (not always 28); projected dates for the next level and B2 as well as C1; "known" words only once their card holds 3 weeks. | S | done (DESIGN §8) |
-| 9 | **A placement test**, so a learner who isn't a beginner starts at their level. | M | |
+| 9 | **A placement test**, so a learner who isn't a beginner starts at their level. | M | done (DESIGN §3, Find my level) |
 | 10 | **Course content out of the code**, into checked JSON: the role-plays (`language/static/js/speak.js`), the Schreiben tasks (`language/static/js/write.js`), the Sprechen exam scripts, `GRAMMAR_THEMES` and `MISTAKE_KEYS` (`language/app/deutsch.py`), and the English → German grammar terms (`EN_DE` in `language/app/mind.py`). | M | |
 | 11 | **Finish the decoupling**: the legacy names kept for compatibility (the Mac app's `practiceDir` setting and `local.practice.language` bundle id, which need a migration for existing installs), and a `/api/<code>/` router instead of `/api/de/` only. | S/M | |
 | 12 | ~~**Dutch, and more languages**~~: dropped, German only. | L | dropped |

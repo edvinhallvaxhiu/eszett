@@ -38,8 +38,9 @@ export async function render(view) {
     ${fresh ? `<section class="card welcome-card">
       <div class="card-head"><h3>Willkommen! From zero to C1</h3></div>
       <p>${s.units_total} units from your first “Hallo” to the C1 exam, about ${fmtDuration(h.target * 60)} in all. Each unit: words, grammar, reading and listening, speaking, writing, a Check.</p>
-      <div class="row-gap"><a class="btn primary" href="#/de/unit/a1-01/words">${ICONS.arrowRight}Start Unit 1: Hallo!</a><a class="btn" href="#/de/path">The whole course</a></div>
+      <div class="row-gap"><a class="btn primary" href="#/de/unit/a1-01/words">${ICONS.arrowRight}Start Unit 1: Hallo!</a>${s.place_offer ? `<a class="btn" href="#/de/placement">I know some German: find my level</a>` : ""}<a class="btn" href="#/de/path">The whole course</a></div>
     </section>` : nextCard(plan)}
+    ${!fresh && s.place_offer ? `<a class="card unclear-note" href="#/de/placement">${icon("target")}<span><b>Know some German already?</b> <span class="muted">Find my level: a short test that puts you at the right unit, so you don't work through A1 from Unit 1.</span></span><span class="dr-mark">${ICONS.chevron}</span></a>` : ""}
 
     ${s.current?.teacher ? `<p class="muted small today-teacher" hidden></p>` : ""}
     ${s.unclear ? unclearNote(s.unclear) : ""}
