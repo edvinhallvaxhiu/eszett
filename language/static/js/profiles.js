@@ -54,14 +54,20 @@ export function profileGone() {
   location.reload();
 }
 
+/** "Who's learning?" until a profile is chosen: Escape or a click outside asks again (never the first profile by
+    itself: what this window did would go into that learner's progress). */
 async function choose() {
-  const id = await modal({
+  let id = null;
+  while (!id) id = await modal({
     title: "Who's learning?",
     body: `<div class="who-grid">${all.map((p) => `<button class="who" data-id="${esc(p.id)}">${avatar(p, true)}<span>${esc(p.name)}</span></button>`).join("")}</div>`,
     actions: [],
-    onMount: (node, close) => node.querySelectorAll(".who").forEach((b) => (b.onclick = () => close(b.dataset.id))),
+    onMount: (node, close) => {
+      node.querySelector("[data-close]")?.remove(); // (no way out but a profile)
+      node.querySelectorAll(".who").forEach((b) => (b.onclick = () => close(b.dataset.id)));
+    },
   });
-  return id || all[0].id; // closed without choosing: the first profile
+  return id;
 }
 
 function paintChip() {
@@ -107,7 +113,7 @@ async function add() {
   if (!name) return;
   try {
     const p = await api("/api/de/profiles", { name });
-    switchTo(p.id, `Willkommen, ${p.name}! You start at A1, Unit 1.`);
+    switchTo(p.id, `Willkommen, ${p.name}! You start at A1, Unit 1; know some German already? Find my level, on Today.`);
   } catch (e) { toast(e.message); }
 }
 

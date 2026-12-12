@@ -307,6 +307,10 @@ def check_strength():
     check(cls([try_()] * 20, clean) == "strong", "practice can make a word in Review strong")
     check(val([], {"state": "review", "reps": 1000, "lapses": 0, "last": NOW}) < V.STRONG_FROM, "Review alone can't make a word strong")
     check(val([], {"state": "review", "reps": 4, "lapses": 1, "last": NOW - 400 * DAY}) > V.WEAK_BELOW, "a lapse long ago fades")
+    import deutsch
+    relearnt = {"state": "review", "reps": 12, "lapses": 2, "s": 40.0, "last": NOW - DAY}
+    check(cls([], relearnt) == "shaky" and cls([], {**relearnt, "s": 10.0}) == "weak" and V.CARD_HELD_DAYS == deutsch.MATURE_DAYS,
+          "two lapses, then held 3 weeks again (Review's known), answered right yesterday: not weak; still relearning: weak")
 
 
 def rows():
@@ -577,7 +581,21 @@ console.log(JSON.stringify(out));
     check(out["was"] == [[1], 1, 2, 3], f"a practice goes on from the counts it left off at ({out['was']})")
     unit = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8")
     card = (HERE.parent / "static" / "js" / "cards" / "practice.js").read_text(encoding="utf-8")
-    check("wordRounds(groups[g], WORD_RIGHT)" in unit and "groups = evenGroups(batch, n)" in unit and "wordRounds(g, WORD_RIGHT, was)" in card
+    # (meeting words: Enter is Got it, except on a focused link or button, which takes its own: Enter on Back goes back)
+    on_key = re.search(r"const onKey = \(e\) => \{.*?\};\n", unit)
+    keys = subprocess.run([node, "-e", r"""
+let clicks = 0; const phase = "meet", host = { closest: () => null }, go = { click: () => clicks++ };
+const $ = (s) => (s === "#go" ? go : null);
+""" + (on_key.group(0) if on_key else "") + r"""
+const el = (tag) => ({ closest: (sel) => (sel.split(",").map((x) => x.trim()).includes(tag) ? {} : null) });
+const out = {};
+for (const tag of ["body", "div", "button", "a", "summary", "input"]) { clicks = 0; let stopped = false; onKey({ key: "Enter", target: el(tag), defaultPrevented: false, preventDefault() { stopped = true; } }); out[tag] = clicks + (stopped ? 10 : 0); }
+console.log(JSON.stringify(out));
+"""], capture_output=True, text=True)
+    got = json.loads(keys.stdout) if keys.returncode == 0 else keys.stderr.strip()[:200]
+    check(got == {"body": 11, "div": 11, "button": 0, "a": 0, "summary": 0, "input": 0},
+          f"meeting words, Enter is Got it, but a focused button, link or summary takes its own Enter (Back goes back) ({got})")
+    check("wordRounds(groups[g].map((w) => w.de), WORD_RIGHT, counts)" in unit and "groups = evenGroups(batch, n)" in unit and "wordRounds(g, WORD_RIGHT, was)" in card
           and "groups = evenGroups(all, n)" in card and "wordGroupSize().then(" in unit and "wordGroupSize().then(" in card,
           "the Words step (and a pack) and the words card practise by it, in groups of their setting")
     check("keep?.set({ right: all.map(" in card and "which the card marked ${r.ok ?" in card and "wordRounds(g, WORD_RIGHT, was)" in card and "pluralNote(w.de)" in card
@@ -585,8 +603,171 @@ console.log(JSON.stringify(out));
           "the words card tells its teacher where they are and what was marked wrong, goes on where it was, and takes a noun's plural note off the word")
     check("export const WORD_RIGHT = 3, WORD_GROUP = 15, WORD_GROUP_MIN = 5;" in js and "s?.settings?.word_group" in js and __import__("deutsch").SETTINGS["word_group"] == 15 and __import__("deutsch").WORD_GROUP_MIN == 5,
           "15 words at a time unless they chose, 5 at least, on the page as on the server")
-    check("first.get(w) === 1 ? 1 : rounds.missed(w) ? 3 : first.get(w)" in unit and "results.push({ de: w.de, grade:" in unit,
-          "a word is saved once it is learned: missed the first time is Again; missed later is Good at most")
+    settings = (HERE.parent / "static" / "js" / "settings.js").read_text(encoding="utf-8")
+    design = (HERE.parent / "docs" / "DESIGN.md").read_text(encoding="utf-8")
+    check('seg("set-group", [...new Set([5, 10, 15, 20, 30,' in settings and "15 by default" in design and "Settings offers 5 to 30" in design
+          and "the server takes 5 to 100" in design and "max(WORD_GROUP_MIN, min(100, int(req[\"word_group\"])))" in (HERE.parent / "app" / "deutsch.py").read_text(encoding="utf-8"),
+          "DESIGN says the words at a time as they are: 15 by default, Settings 5 to 30, the server 5 to 100")
+    check("grade: first.get(d) === 1 ? 1 : 3" in unit and "first.set(w.de, r.ok ? 3 : 1)" in unit and "if (done) { // right WORD_RIGHT times: learned\n          results.push(result(w.de));" in unit,
+          "a word is saved once it is learned: missed the first time is Again, else Good (never Easy: minutes after it was shown)")
+    # The words card's answer (its form's submit, cut out and run): a miss is typed once correctly before going on, as
+    # in the Words step, and only the first answer to an asking counts.
+    a = card.index("form.onsubmit = (e) => {") + len("form.onsubmit = ")
+    handler = card[a:card.index("\n      };\n", a) + len("\n      }")]
+    test = code + r"""
+let answered = false, counted = false, lastAnswer = "", shown = 0;
+const rounds = [wordRounds([0], 3)], g = 0, i = 0, ask = rounds[0].next(), w = { de: "der Tisch", en: "table" }, groups = [[0]], total = 3;
+const el = () => ({ classList: { toggle() {} }, style: {}, textContent: "", focus() {} });
+const $ = () => el(), $$ = () => [], body = {}, form = {}, out = { innerHTML: "" }, inp = { value: "", readOnly: false, focus() {} };
+const check = (a, ans) => ({ ok: ans.includes(a) }), answersFor = (de) => [de], right = (k) => rounds[0].right(k), got = () => right(0);
+const show = () => { shown++; }, tell = () => {}, quiet = () => true, speak = () => {}, ICONS = { check: "", x: "" }, sayBtn = () => "", esc = (x) => x, how = "";
+const submit = eval("(" + HANDLER + ")"), ev = { preventDefault() {} }, steps = [];
+const step = (typed) => { inp.value = typed; submit(ev); steps.push([answered, inp.readOnly, inp.value, rounds[0].missed(0), rounds[0].right(0), shown, /Type it once correctly to move on/.test(out.innerHTML)]); };
+["der Tsch", "die Tisch", "der Tisch", ""].forEach(step);
+console.log(JSON.stringify(steps));
+""".replace("HANDLER", json.dumps(handler))
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    steps = json.loads(done.stdout) if done.returncode == 0 else done.stderr.strip()[:300]
+    check(steps == [[False, False, "", 1, 0, 0, True], [False, False, "", 1, 0, 0, True], [True, True, "der Tisch", 1, 0, 0, False], [True, True, "", 1, 0, 1, False]],
+          f"the words card: a miss shows the answer and is typed once correctly to move on; only the first answer counts ({steps})")
+    check("Type it once correctly to move on. It comes back in a later round." in card and "Type it once correctly to move on. It comes back in a later round." in unit,
+          "…in the Words step's words")
+
+
+LEARN_HARNESS = r"""
+const WORD_RIGHT = 3;
+const wordGroupSize = () => Promise.resolve(15);
+const mem = {};
+const localStorage = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };
+const store = { get(k, f) { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); }, set(k, v) { localStorage.setItem(k, JSON.stringify(v)); } };
+const ownKey = (k) => `de.t.${k}`;
+const posts = [], sent = [];
+const de = (path, body) => { posts.push({ path, body: JSON.parse(JSON.stringify(body)) }); return Promise.resolve({ ok: true }); };
+const fetch = (url, o) => { sent.push({ url, keepalive: o.keepalive, body: JSON.parse(o.body), profile: o.headers["X-Profile"] }); return Promise.resolve({}); };
+const apiHeaders = { "X-Profile": "t" };
+const listeners = {};
+const window = { addEventListener: (t, f) => (listeners[t] = f), removeEventListener: (t, f) => { if (listeners[t] === f) delete listeners[t]; } };
+const document = { addEventListener() {}, removeEventListener() {} };
+const esc = (s) => String(s ?? ""), ICONS = new Proxy({}, { get: () => "" }), sayBtn = () => "", speak = () => {}, toasts = [], toast = (t) => toasts.push(t);
+let clock = 0; // (the page's active seconds: pageSecs)
+const refreshBadges = () => {}, pageSecs = () => clock, diffWords = () => "";
+const check = (v, ans) => ({ ok: ans.includes(v.trim()) }), answersFor = (d) => [d];
+const els = {};
+const scan = (h) => { for (const m of h.matchAll(/id="([\w-]+)"/g)) els[m[1]] = mk(m[1]); };
+const mk = (id) => ({ id, value: "", disabled: false, style: {}, onclick: null, onkeydown: null, focus() {}, click() { this.onclick?.(); },
+  _html: "", set innerHTML(h) { this._html = h; scan(h); }, get innerHTML() { return this._html; }, set textContent(t) {} });
+const host = { _html: "", set innerHTML(h) { for (const k in els) delete els[k]; this._html = h; scan(h); }, get innerHTML() { return this._html; },
+  querySelector: (s) => (s[0] === "#" ? els[s.slice(1)] || null : mk(s)), closest: () => null };
+const $ = (s, root) => root.querySelector(s);
+const tick = () => new Promise((r) => setTimeout(r, 0));
+"""
+
+
+def check_learn_session():
+    """A unit's Words step (and a pack) run in node with a stand-in page (unit.js learnSession): a batch under way is kept
+    in the browser, the words not saved yet go with a keepalive request as the page closes, and a reload goes on where it
+    was (no word met again once its group's practice began, the counts and first answers as they were) and sends what
+    wasn't saved; a word only shown before a reload is shown again; its end counts the whole batch, the words the page
+    left out after a reload (saved by then) too, and drops what was kept."""
+    print("-- a batch of new words across a reload")
+    node = shutil.which("node")
+    if not node:
+        print("skip  unit.js's learnSession needs node")
+        return
+    js = (HERE.parent / "static" / "js" / "common.js").read_text(encoding="utf-8")
+    unit = (HERE.parent / "static" / "js" / "unit.js").read_text(encoding="utf-8")
+    rounds = js[js.index("export function wordRounds("):].replace("export function", "function")
+    session = unit[unit.index("export function learnSession("):unit.index("/* ======================= Grammar")].replace("export function", "function")
+    test = LEARN_HARNESS + rounds + session + r"""
+const words = [{ de: "der Tisch", en: "table" }, { de: "gehen", en: "to go" }, { de: "die Lampe", en: "lamp" }];
+const asked = () => { const m = host.innerHTML.match(/learn-en big">([^<]*)</); return m && words.find((w) => w.en === m[1]); };
+const answer = (text) => { els.ans.value = text; els.ans.onkeydown({ key: "Enter", preventDefault() {} }); };
+const KEY = ownKey("learn.unit:a1-01"), out = {};
+let ended = null;
+const how = { key: "unit:a1-01", path: "unit/a1-01/words", done: (r) => { ended = r; } };
+(async () => {
+  // two words shown, then a reload before their practice: they are shown again, and the time it took stays
+  learnSession(host, how, words);
+  await tick();
+  clock += 1; els.go.click();
+  clock = 0;
+  learnSession(host, how, words);
+  await tick();
+  out.shown = { again: host.innerHTML.includes("New word 1 of 3"), met: store.get(KEY, {}).met, secs: store.get(KEY, {}).secs };
+  els.go?.click(); els.go?.click(); els.go?.click(); // the three met, then their rounds
+  let missed = false, n = 0;
+  while (n++ < 40 && !((store.get(KEY, {}).right || {})["der Tisch"] >= 3)) {
+    const w = asked();
+    clock += 2;
+    if (w.de === "gehen" && !missed) { missed = true; answer("geen"); answer("gehen"); } else answer(w.de);
+    els.next.click();
+  }
+  const kept = store.get(KEY, null);
+  listeners.pagehide(); // the tab closes (or reloads) before a save
+  const owed = words.map((w) => w.de).filter((d) => kept.right[d] >= 3).sort().join(); // (der Tisch, and die Lampe if it got there too)
+  out.hide = { sent: sent.map((x) => [x.url, x.keepalive, x.profile, x.body.results.map((r) => r.de).sort().join() === owed]), owed, posts: posts.length,
+    kept: kept && [kept.met.length, kept.right["der Tisch"], kept.first.gehen, kept.saved.length] };
+  // the page again, the same batch (the keepalive didn't arrive): no word met again, what wasn't saved goes now
+  clock = 0; // (a reload starts the page's clock again)
+  learnSession(host, how, words);
+  await tick(); await tick();
+  const total = words.reduce((n, w) => n + Math.min(kept.right[w.de] || 0, 3), 0);
+  out.back = { recall: !!els.ans && !els.go, eyebrow: host.innerHTML.includes(`Say it in German · ${total} of 9 right`),
+    posted: posts.map((x) => x.body.results.map((r) => r.de).sort().join() === owed) };
+  // and again, nothing left unsaved: the server knows the words it took, so the page gives a shorter batch
+  listeners.pagehide();
+  const took = new Set(posts.flatMap((x) => x.body.results.map((r) => r.de)));
+  out.back.sent = sent.length;
+  clock = 0;
+  learnSession(host, how, words.filter((w) => !took.has(w.de)));
+  await tick(); await tick();
+  out.back.short = [words.length - took.size, !!els.ans && !els.go];
+  n = 0;
+  while (n++ < 40 && asked()) { clock += 3; answer(asked().de); els.next.click(); }
+  await tick(); await tick();
+  const all = posts.flatMap((x) => x.body.results);
+  out.end = { ended: !!ended, last: posts[posts.length - 1].body.end === true, grades: Object.fromEntries(all.map((r) => [r.de, r.grade])), missed: Object.fromEntries(all.map((r) => [r.de, r.missed ?? 0])),
+    each: all.length, dropped: store.get(KEY, null) === null, secs: [kept.secs, clock, posts[posts.length - 1].body.secs],
+    batch: posts[posts.length - 1].body.batch, toast: toasts[toasts.length - 1] };
+  // kept on another day: only the words learnt and not saved yet are owed; the rest starts again
+  const old = { day: "Mon Jan 01 2024", right: { a: 3, b: 3, c: 1 }, missed: { c: 2 }, tries: { a: 3, b: 3, c: 3 }, first: { a: 3, b: 1, c: 1 }, met: ["a", "b", "c"], saved: ["a"], secs: 90 };
+  out.stale = keptRounds(old, "Tue Jan 02 2024");
+  out.fresh = keptRounds(old, "Mon Jan 01 2024").met.length + keptRounds(old, "Mon Jan 01 2024").secs;
+  console.log(JSON.stringify(out));
+})();
+"""
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    out = json.loads(done.stdout) if done.returncode == 0 and done.stdout.strip() else {}
+    check(bool(out), f"unit.js's learnSession runs in node ({done.stderr.strip()[:300]})")
+    if not out:
+        return
+    sh = out["shown"]
+    check(sh["again"] and sh["met"] == [] and sh["secs"] == 1,
+          f"a word only shown before a reload is shown again (met once its group's practice begins), and the time stays ({sh})")
+    h = out["hide"]
+    check(h["sent"] == [["/api/de/unit/a1-01/words", True, "t", True]] and "der Tisch" in h["owed"] and h["posts"] == 0,
+          f"the page closing: the word learnt and not saved goes with a keepalive request, as this learner ({h})")
+    check(h["kept"] == [3, 3, 1, 0], f"…the batch under way is kept in the browser: the words met, the counts, the first answers, nothing saved yet ({h['kept']})")
+    b = out["back"]
+    check(b["recall"] and b["eyebrow"], f"the batch started again goes on where it was: no word met again, the right answers as they stood ({b})")
+    check(b["posted"][:1] == [True], f"…and sends the word learnt before the reload that wasn't saved ({b['posted']})")
+    check(b["sent"] == 1 and b["short"][0] in (1, 2) and b["short"][1],
+          f"…reloaded again with the words the server took left out, it goes on in their rounds, none met again ({b})")
+    e = out["end"]
+    check(e["ended"] and e["last"] and e["each"] == 3 and e["grades"] == {"der Tisch": 3, "die Lampe": 3, "gehen": 1},
+          f"…each word saved once with its first answer's grade: Good, never Easy, though typed at once; gehen missed the first time, before the reload ({e})")
+    check(e["missed"] == {"der Tisch": 0, "die Lampe": 0, "gehen": 1}, f"…each with how often it was missed in its rounds, when it was (a word that took long is told apart) ({e['missed']})")
+    check(e["dropped"], "…and the batch's end drops what the browser kept")
+    check(e["batch"] == 3 and e["toast"] == "3 words learned · 2 right first time",
+          f"…its end counts the whole batch that day, the words saved before a reload too, in what it posts and in the toast ({e['batch']}, {e['toast']})")
+    check(e["secs"][0] > 0 and e["secs"][1] > 0 and e["secs"][2] == e["secs"][0] + e["secs"][1],
+          f"…its end says the batch's active time, before the reload and after it ({e['secs']})")
+    check(out["stale"] == {"right": {"b": 3}, "missed": {}, "tries": {"b": 3}, "first": {"b": 1}, "met": ["b"], "saved": [], "secs": 0} and out["fresh"] == 93,
+          f"kept on another day, only a word learnt and not saved goes on (sent); the rest, and its time, start again ({out['stale']}, {out['fresh']})")
+    check("window.addEventListener(\"pagehide\", onHide)" in unit and "window.removeEventListener(\"pagehide\", onHide)" in unit
+          and "key: `unit:${ctx.id}`, path: `unit/${ctx.id}/words`" in unit
+          and "key: `pack:${pack.id}`, path: `wordbank/${pack.id}/words`" in (HERE.parent / "static" / "js" / "wordbank.js").read_text(encoding="utf-8"),
+          "a unit's Words step and a word bank pack each keep their batch under their own key, and save to their own route")
 
 
 def check_returns():
@@ -650,14 +831,47 @@ def check_returns():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def check_left_review():
+    """What "in Review" and "known" mean for a word that left Review: Vocabulary's Already in Review (in_review) leaves out a
+    word known for good, practised inside a phrase card, set aside or suspended by hand; the words the generation prompts
+    are given as known (_known_words) leave out the set-aside and suspended ones, and keep those that left as known."""
+    print("-- words that left Review")
+    tmp = Path(tempfile.mkdtemp(prefix="check-vocab-left-"))
+    try:
+        prog = tmp / "progress"
+        prog.mkdir()
+        now = time.time()
+        card = lambda de, **kw: {"id": "w:" + norm_key(de), "kind": "word", "de": de, "en": "x", "state": "review", "s": 30.0, "d": 4.0, "due": now + 9 * DAY,
+                                 "last": now - 20 * DAY, "reps": 5, "lapses": 0, **kw}
+        cards = [card("der Tisch", suspended=True, retired=now - DAY), card("der Pass", suspended=True, folded_into="p:x", folded=now - DAY),
+                 card("gehen", suspended=True, leech=now - DAY, lapses=3), card("kommen", suspended=True), card("das Haus"),
+                 card("die Frau", state="learning"), card("der Mann", state="queued")]
+        (prog / "cards.json").write_text(json.dumps({c["id"]: c for c in cards}), encoding="utf-8")
+        de = DeutschAPI(ROOT, Hub(), prog=prog, stt=NoSTT(), profile={"id": "t", "name": "T"})
+        rows = de.vocab_rows()
+        keys = [norm_key(c["de"]) for c in cards]
+        check(all(k in rows for k in keys), f"(the words are the course's: {[k for k in keys if k not in rows]})")
+        inr = sorted(k for k in keys if rows.get(k, {}).get("in_review"))
+        check(inr == ["das haus", "die frau"] and sorted(r["key"] for r in V.matching([rows[k] for k in keys if k in rows], "review")) == inr,
+              f"Already in Review: only the words Review asks, not one known for good, practised inside a phrase, set aside or suspended ({inr})")
+        known = sorted(de._known_words(250))
+        check(known == ["das Haus", "der Pass", "der Tisch", "die Frau"],
+              f"the words the prompts are told the learner knows: not one set aside or suspended by hand, nor one not started ({known})")
+        de.shutdown(stt=False)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 if __name__ == "__main__":
     check_parsing()
     check_grading()
     check_slips()
     check_rounds()
+    check_learn_session()
     check_strength()
     check_choosing()
     check_routes()
     check_returns()
+    check_left_review()
     print(f"\n{len(FAILED)} failed" + (":\n  " + "\n  ".join(FAILED) if FAILED else ""))
     sys.exit(1 if FAILED else 0)

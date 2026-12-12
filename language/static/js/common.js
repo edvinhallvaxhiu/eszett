@@ -469,6 +469,15 @@ export function castVoices(speakers) {
   }
   return out;
 }
+/** A dialogue's speakers for castVoices, in the order they first speak, when it has two or more ([]: one voice, the
+    learner's own): [{name, gender}] from the text's own list (a new Listen & read text has one), else guessed from the
+    name (a unit's texts give none): Frau, Oma, a woman's job (-erin, -istin…), a first name in -a or -e are women's. */
+const WOMAN = /^(frau|oma|mama|tante)\b|(erin|orin|istin|entin|ärztin)$|^(ayşe|aylin|selin|mei|ines|karin|doris|ruth|birgit|ingrid)\b|^(?!(luca|malte|uwe|ole)\b)[^\s.]+[ae](\s|$)/i;
+export function dialogueSpeakers(lines, given) {
+  const said = new Map((Array.isArray(given) ? given : []).filter((x) => x?.name).map((x) => [x.name, x.gender === "m" ? "m" : x.gender === "f" ? "f" : null]));
+  const names = [...new Set((lines || []).map((l) => l?.who).filter(Boolean))];
+  return names.length < 2 ? [] : names.map((name) => ({ name, gender: said.get(name) || (WOMAN.test(name.trim()) ? "f" : "m") }));
+}
 function castMac(speakers) {
   loadVoices();
   const pool = { f: voices.filter((v) => FEMALE.test(v.name)), m: voices.filter((v) => MALE.test(v.name)) };
@@ -562,15 +571,15 @@ export function pageSecs(el) {
 }
 export function exerciseContext() {
   if (!activeEx?.host?.isConnected || activeEx.host.closest("[inert]")) return null;
-  const { ex, topic, answer, ok } = activeEx;
+  const { ex, topic, answer, ok, test, blind } = activeEx;
   const asked = ex.prompt || (ex.words || []).join(" / ");
   const out = { exercise: `${TYPE_LABEL[ex.type] || ex.type}: ${asked}`.slice(0, 500), rule: topic || "" };
   if (ex.options) out.options = ex.options.join(" / ");
   if (answer === undefined) out.state = "not answered yet: nudge, don't give the answer";
   else {
     out.their_answer = String(answer).slice(0, 500);
-    out.result = ok ? "right" : "wrong";
-    out.key = ex.type === "choice" ? ex.options[ex.answer] : ex.type === "free" ? ex.model : (ex.answers || []).join(" / ");
+    if (!blind) out.result = ok ? "right" : "wrong";
+    if (!test) out.key = ex.type === "choice" ? ex.options[ex.answer] : ex.type === "free" ? ex.model : (ex.answers || []).join(" / ");
   }
   return out;
 }
@@ -606,11 +615,19 @@ document.addEventListener("input", (e) => {
   grow(ta);
 });
 
-/** Render one exercise into host. onResult({ok, answer, judged, topic, item, expected}) once it's checked (item: what it
-    asked; expected: its key). Returns {focus, check}. */
-export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered = null, restore = null } = {}) {
+/** Render one exercise into host. onResult({ok, answer, judged, topic, item, expected, explain?, better?}) once it's
+    checked (item: what it asked; expected: its key; explain, better: Claude's word on a disputed one, in a test). test:
+    a test's item (a unit's Check): no Hint, no English line under a gap, and a wrong answer is marked wrong without its
+    key or explanation, nor a choice's right option (the test's result shows them); its dispute says only Claude's
+    verdict, and the teacher's context never has its key. blind: marked but not shown, only "Answered" (a test whose key
+    comes at its end: Find my level); no Hint or English line either, no "I think mine is right too", and the teacher's context has neither its key nor
+    whether it was right. Returns {focus, check}. */
+export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered = null, restore = null, test = false, blind = false } = {}) {
   host.classList.add("ex");
-  const label = `<div class="ex-top"><span class="eyebrow">${[n, ex.type === "choice" ? "" : TYPE_LABEL[ex.type]].filter(Boolean).join(" · ")}</span>${ex.hint ? `<button class="hint-btn" type="button">Hint</button>` : ""}</div>`;
+  // (no Hint and no English line in a test, Find my level's blind one too; the hint's text not in the page without its button)
+  const hint = ex.hint && !test && !blind;
+  // (unchecked: one Claude wrote whose key couldn't be read once more before it was saved, deutsch.py _checked_exercises)
+  const label = `<div class="ex-top"><span class="eyebrow">${[n, ex.type === "choice" ? "" : TYPE_LABEL[ex.type], ex.unchecked ? "key not double-checked" : ""].filter(Boolean).join(" · ")}</span>${hint ? `<button class="hint-btn" type="button">Hint</button>` : ""}</div>`;
   let body = "";
   if (ex.type === "gap") {
     let k = 0;
@@ -627,13 +644,15 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
   } else {
     body = `<div class="ex-prompt">${renderMarkdown(ex.prompt, { wordsOnly: true })}</div><textarea ${GROW()} placeholder="${ex.type === "translate" ? "Auf Deutsch…" : "Your answer…"}"></textarea>`;
   }
-  host.innerHTML = `${label}${body}${ex.en && ex.type === "gap" ? `<div class="ex-en muted small">${esc(ex.en)}</div>` : ""}
-    <div class="ex-hint muted small" hidden>${esc(ex.hint || "")}</div>
+  host.innerHTML = `${label}${body}${ex.en && ex.type === "gap" && !test && !blind ? `<div class="ex-en muted small">${esc(ex.en)}</div>` : ""}
+    ${hint ? `<div class="ex-hint muted small" hidden>${esc(ex.hint)}</div>` : ""}
     <div class="ex-foot">${ex.type !== "choice" ? `<button class="btn small primary ex-check" type="button">Check</button>` : ""}<span class="ex-result"></span></div>
     <div class="ex-more"></div>`;
   const result = $(".ex-result", host), more = $(".ex-more", host), checkBtn = $(".ex-check", host);
   let done = false;
-  const me = { host, ex, topic };
+  const me = { host, ex, topic, test: test || blind, blind };
+  // (a choice's options once picked: the pick right or wrong, and the right one shown too, except in a test)
+  const opt = (k, i, ok = i === ex.answer) => (k === i ? (ok ? "right" : "wrong") : !test && k === ex.answer ? "right" : "dim");
   const item = String(ex.prompt || (ex.words || []).join(" / ")).slice(0, 300);
   const activate = () => setActiveExercise(me);
   host.addEventListener("focusin", activate);
@@ -644,26 +663,40 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
     done = true;
     Object.assign(me, { answer, ok });
     activate();
+    if (blind) {
+      host.classList.add("is-answered");
+      $$("input, textarea, .tok, .option", host).forEach((x) => (x.disabled = true));
+      result.innerHTML = `<span class="muted">Answered</span>`;
+      return onResult?.({ ok, answer, topic, judged: false, item, expected: ex.type === "choice" ? ex.options[ex.answer] : (ex.answers || [])[0] });
+    }
     host.classList.toggle("is-right", ok);
     host.classList.toggle("is-wrong", !ok);
     $$("input, textarea, .tok, .option", host).forEach((x) => (x.disabled = true));
     if (checkBtn) checkBtn.disabled = true;
     result.innerHTML = ok ? `<span class="ok-text">${ICONS.check} Richtig!</span>` : `<span class="bad-text">Not quite</span>`;
     const right = ex.type === "choice" ? ex.options[ex.answer] : ex.type === "free" ? ex.model : (ex.answers || [])[0];
-    more.innerHTML = `${!ok && ex.type !== "choice" && ex.type !== "free" ? `<div class="ex-answer">Answer: <b class="de-text">${esc(right)}</b> ${sayBtn(String(right).replace(/ \| /g, " … "))}${ex.type !== "gap" ? `<div class="small">${diffWords(answer, right)}</div>` : ""}</div>` : ""}
-      ${extra}${ex.explain ? `<div class="ex-explain">${renderMarkdown(ex.explain, { wordsOnly: true })}</div>` : ""}
-      ${!ok && ex.type !== "choice" && !judged ? `<button class="btn small ghost judge-btn" type="button">${ICONS.spark}I think mine is right too</button>` : ""}`;
+    more.innerHTML = `${!ok && !test && ex.type !== "choice" && ex.type !== "free" ? `<div class="ex-answer">Answer: <b class="de-text">${esc(right)}</b> ${sayBtn(String(right).replace(/ \| /g, " … "))}${ex.type !== "gap" ? `<div class="small">${diffWords(answer, right)}</div>` : ""}</div>` : ""}
+      ${extra}${ex.explain && !test ? `<div class="ex-explain">${renderMarkdown(ex.explain, { wordsOnly: true })}</div>` : ""}
+      ${!ok && !judged ? `<button class="btn small ghost judge-btn" type="button">${ICONS.spark}I think mine is right too</button>` : ""}`;
     $(".judge-btn", more)?.addEventListener("click", async (e) => {
       const b = e.currentTarget;
       b.disabled = true;
       b.innerHTML = `<span class="spark spin">${ICONS.spark}</span>Asking Claude…`;
       try {
-        const r = await job("judge", { type: ex.type, prompt: ex.prompt || ex.words?.join(" "), answers: ex.answers, answer, topic: ex.topic || topic || "" });
+        // (a choice goes with its options and the key's: one of the others may be right too)
+        const choice = ex.type === "choice";
+        const r = await job("judge", { type: ex.type, prompt: choice ? `${ex.prompt}\nOptions: ${ex.options.join(" / ")}` : ex.prompt || ex.words?.join(" "),
+          answers: choice ? [right] : ex.answers, answer, topic: ex.topic || topic || "" });
         b.remove();
-        more.insertAdjacentHTML("afterbegin", `<div class="judge ${r.correct ? "ok" : "bad"}">${r.correct ? `${ICONS.check} <b>Claude: that's right too.</b>` : `<b>Claude:</b>`} ${esc(r.explain)}${r.better && !r.correct ? `<div>Better: <b class="de-text">${esc(r.better)}</b></div>` : ""}</div>`);
+        more.insertAdjacentHTML("afterbegin", test // (in a test: the verdict only; why, and the key, come with its result)
+          ? `<div class="judge ${r.correct ? "ok" : "bad"}">${r.correct ? `${ICONS.check} <b>Claude: that's right too.</b>` : "<b>Claude: it isn't right.</b> Why comes with your result."}</div>`
+          : `<div class="judge ${r.correct ? "ok" : "bad"}">${r.correct ? `${ICONS.check} <b>Claude: that's right too.</b>` : `<b>Claude:</b>`} ${esc(r.explain)}${r.better && !r.correct ? `<div>Better: <b class="de-text">${esc(r.better)}</b></div>` : ""}</div>`);
         me.ok = r.correct;
-        if (r.correct) { host.classList.add("is-right"); host.classList.remove("is-wrong"); result.innerHTML = `<span class="ok-text">${ICONS.check} Richtig!</span>`; }
-        onResult?.({ ok: r.correct, answer, judged: true, topic: r.topic || topic, item, expected: right });
+        if (r.correct) {
+          host.classList.add("is-right"); host.classList.remove("is-wrong"); result.innerHTML = `<span class="ok-text">${ICONS.check} Richtig!</span>`;
+          $$(".option.wrong", host).forEach((o) => o.classList.replace("wrong", "right"));
+        }
+        onResult?.({ ok: r.correct, answer, judged: true, topic: r.topic || topic, item, expected: right, explain: r.explain || "", better: r.better || "" });
       } catch (err) { b.disabled = false; b.textContent = "Try asking again"; toast(err.message); }
     });
     onResult?.({ ok, answer, topic, judged, item, expected: right });
@@ -678,7 +711,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
       const variants = ex.answers.map((a) => a.split(" | "));
       const r = variants.map((v) => v.map((part, k) => check(parts[k], [part]))).find((rs) => rs.every((x) => x.ok));
       const note = r?.map((x) => x.note).filter(Boolean).join(" ");
-      $$(".gap-in", host).forEach((inp, k) => inp.classList.add(r ? "right" : check(parts[k], variants.map((v) => v[k])).ok ? "right" : "wrong"));
+      if (!blind) $$(".gap-in", host).forEach((inp, k) => inp.classList.add(r ? "right" : check(parts[k], variants.map((v) => v[k])).ok ? "right" : "wrong"));
       finish(!!r, answer, note ? `<div class="small muted">${note}</div>` : "");
     } else if (ex.type === "order") {
       const answer = $$(".order-built .tok", host).map((t) => t.textContent).join(" ").replace(/ ([.,!?;:])/g, "$1");
@@ -706,7 +739,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
   if (ex.type === "choice") $$(".option", host).forEach((b) => b.addEventListener("click", () => {
     if (done) return;
     const i = +b.dataset.i;
-    $$(".option", host).forEach((o, k) => o.classList.add(k === ex.answer ? "right" : k === i ? "wrong" : "dim"));
+    $$(".option", host).forEach((o, k) => o.classList.add(blind ? (k === i ? "picked" : "dim") : opt(k, i)));
     finish(i === ex.answer, ex.options[i]);
   }));
   if (ex.type === "order") {
@@ -720,7 +753,7 @@ export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered
   if (restore) { // answered before (a check left and come back to): shown as answered, with what was typed or picked
     const a = String(restore.answer ?? "");
     if (ex.type === "gap") $$(".gap-in", host).forEach((inp, k) => { inp.value = a.split(" | ")[k] || ""; inp.classList.add(restore.ok ? "right" : "wrong"); });
-    else if (ex.type === "choice") { const i = ex.options.indexOf(a); $$(".option", host).forEach((o, k) => o.classList.add(k === ex.answer ? "right" : k === i ? "wrong" : "dim")); }
+    else if (ex.type === "choice") { const i = ex.options.indexOf(a); $$(".option", host).forEach((o, k) => o.classList.add(opt(k, i, !!restore.ok))); }
     else if (ex.type === "order") { $(".order-built", host).innerHTML = `<span class="tok">${esc(a)}</span>`; $(".order-pool", host).hidden = true; }
     else { const inp = $(".free-in", host); if (inp) { inp.value = a; grow(inp); } }
     finish(!!restore.ok, a, "", !!restore.judged);
@@ -850,6 +883,10 @@ export const STEP = {
 export const bandName = (x) => !x ? "—" : x < 1 ? "pre-A1" : LEVELS[Math.min(LEVELS.length - 1, Math.floor(x) - 1)] + (x - Math.floor(x) >= 0.5 && x < LEVELS.length ? "+" : "");
 /** A level's middle on the band scale (A1 → 1.5 … C1 → 5.5), for evidence from work pitched at that level; 1 for none. */
 export const levelBand = (L) => (LEVELS.includes(L) ? LEVELS.indexOf(L) + 1.5 : 1);
+/** The skill a text's answered questions are evidence of (Listen & read, a unit's Read & listen): Hören only when the
+    text stayed hidden until the last answer and was heard; seen before that, Lesen (it could be read); hidden and never
+    heard, none (the answers were guesses). */
+export const textSkill = ({ shown, heard }) => (shown ? "lesen" : heard ? "hoeren" : null);
 /** Text with every word wrapped as a clickable .w span, escaped piece by piece (so &quot; stays one character). */
 export function clickableWords(s) {
   return String(s ?? "").split(/([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß-]*)/).map((p, i) => (i % 2 ? `<span class="w">${esc(p)}</span>` : esc(p))).join("");

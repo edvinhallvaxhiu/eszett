@@ -1,5 +1,6 @@
 """Check Unit clear (language/app/deutsch.py unit_skills, CLEAR_BARS, DESIGN §3) against a throwaway progress folder: each
-skill's score against its bar (words held: in review, stability CLEAR_WORD_S days or more, no Again in the last answers;
+skill's score against its bar (words held: in review, stability CLEAR_WORD_S days or more, no Again in the last answers,
+answered in Review on a later day than learnt unless Test out seeded it or it left Review as known;
 grammar: right over at least CLEAR_GRAMMAR_COVER of the exercises; read: the step done, its score kept; speak and
 write: the best conversation or text on the unit, its goals or length, less its mistakes on the unit's grammar per turn
 or sentence; check: passed), a step marked done before scores were kept counting; unit_status's "clear" next to
@@ -7,7 +8,10 @@ or sentence; check: passed), a step marked done before scores were kept counting
 by "clear"; Today's warning from CLEAR_WARN units started and not clear. Test out: the Check, a short conversation and
 a short text (Claude stubbed out), each kept; all three passed clear the unit and put its words into Review as known
 (a review state of TESTOUT_S days, spread over the days, "seeded", never new today), leaving a word already in review
-as it was; a failed part says so and clears nothing.
+as it was; a failed part says so and clears nothing. Find my level: 12 items a level (8 of the units' grammar, held out
+of the step, never a free one; 4 words), spread over the level's units in order; 75% passes a level and the first not
+passed ends it; the unit proposed is that level's first with a miss; the result is kept and logged for the teacher and
+changes nothing else; only a yes to that unit moves the current unit and records "placed".
 
 Run: python3 language/tools/check_clear.py
 """
@@ -63,11 +67,11 @@ class Fake:
 
 
 def word_cards(de, uid, n, s=10.0, state="review"):
-    """The first n words of the unit as cards in `state`, with stability s."""
+    """The first n words of the unit as cards in `state`, with stability s: learnt ten days ago, last answered yesterday."""
     cards = de.cards()
     for w in de.unit(uid)["words"][:n]:
         c = de.word_card(w, uid)
-        c.update(state=state, s=s, d=5.0, due=time.time() + 5 * DAY, last=time.time() - DAY, reps=3, lapses=0)
+        c.update(state=state, s=s, d=5.0, due=time.time() + 5 * DAY, last=time.time() - DAY, reps=3, lapses=0, added=time.time() - 10 * DAY)
         cards[c["id"]] = c
     de.save_cards(cards)
 
@@ -108,6 +112,8 @@ def main():
     try:
         with tempfile.TemporaryDirectory() as tmp:
             run(Path(tmp), fake)
+        with tempfile.TemporaryDirectory() as tmp:
+            run_tries(Path(tmp))
     finally:
         claude_json.ask, claude_json.CLAUDE, voice.Talk.warm = real_ask, real_cli, real_warm
     print(f"\n{failed} failed")
@@ -151,6 +157,29 @@ def run(prog, fake):
         for _ in range(deutsch.CLEAR_WORD_LAST):
             f.write(json.dumps({"ts": time.time(), "id": w0["id"], "grade": 3, "was": "review"}) + "\n")
     check("held again once the Again is older than the last answers", de.unit_skills(de.state(), uid)["words"]["ok"])
+    # …and only once answered in Review on a later day than it was learnt: a Words session alone, however it went, isn't
+    # (deutsch.word_held, recalled_later: read from the card's reps, last, intro or added, so old cards count as they are)
+    held = lambda: de.unit_skills(de.state(), uid)["words"]["held"]
+    base, now = held(), time.time()
+    for k, (what, fields, ok) in enumerate((
+            ("learnt today in a Words session, Good, stable 3 days: not held yet", dict(reps=1, last=now - 60, added=now - 60, s=3.17), False),
+            ("…learnt today, Easy before that was capped: not held yet", dict(reps=1, last=now - 60, added=now - 60, s=15.69), False),
+            ("…answered again the same day: not held yet", dict(reps=2, last=now - 30, added=now - 60, s=4.46), False),
+            ("…answered in Review on a later day: held", dict(reps=2, last=now - 60, added=now - 4 * DAY, s=8.0), True),
+            ("…started from the queue (intro) the day of its Words session, answered the same day: not held", dict(reps=2, last=now - 30, added=now - 9 * DAY, intro=now - 60, s=4.46), False),
+            ("an old card with no intro or added and two answers: held (its answers alone)", dict(reps=2, last=now - DAY, added=None, s=8.0), True),
+            ("a word Test out seeded, never answered since: held, as before", dict(reps=1, last=now - 60, added=now - 60, s=25.0, seeded="testout", seeded_at=now - 60), True),
+            ("a word known for good: held, as before", dict(reps=1, last=now - 60, added=now - 60, s=120.0, suspended=True, retired=now), True))):
+        cards = de.cards()
+        c = cards["w:" + deutsch.norm_key(u["words"][0]["de"])]
+        keep = dict(c)
+        c.update(fields)
+        de.save_cards(cards)
+        check(what, held() == base - (not ok), f"{held()} of a base of {base}")
+        cards[c["id"]] = keep
+        de.save_cards(cards)
+    check("the Words step's own save makes no word held the day it is learnt (a unit's words learnt today)",
+          not any(deutsch.word_held(c, []) for c in [deutsch.srs.review({"state": "new", "added": now}, g, now=now) for g in (3, 4)]))
 
     # -- grammar: right over at least CLEAR_GRAMMAR_COVER of the exercises
     st = de.state()
@@ -312,8 +341,21 @@ def run(prog, fake):
     short = " ".join(["Ich wohne in Berlin."] * 2)
     rec = de._do_write({"unit": tid, "level": "A1", "task": "t", "text": short, "testout": True})
     check("a text under the short minimum fails", rec["clear"]["ok"] is False and not de.state()["units"][tid].get("tested_out"))
-    t0 = time.time()
     body = " ".join(["Ich wohne in Berlin."] * 6)
+    # A rewrite (Check again, its corrections and the model answer to hand) is feedback only: it doesn't score the part
+    # nor replace it, and its log line has no score (write.js says so on the page).
+    was = dict(de.state()["units"][tid]["testout"]["write"])
+    time.sleep(1.1)  # (a text's id is its second: the rewrite's is another)
+    again = de._do_write({"unit": tid, "level": "A1", "task": "t", "text": body, "testout": True, "rewrite_of": rec["id"]})
+    st = de.state()
+    line = next((e for e in de.recent(5) if e["type"] == "write" and e.get("id") == again["id"]), {})
+    check("a rewrite of Test out's text scores nothing: the part stays as it was, nothing tested out",
+          again.get("rewrite_of") == rec["id"] and "clear" not in again and st["units"][tid]["testout"]["write"] == was
+          and not st["units"][tid].get("tested_out") and line.get("testout") and "score" not in line, f"{again.get('clear')} {line}")
+    ujs = (ROOT / "static" / "js" / "unit.js").read_text(encoding="utf-8")
+    check("…and the page says it is feedback only", "Feedback only: a rewrite doesn't score Test out's text" in ujs and "if (!c) {" in ujs)
+    time.sleep(1.1)
+    t0 = time.time()
     rec = de._do_write({"unit": tid, "level": "A1", "task": "t", "text": body, "testout": True})
     st = de.state()
     check("all three passed: tested out, with the scores", rec["clear"]["ok"] and rec["clear"]["tested_out"] and st["units"][tid]["tested_out"]["check"] == 0.9)
@@ -423,6 +465,160 @@ def run(prog, fake):
         uc = de2._unclear_line(st)
         check("the note picks the oldest unit with a step to do today (not words alone)", uc and uc["pick"]["step"] != "words"
               and (uc["review"] or uc["pick"]["todo"] != ["words"]), str(uc))
+
+    # -- Find my level: 12 items a level from the units, 75% passes a level, it stops at the first not passed; the result
+    # proposes a unit and changes nothing until their yes, which moves the current unit and records "placed"
+    with tempfile.TemporaryDirectory() as tmp3:
+        p3 = Path(tmp3)
+        de3 = deutsch.DeutschAPI(ROOT / "content", Hub(), prog=p3, stt=NoSTT(), profile={"id": "t3", "name": "T3"})
+        de3.save(de3.state())
+        check("Today offers Find my level to a new learner", de3.overview(de3.state())["place_offer"] is True)
+        for L in deutsch.LEVELS:
+            units = [x for x in de3.order if de3.meta[x]["level"] == L]
+            its = de3.placement_items(L)
+            on = [it["unit"] for it in its]
+            gram = [it for it in its if "ex" in it]
+            held = all(any({k: v for k, v in e.items() if k != "explain"} == it["ex"] for g in de3.unit(it["unit"])["grammar"] if g["title"] == it["topic"]
+                           for e in (g["exercises"][deutsch.CORE_EXERCISES:] or g["exercises"])) for it in gram)
+            check(f"{L}: 12 items, 4 words and 8 grammar, on {min(12, len(units))} units in order, the first and the last among them",
+                  len(its) == 12 and sum("word" in it for it in its) == 4 and len(gram) == 8 and on == sorted(on, key=de3.order.index)
+                  and len(set(on)) == min(12, len(units)) and on[0] == units[0] and on[-1] == units[-1], str(on))
+            check(f"…{L}'s grammar items the units' own, held out of the step, never free, no explanation; words not numbers", held
+                  and all(it["ex"].get("type") != "free" and "explain" not in it["ex"] for it in gram)
+                  and all(it["word"].get("pos") != "num" and it["word"].get("de") for it in its if "word" in it))
+        code, got = de3.get("placement/B1", {})
+        check("GET placement/<L> gives that level's items", code == 200 and len(got["items"]) == 12 and all(de3.meta[it["unit"]]["level"] == "B1" for it in got["items"]))
+        st = de3.state()
+        a1 = [x for x in de3.order if de3.meta[x]["level"] == "A1"]
+        a2 = [x for x in de3.order if de3.meta[x]["level"] == "A2"]
+        c1 = [x for x in de3.order if de3.meta[x]["level"] == "C1"]
+        right = lambda us, miss=(): [[u, u not in miss] for u in us]
+        r = de3.placement_result(st, {"A1": right(a1), "A2": right(a2, (a2[3], a2[5], a2[6], a2[8])), "B1": right(c1)})
+        check("A1 passed, A2 not (8 of 12): A1 reached, start at A2's first unit with a miss; what comes after A2 isn't read",
+              r["level"] == "A1" and r["stop"] == "A2" and r["unit"] == a2[3] and list(r["levels"]) == ["A1", "A2"]
+              and r["levels"]["A2"] == {"right": 8, "n": 12}, str(r))
+        r = de3.placement_result(st, {"A1": right(a1, (a1[1],)), "A2": right(a2, (a2[2], a2[5], a2[9]))})
+        check("9 of 12 passes a level (75%): A2 reached, B1 not taken, start at B1's first unit", r["level"] == "A2" and r["stop"] == "B1"
+              and de3.meta[r["unit"]]["level"] == "B1" and de3.meta[r["unit"]]["n"] == 1, str(r))
+        r = de3.placement_result(st, {"A1": right(a1, a1[4:8])})
+        check("A1 not passed: no level reached, start at A1's first unit with a miss", r["level"] is None and r["unit"] == a1[4], str(r))
+        every = {L: right([x for x in de3.order if de3.meta[x]["level"] == L]) for L in deutsch.LEVELS}
+        check("every level passed with nothing missed: C1 reached, start at its last unit", de3.placement_result(st, every)["unit"] == c1[-1])
+        every["C1"] = right(c1, (c1[4],))
+        check("…with a miss in C1: that unit", de3.placement_result(st, every)["unit"] == c1[4])
+        snap = {k: json.dumps(st.get(k), sort_keys=True) for k in ("units", "current", "levels", "evidence")}
+        code, res = de3.post("placement", {"answers": {"A1": right(a1), "A2": right(a2, (a2[3], a2[5], a2[6], a2[8]))}, "secs": 300})
+        st = de3.state()
+        check("the result is kept and proposed, nothing else changes: no Check, no unit, the current unit as it was, no card",
+              code == 200 and res["unit"] == a2[3] and st["placement"]["unit"] == a2[3] and st["placement"]["level"] == "A1"
+              and all(json.dumps(st.get(k), sort_keys=True) == v for k, v in snap.items()) and de3.current_unit(st) == a1[0]
+              and not de3.cards() and "placed" not in st, str(res))
+        rows = [json.loads(x) for x in (p3 / "log.jsonl").read_text().splitlines()]
+        line = rows[-1]
+        ag = de3.agentic
+        said = ag._describe({"lead": dict(line, cls="done"), "rows": [dict(line, cls="done")], "took": []})[0]
+        check("…logged as Find my level, a submission the teacher hears of, with the levels and the unit proposed",
+              line["type"] == "placement" and line.get("proposed") == a2[3] and "A1 12/12 · A2 8/12" in line["detail"]
+              and ag.activity_class(line) == "done" and "Find my level" in said and f"({a2[3]})" in said and "asks them" in said, said)
+        check("…and Today stops offering it", de3.overview(st)["place_offer"] is False)
+        code, got = de3.get("placement", {})
+        check("…its start page asks the last result's question again until it's answered (a result page left before the yes)",
+              code == 200 and got["last"]["unit"] == a2[3] and got["last"]["open"] is True, str(got.get("last")))
+        check("yes to another unit than the one proposed: refused", de3.post("placement/accept", {"unit": a2[5]})[0] == 409)
+        code, res = de3.post("placement/accept", {"unit": a2[3]})
+        st = de3.state()
+        check("yes: the current unit is the one proposed, its level the learner's; placed is recorded",
+              code == 200 and de3.current_unit(st) == a2[3] and de3.learner_level(st)[0] == "A2"
+              and st["placed"]["unit"] == a2[3] and st["placed"]["level"] == "A2" and st["placed"]["reached"] == "A1" and st["placed"]["ts"] > 0, str(st.get("placed")))
+        check("…and the start page no longer asks it", de3.get("placement", {})[1]["last"]["open"] is False)
+        check("…the units before stay as they were: not passed, not clear, no word known", not any(de3._mastered(st, x) or de3._clear(st, x) for x in de3.order)
+              and not de3.cards())
+        rows = [json.loads(x) for x in (p3 / "log.jsonl").read_text().splitlines()]
+        check("…its line is the course's, not work the teacher is told of again", rows[-1].get("placed") is True and ag.activity_class(rows[-1]) == "none")
+        # (the placed unit's Check passed: the course goes on after it, not back to A1, Unit 1, and its level, Today and
+        # the course map with it)
+        code, res = de3.post(f"unit/{a2[3]}/check", {"score": 0.9, "missed_topics": []})
+        st = de3.state()
+        check("the placed unit's Check passed: next is the unit after it, and the current unit, level, Today and course map follow",
+              code == 200 and res["next"] == a2[4] and de3.current_unit(st) == a2[4] and st.get("current") == a2[4]
+              and de3.learner_level(st)[0] == "A2" and de3.overview(st)["current"]["id"] == a2[4] and de3.get("syllabus", {})[1]["current"] == a2[4], str(res.get("next")))
+        de3._unit_prog(st, a2[4])["tested_out"] = {"ts": time.time()}
+        check("…a Test out of the current unit goes on after it too", de3.current_unit(st) == a2[5])
+        st.pop("current", None)
+        check("…with nothing picked, from Find my level's unit on, the open one after it", de3.current_unit(st) == a2[5])
+        for x in de3.order[de3.order.index(a2[3]):]:
+            de3._unit_prog(st, x)["tested_out"] = {"ts": time.time()}
+        check("…back to the start only when nothing after it is open", de3.current_unit(st) == a1[0])
+        st = de3.state()
+        check("a proposed unit whose Check is passed gives way to the next", de3.placement_result(st, {"A1": right(a1), "A2": right(a2, (a2[3], a2[4], a2[5], a2[6]))})["unit"] == a2[4])
+        # (no placement, the unit picked by the teacher's set_current_unit: its Check passed goes on after it too, not
+        # back to the first open unit)
+        b1 = [x for x in de3.order if de3.meta[x]["level"] == "B1"]
+        st.pop("placed", None)
+        st["current"] = b1[2]
+        de3.save(st)
+        code, res = de3.post(f"unit/{b1[2]}/check", {"score": 0.9, "missed_topics": []})
+        check("…a unit picked without Find my level, its Check passed: next is the unit after it", code == 200 and res["next"] == b1[3]
+              and de3.state().get("current") == b1[3], str(res.get("next")))
+    # (the page: a test whose key comes at its end, exam mode while a level runs, the move only on yes; where it's offered)
+    js = lambda f: (ROOT / "static" / "js" / f).read_text(encoding="utf-8")
+    pj, cj = js("placement.js"), js("common.js")
+    check("the page: the units' exercises marked as a test, one typed and not checked marked at Done, exam mode while a level runs, the move only from a yes button",
+          "blind: true" in pj and "examMode: !!live" in pj and pj.count('de("placement/accept"') == 1 and "#pl-yes" in pj
+          and "ex.check()" in pj and "#pl-last-yes" in pj and "d.last?.open" in pj and "if (blind) {" in cj and 'result.innerHTML = `<span class="muted">Answered</span>`' in cj and "if (!blind) $$(\".gap-in\"" in cj)
+    check("…blind is its own mode: a unit's Check (test) still marks each answer right or wrong, and the teacher's context has no blind item's key or result",
+          "blind: true" not in js("unit.js") and "test: true, onResult" in js("unit.js") and "const me = { host, ex, topic, test: test || blind, blind };" in cj
+          and "if (!blind) out.result" in cj)
+    check("…and, as the Check, no Hint button (its text not in the page either) and no English line under a gap",
+          "const hint = ex.hint && !test && !blind;" in cj and "${hint ? `<button class=\"hint-btn\"" in cj
+          and "${hint ? `<div class=\"ex-hint" in cj and 'ex.type === "gap" && !test && !blind ? `<div class="ex-en' in cj)
+    check("…its route, a link on the course map, and Today's offer", "#/de/placement" in js("path.js") and "s.place_offer" in js("today.js")
+          and 'import("/language/js/placement.js")' in (ROOT.parent / "static" / "js" / "main.js").read_text(encoding="utf-8"))
+
+
+def run_tries(prog):
+    """A Check and a mixed review record every answer, right ones too, each under its own rule (the item's point), so a
+    rule's "lately" can mend there; a page from before (missed topics only) counts as it did."""
+    de = deutsch.DeutschAPI(ROOT / "content", Hub(), prog=prog, stt=NoSTT(), profile={"id": "t3", "name": "T3"})
+    st = de.state()
+    de.save(st)
+    uid = "a1-03"
+    g0 = de.unit(uid)["grammar"][0]
+    T = g0["title"]
+    items = [{"i": 0, "ok": True, "topic": T, "point": g0["id"]}, {"i": 1, "ok": False, "topic": T, "point": g0["id"]},
+             {"i": 2, "ok": False, "topic": T, "point": g0["id"]}, {"i": 3, "ok": False, "topic": "Wortschatz"}]
+    de.post(f"unit/{uid}/check", {"score": 0.25, "missed_topics": [T, "Wortschatz"], "items": items})
+    m = de.state()["mistakes"]
+    check("a Check: each wrong answer counted, under its rule", m[T]["n"] == 2 and m[T].get("pts") == {g0["id"]: 2} and m["Wortschatz"]["n"] == 1
+          and "pts" not in m["Wortschatz"], json.dumps(m)[:300])
+    check("…and its right answer too (after the slips beside it), under its rule", sorted(t[1] for t in m[T]["tries"]) == [0, 0, 1]
+          and all(t[2:] == [g0["id"]] for t in m[T]["tries"]), str(m[T]["tries"]))
+    lately = lambda: next(r["lately"] for r in de.top_mistakes(de.state(), n=50) if r["point"] == g0["id"])
+    before = lately()
+    de.post(f"unit/{uid}/check", {"score": 1.0, "missed_topics": [], "items": [{"i": i, "ok": True, "topic": T, "point": g0["id"]} for i in range(4)]})
+    after = lately()
+    check("…so a later Check all right mends the rule's lately", before == {"wrong": 2, "of": 3} and after == {"wrong": 2, "of": 7} and de.state()["mistakes"][T]["n"] == 2,
+          f"{before} {after}")
+    # a mixed review: its items' points are "<unit>/<id>", checked against the units it covers
+    mp = next(u for u in de.mix_points() if de.order.index(u) >= de.order.index(uid))
+    it = next(x for x in de.mix(de.state(), mp)["items"])
+    gid = it["point"].split("/")[1]
+    st = de.state()
+    st["mistakes"] = {}
+    de.save(st)
+    de.post(f"mix/{mp}", {"score": 0.5, "missed_topics": [it["topic"]], "items": [
+        {"i": 0, "ok": False, "topic": it["topic"], "point": it["point"]}, {"i": 1, "ok": True, "topic": it["topic"], "point": it["point"]},
+        {"i": 2, "ok": False, "topic": it["topic"], "point": "zz-99/nope"}]})
+    m = de.state()["mistakes"][it["topic"]]
+    check("a mixed review: each answer counted, right ones too, under its rule (a point it doesn't cover: none)", m["n"] == 2 and m.get("pts") == {gid: 1}
+          and sorted(t[1] for t in m["tries"]) == [0, 0, 1], json.dumps(m)[:300])
+    st = de.state()
+    st["mistakes"] = {}
+    de.save(st)
+    de.post(f"mix/{mp}", {"score": 0.5, "missed_topics": ["Dativ"]})
+    de.post(f"unit/{uid}/check", {"score": 0.5, "missed_topics": ["Dativ"]})
+    check("a page from before (missed topics only): a wrong answer per topic, as it was", de.state()["mistakes"]["Dativ"]["n"] == 2)
+    de.shutdown(stt=False)
 
 
 if __name__ == "__main__":

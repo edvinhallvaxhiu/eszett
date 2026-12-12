@@ -12,11 +12,17 @@ const LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1"];
 let cardKeys = null; // the shown card's 1-4 shortcut, removed when the card is graded or the page left
 const dropKeys = () => { if (cardKeys) document.removeEventListener("keydown", cardKeys); cardKeys = null; };
 
+const SESSION = 60; // the most cards a session asks (review?limit=): a daily limit above it, or none, leaves more due after one
 // Today's limit reached: the rest wait for the next days, unless they choose to go on.
 const moreBtn = (n, cls = "") => `<button class="btn ${cls}" id="rv-more" type="button">Review ${n} more</button>`;
 // Nothing due and nothing held by the limit: a batch of the cards due soon, closest to being forgotten first.
 const aheadOffer = (st) => (!st.waiting && !st.due && st.ahead ? Math.min(st.ahead, st.ahead_batch || 10) : 0);
 const aheadBtn = (n, cls = "") => `<button class="btn ${cls}" id="rv-ahead" type="button">Review ${n} ahead</button>`;
+// A session's end: what is still due today comes first, then what the limit holds back, then a batch ahead; and it says
+// all is done only when nothing is due.
+const restBtn = (n, cls = "") => `<button class="btn ${cls}" id="rv-rest" type="button">Review the next ${Math.min(n, SESSION)}</button>`;
+const endOffer = (st) => (st.due ? restBtn(st.due) : st.waiting ? moreBtn(st.waiting) : aheadOffer(st) ? aheadBtn(aheadOffer(st)) : "");
+const endTitle = (st) => (st.due ? `Fertig! ${st.due} more ${st.due === 1 ? "is" : "are"} due.` : "Fertig! Reviews done.");
 const AHEAD_NOTE = `<p class="muted small">Cards due in the next few days, closest to being forgotten first. Going early gives each a smaller boost.</p>`;
 const goTo = (hash) => { if (location.hash === hash) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = hash; };
 function wireMore(host) {
@@ -24,6 +30,8 @@ function wireMore(host) {
   if (b) b.onclick = () => goTo("#/de/review?more");
   const a = $("#rv-ahead", host);
   if (a) a.onclick = () => goTo("#/de/review?ahead");
+  const n = $("#rv-rest", host);
+  if (n) n.onclick = () => goTo("#/de/review");
 }
 
 /** mode: "more" (past today's limit), "ahead" (cards not due yet, when nothing is), or "pick=<set>[&topic=][&n=]" (a
@@ -31,7 +39,7 @@ function wireMore(host) {
 export async function render(view, mode = "") {
   studyKind("review");
   const picking = mode.startsWith("pick=");
-  const r = await de(`review?limit=60${mode === "more" ? "&more=1" : mode === "ahead" ? "&ahead=1" : picking ? `&${mode}` : ""}`);
+  const r = await de(`review?limit=${SESSION}${mode === "more" ? "&more=1" : mode === "ahead" ? "&ahead=1" : picking ? `&${mode}` : ""}`);
   const st = r.stats;
   if (!r.cards.length && r.picked) { // (a chosen set with nothing in it: say so, with the way to the day's own reviews)
     studyKind("browse");
@@ -59,7 +67,7 @@ export async function render(view, mode = "") {
     // New cards ready (the editor, the tidy-up, or a Bring back or Undo below): the signal with Review now, as fresh as
     // the queue is.
     const refresh = async () => {
-      const fresh = await de("review?limit=60").catch(() => null);
+      const fresh = await de(`review?limit=${SESSION}`).catch(() => null);
       if (!fresh) return;
       editorBox($("#editor-box"), fresh.editor);
       $("#ready")?.remove();
@@ -143,8 +151,8 @@ export async function render(view, mode = "") {
     const ahead = aheadOffer(latest);
     const later = [...nowDue].filter(([id, due]) => due > (wasDue.get(id) || 0)).length; // (the 24-hour count is capped: it may not move)
     const outlook = r.ahead || r.picked ? `${later} card${later === 1 ? "" : "s"} moved later.` : `Next 24 hours: ${latest.tomorrow}.`;
-    host.innerHTML = `<section class="card check-result"><div class="big-score">${done}</div><h2>Fertig! Reviews done.</h2>
-      <p>${right} of ${done} right. ${outlook}</p><div class="row-gap"><a class="btn primary" href="#/de">Back to today</a>${latest.waiting ? moreBtn(latest.waiting) : ahead ? aheadBtn(ahead) : ""}</div>${handInSpot({ below: true })}
+    host.innerHTML = `<section class="card check-result"><div class="big-score">${done}</div><h2>${endTitle(latest)}</h2>
+      <p>${right} of ${done} right. ${outlook}</p><div class="row-gap"><a class="btn primary" href="#/de">Back to today</a>${endOffer(latest)}</div>${handInSpot({ below: true })}
       ${ahead ? AHEAD_NOTE : ""}</section>`;
     wireMore(host);
   };
@@ -203,13 +211,15 @@ const spellSet = (id, s) => { const all = store.get(ownKey("spell"), {}); if (s)
 const realWords = (ws) => Promise.race([de("dict/known?w=" + encodeURIComponent(ws.join(","))).then((d) => d.known ?? null),
   new Promise((done) => setTimeout(() => done(null), 3000))]).catch(() => null); // null: no dictionary, or no answer from it
 
-// Why a word that had left Review is back in it (deutsch.py _return: returned.where, else returned.why), on its face.
+// Why a word that had left Review is back in it (deutsch.py _return: returned.where, else returned.why), on its face; a
+// mistake card known for good is back when it was made again (_mistake_again: where it was).
 const RETURNED_WHERE = { check: "missed in a unit Check", level: "missed in a level test", vocab: "missed in Vocabulary", words: "missed in a Words session",
   lookup: "you looked it up in a text", added: "you added it again", writing: "your writing feedback named it", speaking: "a conversation's feedback named it",
   host: "the phrase card that practised it was missed", gone: "the phrase card that practised it left Review", without: "the phrase card that practised it was answered without it",
   cards: "you brought it back", undo: "you brought it back" };
 const RETURNED_WHY = { missed: "you missed it outside Review", check: "worth asking again", asked: "you brought it back", host: "the phrase card that practised it left Review" };
-const returnedText = (r) => RETURNED_WHERE[r?.where] || RETURNED_WHY[r?.why] || "";
+const returnedText = (r, c) => c?.kind === "mistake" ? `you made it again${{ writing: " in your writing", speaking: " in a conversation" }[r?.where] || ""}`
+  : RETURNED_WHERE[r?.where] || RETURNED_WHY[r?.why] || "";
 
 /** A word asked inside a sentence, answered with what isn't the gap's form: the word with its article ("der Tisch" where
     the gap wants "Tisch", as the word's own card trained), or the right word in another form. Both are right: the word was
@@ -263,7 +273,7 @@ function showCard(host, c, voice, explain, onGrade, onDiscard) {
   const words = saved && whole.includes(saved.a) ? answerWords(saved.a) : null;
   const blanks = words && saved.idx.length && saved.idx.every((i) => words[i]?.word) ? saved.idx : null;
   if (blanks) answer = saved.a; // the sentence on screen is the one checked, shown and spoken
-  // A word held 3+ weeks, of a level behind the learner's, asked inside a sentence of a later level this time (deutsch.py
+  // A word known (stable 3+ weeks), of a level behind the learner's, asked inside a sentence of a later level this time (deutsch.py
   // _served, sentences.py): the gap takes the word in the form the sentence needs. Same card, same grades. The
     // spelling-only retry wins: it is about the word's own spelling. The English is the server's (ask.we, sentences.prompt_en):
   // a note in brackets that names the very form asked goes ("to work (du arbeitest, er arbeitet)"), the others stay ("to
@@ -289,7 +299,7 @@ function showCard(host, c, voice, explain, onGrade, onDiscard) {
   host.innerHTML = `<section class="card learn-card rv-card">
     <div class="learn-top"><span class="eyebrow">${{ word: "Word", mistake: "Your mistake", phrase: "Phrase" }[kind] || "Card"}${ask ? " · in a sentence" : ""}${ex && fromWhere(c.src) ? ` · ${fromWhere(c.src)}` : ""}</span>${ex?.topic ? `<span class="chip">${esc(ex.topic)}</span>` : ""}${c.level ? `<span class="level-badge lv-${esc(c.level)}">${esc(c.level)}</span>` : ""}${c.state === "learning" ? `<span class="chip">learning</span>` : ""}<button class="icon-btn rv-discard" id="discard" type="button" title="Discard this card" aria-label="Discard this card">${ICONS.trash}</button></div>
     ${prompt}
-    ${c.returned && returnedText(c.returned) ? `<div class="small rv-returned">Back in Review: ${esc(returnedText(c.returned))}.${c.retire_on?.length ? " Your answer here decides whether it leaves again." : ""}</div>` : ""}
+    ${c.returned && returnedText(c.returned, c) ? `<div class="small rv-returned">Back in Review: ${esc(returnedText(c.returned, c))}.${c.retire_on?.length ? " Your answer here decides whether it leaves again." : ""}</div>` : ""}
     ${blanks ? `<div class="muted small">Only the spelling was off last time: fill in ${blanks.length > 1 ? "those words" : "that word"}.</div>
     <div class="rv-fill de-text">${words.map((w, i) => (blanks.includes(i) ? `<span class="rv-fill-w">${esc(w.pre)}<input class="free-in rv-fill-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="The missing word" style="width:${Math.max(6, w.word.length + 3)}ch">${esc(w.post)}</span>` : esc(w.pre + w.word + w.post))).join(" ")}</div>` : ""}
     <div class="recall-row${sayFirst ? " rv-say-first" : ""}"${blanks ? " hidden" : ""}>${blanks ? "" : `<textarea ${GROW()} id="ans" placeholder="${ex?.task === "gap" ? "The missing word(s)…" : ask ? "The missing word…" : "Auf Deutsch…"}"${sayFirst ? " hidden" : ""}></textarea>`}
@@ -788,7 +798,7 @@ function cardContext(c) {
     + (onCard?.ask ? `, asked inside the sentence "${onCard.ask.de}" (${onCard.ask.en}): they type the word in the form the gap needs` : "");
   const typed = onCard?.typed().trim();
   if (!onCard?.checked) return { card: `${prompt} (answer not shown to you until they've answered; don't give it away)`,
-    ...(c.returned && returnedText(c.returned) ? { back_in_review: `a word that had left Review as known for good, back because ${returnedText(c.returned)}` } : {}),
+    ...(c.returned && returnedText(c.returned, c) ? { back_in_review: `a ${c.kind === "mistake" ? "mistake card" : "word"} that had left Review as known for good, back because ${returnedText(c.returned, c)}` } : {}),
     ...(onCard?.aloud?.() ? { answering: `aloud: the card asks them to say the answer into the microphone ("Say it", or Space), and what Whisper hears is checked like a typed answer; the typing box is behind "Type instead"` } : {}),
     ...(onCard?.shown ? { on_screen: `only their spelling was off last time, so they see the answer with the misspelled words blanked: "${onCard.shown}"` } : {}),
     ...(typed ? { typing_so_far: typed } : {}) };
@@ -809,6 +819,6 @@ function chipsFor(c) {
 
 function context(c, st) {
   pageContext.set(() => ({ label: "Deutsch · Review", thread: deThread(),
-    context: { page: "Deutsch hub: Review (spaced repetition)", cards: `${st.due} due now, ${st.known} words known (stable 3+ weeks; a unit's "held" is 3+ days)${st.retired ? `, ${st.retired} of them out of Review as known for good` : ""}`, ...cardContext(c) },
+    context: { page: "Deutsch hub: Review (spaced repetition)", cards: `${st.due} due now, ${st.known} words known (stable 3+ weeks; a unit's "held" is 3+ days and an answer on a later day)${st.retired ? `, ${st.retired} of them out of Review as known for good` : ""}`, ...cardContext(c) },
     suggestions: chipsFor(c) }));
 }

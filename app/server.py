@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "language", "app"))
 from assistant import Assistant  # noqa: E402
 from profiles import Profiles  # noqa: E402
+from deutsch import sweep_settings  # noqa: E402
 import tutor_base  # noqa: E402  (language/app: what the German tutor's Claude Code runs with)
 import videos  # noqa: E402
 
@@ -308,6 +309,8 @@ def make_handler(app):
                 # call them, never another local process (its tools' route has its own secret).
                 if sub.startswith("ag/") and sub != "ag/tool" and not self.page_token():
                     return self.forbidden()
+                if sub == "progress/export" and not self.page_token():  # (the zip holds agentic/, Tandem's chat and plan)
+                    return self.send_json({"error": "Export works only in Eszett's own window: open it from its link (./run.sh or the Mac app opens it)."}, 403)
                 if sub == "ag/reset" and method == "POST":  # Tandem starts over: its conversation (and its memory)
                     api = profiles.api(self.headers.get("X-Profile") or None)
                     thread = api.agentic.thread()
@@ -393,6 +396,9 @@ def make_handler(app):
             except ValueError:
                 return self.error("Invalid JSON")
             # Tandem's conversation runs its tools: only the app's page may write to it, start it over or compact it.
+            # (A reset that names no thread is the current one's, which may be Tandem's: it names the one checked.)
+            if path == "/api/assistant/reset" and isinstance(body, dict) and not body.get("thread"):
+                body["thread"] = app.assistant.thread or "main"
             if (path in ("/api/assistant/send", "/api/assistant/compact", "/api/assistant/reset")
                     and isinstance(body, dict) and str(body.get("thread") or "").startswith("ag:") and not self.page_token()):
                 return self.forbidden()
@@ -481,6 +487,7 @@ def main():
     for sig in (signal.SIGTERM, signal.SIGHUP):
         if signal.getsignal(sig) is signal.SIG_DFL:
             signal.signal(sig, _exit)
+    sweep_settings()  # (the sign-in files a server that crashed left in the temp folder)
     app = App(workspace)
 
     # If the port is taken (e.g. another copy is running), try the next few.

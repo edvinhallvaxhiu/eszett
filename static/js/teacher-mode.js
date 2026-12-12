@@ -165,10 +165,10 @@ const starts = (hash) => /^#\/de\/speak\?/.test(hash) && START_TALK.test(String(
 /** A unit's bare address (#/de/unit/<id>): unit.js shows its first open step at that step's own address, the card. */
 const bareUnit = (key) => /^unit:[^/]+$/.test(key || "");
 // Something to work on, and so a card of the day (agentic.py CARD_PAGES); any other page is a plain view in the panel.
-const CARD_KINDS = new Set(["today", "unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "input", "speak", "write", "level", "tests"]);
+const CARD_KINDS = new Set(["today", "unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "refresh", "input", "speak", "write", "level", "tests"]);
 export const KIND = { // [icon (the sidebar's, where the page has one), name]
   cards: ["spark", "Card"], plan: ["target", "Plan"], today: ["home", "Today"], path: ["map", "Course"], unit: ["map", "Unit"],
-  level: ["flag", "Level test"], mix: ["shuffle", "Mixed review"], tests: ["flag", "Practice test"], words: ["book", "Word bank"],
+  level: ["flag", "Level test"], mix: ["shuffle", "Mixed review"], refresh: ["restart", "Grammar refresh"], tests: ["flag", "Practice test"], words: ["book", "Word bank"],
   review: ["layers", "Review"], vocab: ["book", "Vocabulary"], dict: ["library", "Dictionary"], grammar: ["type", "Grammar"],
   sheet: ["type", "Cheat sheet"], explainer: ["type", "Grammar card"], speak: ["mic", "Speak"], input: ["headphones", "Listen & read"],
   write: ["pencil", "Write"], playground: ["flask", "Playground"], drills: ["bookmark", "Saved"], progress: ["chart", "Progress"],
@@ -932,13 +932,13 @@ function report() {
 
 /* ---------- submitting: the learner decides when the teacher hears of their practice ----------
    A page card of a practice page (a unit's steps, a grammar rule's exercises, a cheat sheet's practice, the word bank,
-   a grammar card's exercises, Review, Vocabulary, a mixed review, Listen & read and its texts) sends nothing by itself. Its own Submit, in the card's foot, says
+   a grammar card's exercises, Review, Vocabulary, a mixed review, the Grammar refresh, Listen & read and its texts) sends nothing by itself. Its own Submit, in the card's foot, says
    what it would send ("Submit · 12 exercises", the server's count: GET ag/handin), shown only while there is something
    new; the page offers the same quietly where it reaches a natural end (common.js handInSpot). Pressing either sends
    that page's work since it was last submitted (POST ag/handin: the server claims it, so a second press finds nothing)
    as one "[App]" message with one receipt, which opens this card, and the teacher replies once. Only the card on
    stage's: never what waits on the other cards. */
-const HANDIN_KINDS = new Set(["unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "input"]);
+const HANDIN_KINDS = new Set(["unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "refresh", "input"]);
 let hand = { key: null, n: 0, label: "" }; // what the card on stage has to submit, as the server last said
 // A Submit going ("busy") or just gone ("done", for a moment), and whose card it is: another card on stage meanwhile
 // shows its own, not this one's.

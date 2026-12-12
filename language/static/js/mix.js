@@ -40,7 +40,9 @@ export async function render(view, uid, tryAt) {
       if (posted) return; // (back and on to the end again: counted once)
       posted = true;
       ended = true;
-      await de(`mix/${uid}`, { score: right / d.items.length, missed_topics: missed });
+      // (each answer, right or wrong, under its rule "<unit>/<id>": its "lately" counts the review's right answers too)
+      const items = Object.entries(results).map(([i, ok]) => ({ i: +i, ok, topic: d.items[i].topic, ...(d.items[i].point ? { point: d.items[i].point } : {}) }));
+      await de(`mix/${uid}`, { score: right / d.items.length, missed_topics: missed, items });
       refreshBadges();
     } });
   pageContext.set(() => ({ label: "Deutsch · Mixed review", thread: deThread(),

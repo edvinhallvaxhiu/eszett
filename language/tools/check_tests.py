@@ -194,9 +194,47 @@ def check_format_rules(mini, testpacks, testbank):
     runner = js[js.index("export async function renderPart"):js.index("function numbering")]
     check("Date.now()" in runner and "left - 1" not in runner, "the runner's clock is a deadline on the time of day, not a count of ticks")
     check("qq.n === n" not in js and runner.count("nums[at].indexOf(n)") == 1, "… and its gaps are found by the number shown")
+    ejs = (HERE.parent / "static" / "js" / "exam.js").read_text(encoding="utf-8")
+    check("const maxPlays = (x) => x.plays || 2;" in js and "const maxPlays = (t) => t.plays || PLAYS;" in ejs and ">= PLAYS" not in ejs and "PLAYS - " not in ejs,
+          "a Hören task is played as often as its plays says, in a practice test and in the course's own Prüfung sets (2 when not given)")
     wjs = (HERE.parent / "static" / "js" / "write.js").read_text(encoding="utf-8")
     test_page = wjs[wjs.index("async function renderTest"):wjs.index("async function renderOne")]
-    check("if (counted)" in test_page and "Feedback only" in test_page, "a practice test's writing task is recorded at its first marking only (Check again is feedback)")
+    check("if (!once.first(rec))" in test_page and "const once = firstMarking()" in test_page and "Feedback only" in test_page,
+          "a practice test's writing task is recorded at its first marking only (Check again is feedback)")
+    exam = wjs[wjs.index("const openExam = "):wjs.index("\n", wjs.index("const openExam = "))]
+    part = wjs[wjs.index("function reportPart("):wjs.index("/** #/de/write?test=")]
+    check("const once = firstMarking()" in exam and "reportPart(host, exam, rec, once)" in exam and "if (!once.first(rec))" in part
+          and part.index("once.first(rec)") < part.index("level/${L}/part") and "Feedback only" in part,
+          "…and so is a level Prüfung's Schreiben, each time a task is opened (Check again is feedback, not a better score)")
+    node = shutil.which("node")
+    if node:  # (firstMarking itself: the first marking of an opening, never a rewrite, and the next after one not recorded)
+        code = wjs[wjs.index("function firstMarking("):wjs.index("\n}\n", wjs.index("function firstMarking(")) + 3]
+        done = subprocess.run([node, "-e", code + """const a = firstMarking(), b = firstMarking(), c = firstMarking();
+const r = [a.first({id: 1}), a.first({id: 2, rewrite_of: 1}), a.first({id: 3}), b.first({id: 4, rewrite_of: 9}), b.first({id: 5})];
+c.first({id: 6}); c.missed(); r.push(c.first({id: 7, rewrite_of: 6}), c.first({id: 8, rewrite_of: 7}));
+console.log(JSON.stringify(r));"""], capture_output=True, text=True)
+        out = json.loads(done.stdout) if done.returncode == 0 else done.stderr[:200]
+        check(out == [True, False, False, False, True, True, False],
+              f"…firstMarking: an opening's first marking counts, Check again and a rewrite drawn again don't, one not recorded leaves it to the next ({out})")
+        # A Prüfung's task keeps its draft and (Tandem) its last marked text apart from the same task practised on the
+        # Write page: a practice text drawn again would make the Prüfung's first marking a rewrite that counted for nothing.
+        code = wjs[wjs.index("const draftName = "):wjs.index("\n", wjs.index("const draftName = ")) + 1]
+        done = subprocess.run([node, "-e", code + """const x = {level: "B1", task_en: "Write an e-mail to a friend about your holiday plans."};
+console.log(JSON.stringify([draftName({...x, kind: "exam"}), draftName({...x, kind: "pruefung"}), draftName({unit: "a1-01", kind: "unit", task_en: "Hallo"}), draftName({test: "t1", kind: "test", task_en: "Hallo"})]));"""],
+                              capture_output=True, text=True)
+        out = json.loads(done.stdout) if done.returncode == 0 else done.stderr[:200]
+        check(out == ["draft.free.Write an e-mail to a friend about your h", "draft.free.pruefung.Write an e-mail to a friend about your h",
+                      "draft.a1-01.Hallo", "draft.test.t1.Hallo"] and "ownKey(draftName(t))" in wjs and "`${draftKey}.fb`" in wjs,
+              f"…a Prüfung's task keeps its draft and last marked text apart from the same task practised, whose draft stays where it was ({out})")
+        # Test out's text is never kept to come back marked (Tandem): a rewrite doesn't score the part, so a kept text
+        # would make every try at it feedback only for 12 hours.
+        code = wjs[wjs.index("const keepsMarked = "):wjs.index("\n", wjs.index("const keepsMarked = ")) + 1] if "const keepsMarked = " in wjs else ""
+        done = subprocess.run([node, "-e", "let tandem = true; const inTandem = () => tandem;\n" + code + """const u = {unit: "a1-01", task_en: "Hallo"};
+const r = [keepsMarked(u), keepsMarked({...u, testout: true}), keepsMarked({kind: "pruefung", task_en: "x"})]; tandem = false; r.push(keepsMarked(u));
+console.log(JSON.stringify(r));"""], capture_output=True, text=True)
+        out = json.loads(done.stdout) if done.returncode == 0 else done.stderr[:200]
+        check(out == [True, False, True, False] and wjs.count("keepsMarked(t)") == 2 and "inTandem() && Date.now() - (kept.at" not in wjs,
+              f"…Test out's text isn't kept to come back marked, so a fresh try at it scores; other tasks' are, in Tandem only ({out})")
 
 
 def main():

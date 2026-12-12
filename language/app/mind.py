@@ -19,7 +19,9 @@ A hidden maintainer keeps it up to date (the background worker, below): every fi
 and its teacher chat, a speaking session, a writing piece, a unit step or check, a level test, a review sitting, a
 reader, a chat with the tutor) queues an ingest job, and the worker has Claude read that record against the mind and
 answer with operations, which go through the guardrails here (goals and pinned items aren't changed, the blocked list,
-new items are drafts, the learner's later edits win). Lint tidies and decay recomputes, in the same way.
+new items are drafts, the learner's later edits win). Lint tidies and decay recomputes, in the same way; lint asks
+Claude only about what code flags that it hasn't judged as it stands (`lint_asked`), so a finding it left isn't a
+Claude call every day.
 
 Files, in the learner's progress folder:
   mind/mind.json        the store: items, blocked list, log, rev, inbox offset
@@ -62,11 +64,15 @@ import claude_json
 
 VERSION = 1
 PRODUCER = "language-hub/mind@1"
+TEACHER = "teacher:tandem"  # (a change Tandem's teacher made at the learner's word: the history's `by`, Memories names it)
 LEARNED = ("goal", "gap", "strength", "works", "doesnt", "preference")  # what an item can be about
 NOT_LEARNED = ("life", "interest")  # never captured from anywhere; in old data, only to be retired (settle)
 REASONS = ("resolved", "duplicate", "contradicted", "stale", "unsupported", "rejected", "irrelevant")
 EXAMS = ("Goethe", "telc", "ÖSD")
 HALF_LIFE = {"gap": 21, "strength": 45, "works": 90, "doesnt": 90}  # days; the rest don't fade
+# A gap with no evidence for it in this many days, and the app's records more against it than for it, is resolved: one
+# fixed and no longer met in Review never reaches the 14 days' 5 right answers, and would stay for ever (recompute).
+GAP_QUIET = 90
 KEEP_EVIDENCE = 12  # newest entries kept per item (evidence_count is the lifetime total)
 KEEP_KEYS = 200  # dedupe keys kept per item, so a replayed observation isn't counted twice
 LIMITS = {"add": 6, "merge": 10, "contradict": 10}  # applied per model run; what's over them is dropped, and logged
@@ -229,9 +235,13 @@ def _noted(i):
 def _write_text(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix="." + path.name)
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        f.write(text)
-    os.replace(tmp, path)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+        os.replace(tmp, path)
+    except BaseException:  # (a save that fails takes its temp file with it)
+        Path(tmp).unlink(missing_ok=True)
+        raise
 
 
 def _yaml(v):
@@ -443,7 +453,7 @@ class Mind:
         budget -= reserve
         ex = self.exam(data) if spec.get("exam", True) else None
         if ex:
-            put(f"- Exam: {ex['exam']} {ex['level']} on {ex['date']}" + (f" ({ex['days_left']} days left)" if ex["days_left"] is not None else "")
+            put(f"- Exam: {ex['exam']} {ex['level']} on {ex['date']}" + _days_left(ex["days_left"])
                 + (f"; focus {', '.join(ex['parts'])}" if ex["parts"] else ""))
         live = [x for x in data["items"] if x["status"] != "deprecated" and x["type"] in LEARNED
                 and not (x["status"] == "draft" and (not spec.get("drafts") or x["confidence"] < 0.45))
@@ -702,6 +712,8 @@ class Mind:
                     continue
                 hits = m.get("hits") or ([m["last"]] if m.get("last") else [])
                 ob["for"] += sum(0.5 ** (max(0, now - h) / hl) for h in hits)
+                # (a card's mistake adds a hit but no item evidence: its newest hit is a sign too, for GAP_QUIET)
+                ob["last_hit"] = max([ob.get("last_hit", 0)] + [h for h in hits if isinstance(h, (int, float))])
                 for ts, ok, *_ in m.get("tries") or []:  # (a newer try also names its point)
                     if now - ts <= 14 * 86400:
                         ob["right14" if ok else "wrong14"] += 1
@@ -772,8 +784,10 @@ class Mind:
 
     def recompute(self, by="process:decay"):
         """Objective evidence and confidence for every item, then: drafts that earned it become stable; a gap the
-        records show is fixed (confidence < 0.25, 5+ right and none wrong in 14 days) is retired as resolved (with
-        evidence for a strength), unless the learner pinned it."""
+        records show is fixed (confidence < 0.25, 5+ right and none wrong in 14 days; or no evidence for it and no mistake
+        on its topic in GAP_QUIET days, none wrong in 14 and the app's records more against it than for it, two right
+        answers or a mastered card at least) is retired as resolved (with evidence
+        for a strength), unless the learner pinned it."""
         st, cards = self.de.state(), self.de.cards()
         later = self._later_level(st)
 
@@ -793,9 +807,17 @@ class Mind:
                     out["promoted"].append(x["id"])
             for x in [x for x in data["items"] if x["type"] == "gap" and x["status"] != "deprecated" and not x.get("pinned")]:
                 ob = x["objective"]
-                if not (x["confidence"] < 0.25 and ob.get("right14", 0) >= 5 and ob.get("wrong14", 0) == 0):
+                # (an evidence time that can't be read, from a hand edit or an import, isn't "long ago": not quiet then)
+                ev = [_ts(e.get("ts")) for e in x.get("evidence") or [] if e.get("sign", 1) > 0]
+                last = now if None in ev else max(ev, default=_ts(x.get("created")) or now)
+                last = max(last, ob.get("last_hit") or 0)
+                # (one right answer could be a guess, half the time on Richtig/Falsch: two, or a card mastered, are a record)
+                quiet = (now - last >= GAP_QUIET * 86400 and ob.get("against", 0) > ob.get("for", 0) and ob.get("against", 0) >= 0.8
+                         and ob.get("wrong14", 0) == 0)
+                if not (x["confidence"] < 0.25 and ob.get("right14", 0) >= 5 and ob.get("wrong14", 0) == 0) and not quiet:
                     continue
-                self._resolve(data, x, f"{ob['right14']} right and none wrong in 14 days", by)
+                self._resolve(data, x, f"{ob['right14']} right and none wrong in 14 days" if ob.get("right14", 0) >= 5 and x["confidence"] < 0.25
+                              else f"no sign of it in {GAP_QUIET} days, and the app's records show it right", by)
                 out["resolved"].append(x["id"])
             if any(out.values()):
                 self._log(data, "decay", f"promoted {len(out['promoted'])}, resolved {len(out['resolved'])}",
@@ -1143,14 +1165,15 @@ class Mind:
 
     def restore(self, mid):
         """Recently retired → back: as it was before it was retired (stable if the learner had confirmed it, else a
-        draft), and off the blocked list if they had rejected it."""
+        draft), and off the blocked list if they had rejected it. Restoring is their word too, so a memory they had
+        confirmed comes back confirmed also after a retire they asked for (the teacher's forget: "rejected")."""
         def change(data, x):
             if x["status"] != "deprecated":
                 raise ValueError("That memory isn't retired.")
             h = _hash(x["text"])
             data["blocked"] = [b for b in data["blocked"] if b["hash"] != h]
             human = any(str(v.get("by", "")).startswith("human:") for v in x.get("verified") or [])
-            x.update(status="stable" if human and x.get("reason") != "rejected" else "draft", reason=None, superseded_by=None)
+            x.update(status="stable" if human else "draft", reason=None, superseded_by=None)
             self._log(data, "restore", f"\"{x['title']}\" is back")
         return self._human(mid, "restore", change)
 
@@ -1185,8 +1208,10 @@ class Mind:
     def private(self, mid, on=True):
         return self._human(mid, "private", lambda data, x: x.update(private=bool(on)))
 
-    def add(self, type, text, **fields):
-        """Something the learner says about how they learn: stable and confirmed. A kind that isn't learnt is dropped."""
+    def add(self, type, text, via=None, **fields):
+        """Something the learner says about how they learn: stable and confirmed. A kind that isn't learnt is dropped.
+        via: who wrote it down for them (TEACHER: Tandem's teacher, which they asked): its history line, and the item's
+        `generated`, name it, so Memories shows who added it, with Undo; it is still their word (verified as theirs)."""
         type = KIND_OF.get(type, type)
         if type in NOT_LEARNED:
             return self.view()
@@ -1203,14 +1228,14 @@ class Mind:
                       and _norm_text(x["text"]) == _norm_text(text)), None)
             created = not x
             if created:
-                x = self._new(data, type, text, title=fields.get("title"), by=by, tags=fields.get("tags"),
+                x = self._new(data, type, text, title=fields.get("title"), by=via or by, tags=fields.get("tags"),
                               detail=_clip(fields.get("detail"), MAX_DETAIL))
-                self._log(data, "add", f"+{type} \"{x['title']}\" (from you)")
+                self._log(data, "add", f"+{type} \"{x['title']}\" (" + ("from you, by your teacher" if via else "from you") + ")")
             self._add_evidence(x, 1, fields.get("src") or "human", "human", "said so", 1.0, key=f"keep:{x['id']}")
             self._verify(data, x, by)
             self._touch(data, x, by)
             return x["id"], created
-        mid, created = self._mutate(fn, by, "add")
+        mid, created = self._mutate(fn, via or by, "add")
         # created: a new memory, not one that was there already (the chat's Undo may forget only the first kind)
         return {**self.view(), "id": mid, "created": created}
 
@@ -1248,6 +1273,26 @@ class Mind:
             self.forget(mid)
             return {"ok": True}
         raise ValueError('"op" is add, forget or evidence')
+
+    def retire(self, mid, by=None):
+        """A model's forget, which the learner asked for (Tandem's teacher: TEACHER): retired, not deleted, as "rejected"
+        (their word), and blocked, so the maintainer can't learn it again meanwhile; with a history line by `by`, so
+        Memories shows who took it out and Undo (or Restore) brings it back as it was, unblocked. A goal or a pinned item
+        is the learner's own to remove. -> the item's title."""
+        by = by or TEACHER
+
+        def fn(data):
+            x = self._get(data, mid)
+            if x["status"] == "deprecated" or x["type"] not in LEARNED:
+                raise LookupError("That memory is retired already (Memories lists it under Recently retired).")
+            if self.protected(x):
+                raise ValueError("That memory is a goal or pinned: only the learner removes it, on the Memories page.")
+            x.update(status="deprecated", reason="rejected")
+            self._block(data, x)
+            self._touch(data, x, by)
+            self._log(data, "retire", f"retired \"{x['title']}\" (your teacher, as you asked)")
+            return x["title"]
+        return self._mutate(fn, by, "retire")
 
     def forget(self, mid, block=False):
         """Gone for good: the item and its evidence, any old question about it, and its text from the history (nothing to
@@ -1790,8 +1835,17 @@ class Mind:
                       "Strengths: " + "; ".join(d.get("strengths") or []),
                       "Errors: " + "; ".join(f"'{e.get('you_said')}' → '{e.get('better')}' ({e.get('topic')}{later(e)})" for e in d.get("errors") or [] if isinstance(e, dict) and not e.get("dropped")),  # (dropped: misheard, not theirs)
                       f"English words used: {d.get('english_words')}"]
-        lines += ["Transcript (the learner's turns are speech recognition):"]
-        lines += [f"{'LEARNER' if t.get('who') == 'you' else 'PARTNER'}: {_clip(t.get('text'), 300)}" for t in s["turns"][-60:]]
+        # (each learner turn marked as the feedback writer saw it, deutsch._how_mark, the help taken on the partner's
+        # line before it included: typed or helped turns aren't speech, so they are weak evidence of how they speak)
+        from deutsch import _how_mark
+
+        turns = s["turns"][-60:]
+        marked = [f"LEARNER{_how_mark(t) if isinstance(t.get('how'), dict) else ''}: {_clip(t.get('text'), 300)}" if t.get("who") == "you" else f"PARTNER: {_clip(t.get('text'), 300)}" for t in turns]
+        lines += ["Transcript (the learner's turns are speech recognition" + (
+            "; one marked [typed] was written, not said, [said, then corrected by typing] was changed in writing, and [English "
+            "shown] or [hint taken] came after that help on the partner's line: such turns are weak evidence of how they speak"
+            if any(m.startswith("LEARNER [") for m in marked) else "") + "):"]
+        lines += marked
 
         def after(res, title):
             if path.exists():
@@ -2050,13 +2104,29 @@ class Mind:
             out.append(("too many", [], f"{len(live)} live items (soft limit {SOFT_LIMIT}): merge what you can"))
         return out[:60]
 
+    @staticmethod
+    def _finding_key(f, items):
+        """A finding as lint asked Claude about it: its kind, its items as they were then (what they say and their
+        evidence, not the confidence each recompute moves; a finding about no item, by its words). The same key again is
+        a finding Claude already judged and left."""
+        k, xs, why = f
+        said = [[(items.get(i) or {}).get(f) for f in ("type", "status", "title", "text", "tags", "pinned", "evidence_count")] for i in sorted(xs)]
+        return hashlib.sha1(json.dumps([k, sorted(xs), said, "" if xs else why], ensure_ascii=False).encode()).hexdigest()[:16]
+
     def _lint(self):
+        """Claude on what findings() flags, only those it wasn't asked about yet (`lint_asked`: the keys of the findings
+        of the last runs it judged; one whose items changed since is new): what it couldn't or wouldn't change yesterday
+        isn't a Claude call every day."""
         self.recompute("process:mind-lint")  # the objective numbers lint judges by, fresh
         data = self.data()
         live = [x for x in data["items"] if x["status"] != "deprecated" and x["type"] in LEARNED]
-        found = self.findings(data)
-        ops = []
-        if live and found:
+        items = {x["id"]: x for x in data["items"]}
+        found, asked = self.findings(data), set(data.get("lint_asked") or [])
+        keys = [self._finding_key(f, items) for f in found]
+        new = [f for f, k in zip(found, keys) if k not in asked]
+        ops, called = [], bool(live and new)
+        if called:
+            found = new
             ids = list(dict.fromkeys(i for _, xs, _ in found for i in xs))[:40]
             flagged = [{k: v for k, v in x.items() if k not in ("evidence_keys", "extra", "generated")}
                        for x in data["items"] if x["id"] in ids]
@@ -2072,7 +2142,9 @@ class Mind:
             n = (d.get("log") or [None])[-1]
             res = self._apply_ops(d, ops, data["rev"], "process:mind-lint", ref="lint", label=f"{len(found)} findings") if ops else None
             if (d.get("log") or [None])[-1] is n:
-                self._log(d, "lint", f"checked {len(live)} items: {len(found)} findings, nothing to change")
+                self._log(d, "lint", f"checked {len(live)} items: {len(found)} findings" + (" (asked about before)" if found and not new else "")
+                          + ", nothing to change")
+            d["lint_asked"] = [k for k in keys if called or k in asked]  # (today's findings, all judged now; the rest forgotten)
             d["last_lint"] = _iso()
             d["ingests_since_lint"] = 0
             return res
@@ -2280,7 +2352,7 @@ class Mind:
         # What was generated before, when nothing above wrote (and so rendered): its old pages and schema go too.
         schema = self.dir / "SCHEMA.md"
         if any((self.dir / "okf" / t).exists() for t in NOT_LEARNED + ("question",)) or (
-                schema.exists() and schema.read_text(encoding="utf-8") != SCHEMA_MD.format(version=VERSION)):
+                schema.exists() and schema.read_text(encoding="utf-8") != SCHEMA_MD.format(version=VERSION, quiet=GAP_QUIET)):
             self._render_soon(0)
         return out
 
@@ -2322,7 +2394,7 @@ class Mind:
         _put(self.dir / "index.md", self._index_md(data))
         _put(self.dir / "log.md", self._log_md(data))
         schema = self.dir / "SCHEMA.md"
-        text = SCHEMA_MD.format(version=VERSION)
+        text = SCHEMA_MD.format(version=VERSION, quiet=GAP_QUIET)
         if not schema.exists() or schema.read_text(encoding="utf-8") != text:
             _put(schema, text)
         okf = self.dir / "okf"
@@ -2371,7 +2443,7 @@ class Mind:
                 "Concept pages are under okf/ (one per item). Items marked tentative are hypotheses."]
         ex = self.exam(data)
         if ex:
-            head.append(f"Exam: {ex['exam']} {ex['level']} on {ex['date']}" + (f" ({ex['days_left']} days left)" if ex["days_left"] is not None else ""))
+            head.append(f"Exam: {ex['exam']} {ex['level']} on {ex['date']}" + _days_left(ex["days_left"]))
         ranked = self._ranked(data)
         pend = self.pending_lines(data=data)
 
@@ -2684,7 +2756,7 @@ class Mind:
                 data = self.data()  # (read once: every tab asks for this on every change)
                 ex = self.exam(data)
                 return 200, {"rev": data["rev"], "index_rev": self.index_rev(data), "exam": (
-                    f"{ex['exam']} {ex['level']} on {ex['date']}" + (f" ({ex['days_left']} days left)" if ex["days_left"] is not None else "")) if ex else None}
+                    f"{ex['exam']} {ex['level']} on {ex['date']}" + _days_left(ex["days_left"])) if ex else None}
             if path == "mind/item":
                 return 200, {"item": self.item(req.get("id")), "history": self.history(req.get("id"))}
             if path == "mind/log":
@@ -2847,6 +2919,11 @@ def _parse_memory_md(text, folder="", stem=""):
             "extra": {k: v for k, v in fm.items() if k not in known}}
 
 
+def _days_left(n):
+    """An exam's countdown as the briefs print it; once the date has passed, how long ago (never a negative "left")."""
+    return "" if n is None else f" ({n} day{'s' * (n != 1)} left)" if n > 0 else " (today)" if not n else f" ({-n} day{'s' * (n != -1)} ago)"
+
+
 def _exam_item(data):
     return next((x for x in data["items"] if x["type"] == "goal" and "exam" in x["tags"] and (x.get("fields") or {}).get("exam")
                  and x["status"] != "deprecated"), None)
@@ -2861,7 +2938,7 @@ log.md and okf/ are generated from it. Edits go through the app (or Import), nev
 | type | meaning | maintainer may change or retire | half-life |
 |---|---|---|---|
 | goal | a language goal; an exam goal has fields {{exam, level, parts}}, target_date and the tag "exam" (one at a time) | no; past its date it retires itself | none |
-| gap | a recurring error pattern, with its rule | yes; objective evidence retires it | 21 d |
+| gap | a recurring error pattern, with its rule | yes; objective evidence retires it (resolved: 5+ right and none wrong in 14 days, or nothing for it in {quiet} days and the records against it) | 21 d |
 | strength | something reliably right | yes | 45 d |
 | works | a way of teaching that helps this learner | yes | 90 d |
 | doesnt | a way that fails or annoys them | yes | 90 d |

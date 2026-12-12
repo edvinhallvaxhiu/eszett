@@ -100,8 +100,8 @@ in a box of its own; the server keeps the cards (§6).
 
 - **A page card** is a page of the course to work on, opened as a card of its day: each section of a unit (R20), a
   grammar rule and its practice, a cheat sheet and its blocks' practice, an explainer, a word bank level, Review,
-  Vocabulary, Speak and each conversation's review, Write (one card across its tasks) and each text of theirs, Listen & read and each text, a mixed review, a
-  level test and each exam, a practice test, Today. One per page and day (`pageKey`, and agentic.py `page_key`, say when
+  Vocabulary, Speak and each conversation's review, Write (one card across its tasks) and each text of theirs, Listen & read and each text, a mixed review, the
+  Grammar refresh, a level test and each exam, a practice test, Today. One per page and day (`pageKey`, and agentic.py `page_key`, say when
   two addresses are one page: a unit's section is `unit:<id>/<step>`, its own card with its own Submit and tick, so the
   grammar doesn't go when Read & listen opens (R27); a rule with its practice, a cheat sheet with its blocks' practice, a
   word bank level across its packs, Review with its card list; a conversation's review is `speak:<id>`, but the guided
@@ -155,7 +155,7 @@ in a box of its own; the server keeps the cards (§6).
 | A grammar rule (`grammar.js`), a cheat sheet (`sheets.js`, not fitted for print while behind), a Listen & read text (`input.js`, its voice stops), an explainer (`explainers.js`, its keys not while asleep) | Sleep, with their half, their place and their answers |
 | A word bank pack (`wordbank.js`), Vocabulary (`vocab.js`) | Sleep, a batch or an exercise under way where it was, the voice stopped |
 | A level test (`path.js`), a mixed review (`mix.js`), a Prüfung part (`exam.js`), a practice test part (`tests.js`) | Sleep with their answers. An exam's clock is the time of day: it goes on, said again when it comes back; its audio stops and its keys are let go |
-| Everything else (Review, Speak, Write, the Plan, a plain view…) | Unmounted as on leaving it, and drawn again at its address, scrolled back. Write keeps its draft itself, and in Tandem the text last marked on a task comes back with its feedback for 12 hours (`write.js` `KEEP_MS`), so the rewrite can go on after another card was on stage; the manual course's box starts empty after feedback, as before |
+| Everything else (Review, Speak, Write, the Plan, a plain view…) | Unmounted as on leaving it, and drawn again at its address, scrolled back. Find my level (`placement.js`) is a plain view: a level under way is lost, and its start page offers the last proposal again until the course is there. Write keeps its draft itself, and in Tandem the text last marked on a task comes back with its feedback for 12 hours (`write.js` `KEEP_MS`), so the rewrite can go on after another card was on stage (a Prüfung's task keeps its own, apart from the same task practised, `draftName`; Test out's text none, as its rewrite wouldn't score: each try starts afresh, `keepsMarked`); the manual course's box starts empty after feedback, as before |
 
 **A page that loads too late.** When the learner (or the teacher) has gone on while a page was loading, the page is
 dropped as it lands, and what it drew in its box goes (with the page asleep there, if it painted over one). The page on
@@ -168,7 +168,8 @@ do it only while they are the page on stage (`core.js inFront`).
 role-play card's conversation on the canvas, from the moment its Start is pressed) isn't put behind another card, nor
 the panel closed: the learner is told, gently, that a speaking session ends when you leave it. What the teacher opens
 meanwhile waits on the rail, marked new. Browser back still leaves it, as before: a page with something live never
-sleeps (`core.js sleepPage`), it is unmounted, which ends the conversation.
+sleeps (`core.js sleepPage`), it is unmounted, which ends the conversation. (Outside Tandem, the Speak page asks first:
+DESIGN §4, Leaving.)
 
 **Nothing in the panel moves by itself** (R43). The text read aloud (a unit's Read & listen, a Listen & read text) keeps
 its spoken line in view only within the text's own scroller, never the page's: in the panel the text and its questions
@@ -214,7 +215,8 @@ bring it back.
   (a reference page, a rule or a cheat sheet, may be a card of the day beside it; what is already a card of today isn't
   opened again just to show it), no answers while something is open, exercises are cards never chat, the gate, the tools and the rules they
   can't check, the plan, time, after time away, the first message (how Tandem works, with a line on Submit; for someone
-  who knows some German, `set_current_unit` to where they are and that unit's Check or a Test out to confirm it), short
+  who knows some German, Find my level on the course map or `set_current_unit` to where they are, and that unit's Check
+  or a Test out to confirm it), short
   replies, exam mode, and the map of the course's parts (§10a). `open_page` of a
   practice page, while the learner has never submitted anything, reminds the teacher to say once how Submit works (the
   pill leaves that line out). It reuses the Playground's scope rule ("Stay inside what they've
@@ -227,7 +229,8 @@ bring it back.
   the learner felt about pace; leave out the plan, which comes back in the context; end with a line saying to read the
   app's sections with `get_state` when the message being answered lists them as unchanged). Claude Code compacts the
   conversation by itself, so they reach its own compaction: the Coach's `--settings` file (`agentic.coach_settings`, 0600
-  in the temp folder, gone when the app quits) has the pinned sign-in keys and a `PreCompact` hook for `"auto"` that
+  in the temp folder, its name the server's pid, gone when the app quits or, after a crash, when it starts again:
+  `deutsch.sweep_settings`) has the pinned sign-in keys and a `PreCompact` hook for `"auto"` that
   prints them, which Claude Code adds to the summary's instructions. The app's `/compact` carries them itself.
   It compacts in a window of 200,000 tokens (`COMPACT_WINDOW`), not the model's own (Opus's 1M, where it would compact
   at 967,000 and every turn would carry the whole conversation): Claude Code starts 33,000 tokens under the window it
@@ -272,25 +275,25 @@ there meanwhile, and every other call is said on the reply's working line only w
 
 | Tool | What it does |
 |---|---|
-| `open_page {href}` | Opens one of the course's pages beside the chat as a card of today (a page card, §6; the page's card of today, when it has one, comes forward at that address): Today, a unit or one of its steps (also `testout`, and the grammar step at one rule, `?g=<id>`, at its Exercises or More practice with `&part=exercises|more`), the Grammar page (`#/de/grammar`), a grammar rule or its practice, a cheat sheet (the learner's level's for `#/de/grammar/sheets`, any id in lower case, `?block=<id>` at a block) and a block's practice (`?n=&order=` its run, `?show=questions|history` its tab), the explainers (their address keeps the old name, `#/de/grammar/cards`), the word bank (a level, a pack), Review, Vocabulary, Speak, Write (one card across its tasks: free writing `?free=1`, an exam-style task `?exam=<n>`, a Prüfung's Schreiben `?level=<L>[&task=<n>]`, a practice test's `?test=<id>&part=<id>` becomes the test at that part, whose task would start its clock as it opens; a unit's task `?unit=<id>` becomes its Write step's card; one of their texts `/<id>`, to read, or `?rewrite=1` to write it again, §10a), Listen & read (prepared: `?kind=read|listen&level=&topic=`, a new text's form filled in, or `?show=podcast&season=`, §10a) and one of the learner's texts, a mixed review (after every fourth unit of a level: the others have none, and are refused naming those that do), a level's Prüfung (`#/de/level/<L>`, "Prüfung A1"; at a part, `?part=written|sprechen|schreiben|<set id>`), the practice tests (one at a part, `#/de/tests/<id>?part=<part id>`), a past result as the learner saw it (a Check's `#/de/unit/<id>/check?try=<when>`, a mixed review's `?try=`, the written test's `#/de/level/<L>?try=`, a practice test's marked attempt `#/de/tests/<id>/<part>?attempt=<n>`; each try checked), never an address that starts a clock (a Prüfung set's `#/de/level/<L>/exam/<id>`, a practice test's part `#/de/tests/<id>/<part>`: refused naming the address that points at it) nor Test out on a clear unit; Saved and a saved card as a view, not a card. A step at one of its parts (`?part=`, the guided dialogue with `&help=`, §10a), its Real German, a conversation's review (`#/de/speak/<id>`), the Speak page set to a kind of conversation (`?show=`; an address that starts a conversation, `?mode=`, is refused); the plain views (Saved, the Playground's home, Progress, Memories, Settings, the Plan, the course map, the Dictionary) as views, not cards. Every id is checked; anything else is refused. A page with a Submit opened before the learner ever submitted reminds the teacher to say how Submit works, decided by the address (`has_submit`: not a step that reports itself, a rule's explanation or a cheat sheet being read; the Speak step has one for its drills and Say it again, and its reminder says too that a conversation reports itself, `SPEAK_SUBMIT`). "Card 3 (ag-YYYYMMDD#3) opened beside the chat: Hallo! · Grammar" ("brought forward" for one there already). A tool that opens something adds "(no window of the app is open right now: it shows when they come back)" when no window is connected |
+| `open_page {href}` | Opens one of the course's pages beside the chat as a card of today (a page card, §6; the page's card of today, when it has one, comes forward at that address): Today, a unit or one of its steps (also `testout`, and the grammar step at one rule, `?g=<id>`, at its Exercises or More practice with `&part=exercises|more`), the Grammar page (`#/de/grammar`), a grammar rule or its practice, a cheat sheet (the learner's level's for `#/de/grammar/sheets`, any id in lower case, `?block=<id>` at a block) and a block's practice (`?n=&order=` its run, `?show=questions|history` its tab), the explainers (their address keeps the old name, `#/de/grammar/cards`), the word bank (a level, a pack), Review, Vocabulary, Speak, Write (one card across its tasks: free writing `?free=1`, an exam-style task `?exam=<n>`, a Prüfung's Schreiben `?level=<L>[&task=<n>]`, a practice test's `?test=<id>&part=<id>` becomes the test at that part, whose task would start its clock as it opens; a unit's task `?unit=<id>` becomes its Write step's card; one of their texts `/<id>`, to read, or `?rewrite=1` to write it again, §10a), Listen & read (prepared: `?kind=read|listen&level=&topic=`, a new text's form filled in, or `?show=podcast&season=`, §10a) and one of the learner's texts, a mixed review (after every fourth unit of a level: the others have none, and are refused naming those that do), the Grammar refresh (`#/de/refresh`, today's questions on earlier grammar, DESIGN §3), a level's Prüfung (`#/de/level/<L>`, "Prüfung A1"; at a part, `?part=written|sprechen|schreiben|<set id>`), the practice tests (one at a part, `#/de/tests/<id>?part=<part id>`), a past result as the learner saw it (a Check's `#/de/unit/<id>/check?try=<when>`, a mixed review's `?try=`, the written test's `#/de/level/<L>?try=`, a practice test's marked attempt `#/de/tests/<id>/<part>?attempt=<n>`; each try checked), never an address that starts a clock (a Prüfung set's `#/de/level/<L>/exam/<id>`, a practice test's part `#/de/tests/<id>/<part>`: refused naming the address that points at it) nor Test out on a clear unit; Saved and a saved card as a view, not a card. A step at one of its parts (`?part=`, the guided dialogue with `&help=`, §10a), its Real German, a conversation's review (`#/de/speak/<id>`), the Speak page set to a kind of conversation (`?show=`; an address that starts a conversation, `?mode=`, is refused); the plain views (Saved, the Playground's home, Progress, Memories, Settings, the Plan, the course map, the Dictionary) as views, not cards. Every id is checked; anything else is refused. A page with a Submit opened before the learner ever submitted reminds the teacher to say how Submit works, decided by the address (`has_submit`: not a step that reports itself, a rule's explanation or a cheat sheet being read; the Speak step has one for its drills and Say it again, and its reminder says too that a conversation reports itself, `SPEAK_SUBMIT`). "Card 3 (ag-YYYYMMDD#3) opened beside the chat: Hallo! · Grammar" ("brought forward" for one there already). A tool that opens something adds "(no window of the app is open right now: it shows when they come back)" when no window is connected |
 | `open_card {ref}` | Brings a card (`ag-YYYYMMDD#n`) on stage for the learner to look back at ("Card 2 (ag-YYYYMMDD#2) back on stage, from 5 Dec: …", named as give_card names its card, so its pill links to it from the log too); a page card opens its page again, as today's card for it, refused for a session's start or a page that can't be opened again (never named by its key) |
 | `give_card {card, aside?}` | Puts a card of its own on today's canvas and opens it. Refused while another card of today is open, unless `aside: true` sets that one aside, unfinished; a card an earlier day left open is set aside by itself (§6). The card is checked first: one the app refuses sets nothing aside |
 | `replace_card {card}` | Changes the card that is open now (same number; what was typed in it is lost). Refused when none is open. One an earlier day left open isn't changed there: it is set aside and this version is a card of today |
 | `repeat_card {ref}` | Sets an earlier card again, as a new card on today's canvas (its photos copied while their files exist), and opens it; a page card: its page opened again as a card of today |
 | `mark_done {unit, sections, undo?}` | Marks sections done, only those the app measures as ready (§7); `undo: true` takes the teacher's mark off the named ones. The result says a reminder this made due ("Now due: t…: …") |
-| `add_reminder` | A reminder: `text`, exactly one of `in_days` / `on` / `when`, optional `until` and `target` (§8) |
-| `update_reminder` | Changes a reminder, waiting or due: text, target, expiry or event; closes it (`status` done or dropped); or moves it (`in_days`, 0 = due now, or `on`), which brings a closed one back (an expired one without its old `until`; never one the learner removed). Closing and moving in one call is refused |
+| `add_reminder` | A reminder: `text`, exactly one of `in_days` / `on` / `when`, optional `until` and `target` (§8). A text the learner removed in the last 30 days (`_was_removed`, as for the planner) is refused, saying so, unless `asked: true` (the learner asked for it back themselves), which undoes their removal (`removed_by` goes from the old items) |
+| `update_reminder` | Changes a reminder, waiting or due: text, target, expiry or event; closes it (`status` done or dropped); or moves it (`in_days`, 0 = due now, or `on`), which brings a closed one back (an expired one without its old `until`; one the learner removed only with `asked: true`). A new text is checked as `add_reminder`'s. Closing and moving in one call is refused |
 | `list_reminders {status?, offset?, limit?}` | The whole timeline, one line each (open by default; or waiting, due, done, dropped, all), 40 at a time: the way past what `timeline` shows |
 | `list_tasks {status?, days?}` | The tasks of the last days (7 by default), open, done, deferred and dropped, with their ids |
-| `add_task` | Adds a task to today's list after the open ones; with `from` (a live reminder) it brings that reminder forward and takes its text and target when none is given |
-| `update_task` | Changes one of today's tasks: text, why, target, or status (done, deferred, dropped, or open to reopen). A task from a reminder that is done closes the reminder too |
+| `add_task` | Adds a task to today's list after the open ones; with `from` (a live reminder) it brings that reminder forward and takes its text and target when none is given. A text the learner removed is refused, as for `add_reminder` (`asked: true` included) |
+| `update_task` | Changes one of today's tasks: text, why, target, or status (done, deferred, dropped, or open to reopen; one the learner removed only with `asked: true`). A new text is checked as `add_task`'s. A task from a reminder that is done closes the reminder too |
 | `write_notes {text}` | Rewrites the whole scratchpad (at most 2000 characters) |
-| `remember` | Changes the Learner Mind: `add` (a note for the maintainer; with `asked: true` a memory at once), `forget` (only when asked), `evidence`. Personal facts are refused. The source is the thread, `chat:ag:<profile>` |
+| `remember` | Changes the Learner Mind: `add` (a note for the maintainer; with `asked: true` a memory at once), `forget` (only when asked), `evidence`. Personal facts are refused. The source is the thread, `chat:ag:<profile>`. An asked add and a forget are the teacher's in the memory's history (`mind.TEACHER`: Memories says "Your teacher in Tandem", the asked one "From you, via your teacher"), each with Undo there; a forget retires the memory (`Mind.retire`, as "rejected"), never deletes it: a model can mishear "forget that", and only the learner deletes for good. While it is retired its text is blocked, so the maintainer can't learn it again; Undo or Restore (Recently retired) unblocks it and brings it back as it was, a memory the learner had confirmed still confirmed |
 | `search_cards {query?, type?, since?, limit?}` | Every card it ever made and every page card, newest first, one line each with its ref (a page card's type is `page`, or its page's kind) |
 | `get_card {ref}` | One card in full: its items and answers, and how the learner did; a page card's page, who opened it, its submissions that day (or the texts written on it that day, which reported themselves: the Write page, a unit's Write step or Test out, `_texts_on`; or the tests that reported themselves on it that day, each as its report said it with its result's id: a Check's or Test out's card, the Prüfung's or one of its sets', a practice test's, `_tests_on`), the work on it not submitted yet (today's) and its section's state |
 | `get_unit {unit, step?}` | What one unit really has (§10a): without a step one line per step, in the page's order, with the section it counts for, its state and its address; with a step its parts in order, what each is, how far the learner got in it, its address and the ids of its results |
-| `look_up {what, level?, id?}` | The lists with ids the teacher can't otherwise find, and the learner's settings (§10a): `settings`, `course`, `word_bank`, `cheat_sheets` (with an id: its blocks, each with its bank as it stands), `explainers` (every id by level; with a level: titles, rules, progress; with an id: one), `mistakes` (what trips them up, each with where to work on it), `saved`, `mixed_reviews` (which units have one, what each covers, where each stands), `pruefung` (a level's exam, §10a), `practice_tests` (with an id: one's parts and attempts), `conversations`, `texts` (the Write page: its tasks and their addresses, the exam's writing tasks at a level, their texts with what each was for), `readers` (Listen & read: its parts and addresses, their texts with how far they got, the podcast by season, real media at a level), `speak_page` (the Speak page's kinds of conversation with the address that sets the page to each, its role-plays and topic chips at a level, read from speak.js itself) |
-| `get_result {id}` | One result in detail by the id a report line or a lookup names (§10a): `speak:<id>`, `write:<id>`, `check:<unit>@<when>`, `handin:<page>@<when>`, `drill:<unit>/<kind>`, a grammar rule's wrong answers wherever they were `rule:<unit>/<id>`, a cheat-sheet block's bank `sheet:<sheet>/<block>`, an explainer's exercises `explainer:<id>`; a unit's text `read:<unit>`, its Sounds `sounds:<unit>`, its Real German `real:<unit>`, a Listen & read text `reader:<id>`; a mixed review `mix:<unit>@<when>`, the written level test `level:<L>@<when>`, a Prüfung set `level:<L>/<set>@<when>`, a practice test's part `tests:<id>@<when>` |
+| `look_up {what, level?, id?}` | The lists with ids the teacher can't otherwise find, and the learner's settings (§10a): `settings`, `course`, `word_bank`, `cheat_sheets` (with an id: its blocks, each with its bank as it stands), `explainers` (every id by level; with a level: titles, rules, progress; with an id: one), `mistakes` (what trips them up, each with where to work on it, and how many questions the Grammar refresh has left today), `saved`, `mixed_reviews` (which units have one, what each covers, where each stands), `pruefung` (a level's exam, §10a), `practice_tests` (with an id: one's parts and attempts), `conversations`, `texts` (the Write page: its tasks and their addresses, the exam's writing tasks at a level, their texts with what each was for), `readers` (Listen & read: its parts and addresses, their texts with how far they got, the podcast by season, real media at a level), `speak_page` (the Speak page's kinds of conversation with the address that sets the page to each, its role-plays and topic chips at a level, read from speak.js itself) |
+| `get_result {id}` | One result in detail by the id a report line or a lookup names (§10a): `speak:<id>`, `write:<id>`, `check:<unit>@<when>`, `handin:<page>@<when>`, `drill:<unit>/<kind>`, a grammar rule's wrong answers wherever they were (the Grammar refresh too, and when it comes back there) `rule:<unit>/<id>`, a cheat-sheet block's bank `sheet:<sheet>/<block>`, an explainer's exercises `explainer:<id>`; a unit's text `read:<unit>`, its Sounds `sounds:<unit>`, its Real German `real:<unit>`, a Listen & read text `reader:<id>`; a mixed review `mix:<unit>@<when>`, the written level test `level:<L>@<when>`, a Prüfung set `level:<L>/<set>@<when>`, a practice test's part `tests:<id>@<when>` |
 | `set_current_unit {unit}` | Moves the course's current unit (deutsch.py `current`) to where a learner who knows some German is; refused for a unit whose Check is passed. Earlier units stay as they were |
 | `get_state` | The app's own sections as they are now (today, now, course, open_card, tasks, timeline, scratchpad, reviews; not the transient ones): for after a summary in the middle of a turn, when the message being answered lists them as unchanged, or for the whole picture again |
 
@@ -315,8 +318,9 @@ never in a page or an event. Without it the answer is 403. A call also carries `
 process started under; a call from a process that outlived a reset (the other server's, mid-turn) is refused and
 changes nothing (§14).
 
-**The app's own windows.** Every other `ag/…` route, and the assistant's send, compact and reset for an `ag:` thread,
-act in the learner's name, so only a window of the app may call them (server.py `page_token`; otherwise 403 with a line
+**The app's own windows.** Every other `ag/…` route, and the assistant's send, compact and reset for an `ag:` thread
+(a reset that names no thread is the current thread's, and is checked as that one),
+act in the learner's name, so only a window of the app may call them, as may Settings' *Export my progress* (its zip holds `agentic/`) (server.py `page_token`; otherwise 403 with a line
 saying how to open Eszett). The proof is a cookie (HttpOnly, SameSite=Strict) holding the workspace's key
 (`<workspace>/.eszett-key`, 0600, made once and kept, so a restarted server or the other one sharing the folder takes
 the same and an open window keeps working). No page shows the key. A window gets the cookie from the launch link,
@@ -358,7 +362,8 @@ The Learner Mind's ingest of an `ag:` thread keeps only the text blocks of the t
 (the plan's among them) and what a Read returned never reach it. The one exception is `remember`, which comes in as a
 line "(already noted: …)" so the ingest doesn't apply it twice. The ingest reads the conversation in turn order, the
 "[App]" reports included, in chunks. `mind.brief` is given nothing from the plan. `AG_PROMPT` and `PLAN_SYSTEM` tell
-both writers that the learner can read the plan: write plainly and kindly, and respect a removal.
+both writers that the learner can read the plan: write plainly and kindly, and respect a removal (the teacher's tools
+bring one back only with `asked: true`, when the learner asks for it).
 
 ## 6. Cards
 
@@ -547,7 +552,9 @@ day the teacher owns the plan.
   left, which the teacher's next card sets aside), tasks closed since the start of the last Tandem day (and in the last
   3 days: after days away, what that day finished is what not to repeat), what the learner removed on their Memories
   page in the last 30 days (tasks and reminders: never brought back, `PLAN_SYSTEM`), review cards due, the scratchpad,
-  `de.mind.brief`. It is told to reuse
+  `de.mind.brief`. It is told that the day's tasks together fill about the learner's daily goal, which the time line
+  carries ("studied today 12 of their 20 min"): 2 tasks for 20 minutes, 3 or 4 for an hour, never more than 5; and in the 6 weeks before their
+  exam (the brief's first line), to put one of its parts first, a focus part first. It is told to reuse
   first, as the teacher is: a re-check or a probe names the course's own page (the rule's practice, the unit's step, the
   mixed review, Review), a short card only when the course has nothing for it.
 - The answer `{keep: [id], drop: [id], add: [{text, why, target?, from?}], note}` is checked in every part (`_land`):
@@ -610,7 +617,13 @@ teacher's last turn, so the same text again is new news (one more review answer 
 
 A section that can't be put together is replaced by one `app_note` saying so; the conversation goes on (a plan entry
 stage 1 can't read too: `fire` never refuses the message). A block cut at the cap ends with the sections that didn't fit
-("Didn't fit this time: …"): they go with the next message, and `get_state` has the server's now.
+("Didn't fit this time: …"): they go with the next message, and `get_state` has the server's now. That is true of the
+sections that come and go too, which are never hashed: they come first (`since_last_time`, then `missed_chat` or
+`recent_chat`, which never come together) and `since_last_time` has a cap of its own (`SINCE_CAP`, 6000), so with
+`exam_mode`'s and a recap's they always fit. Past its cap the last lines of its longest lists aren't told: a line says
+how many come with the next message, which brings them first (`_since_fit`, `Coach._since_rest`, put back with the
+cursors when that message never reached the teacher). They are kept in the plan store (`since_rest`), since the cursor
+is already past them: a restart, or the other server answering next, still sends them.
 
 **Cursors.** `seen.ts` (with the section states then) moves forward at every learner message, after it was written to
 the process, and goes back when the turn ends before any answer (`on_turn_lost`, §3). Each server process also keeps its own cursor, the time and section states of its own last turn: when
@@ -653,7 +666,7 @@ gets each fact when it needs it, not with every message. Three layers, each with
    - `get_result {id}`: one function per kind (`RESULTS`). A report line stays one or two lines, says precisely what it
      was (a unit's guided dialogue is never reported as its mission) and ends with the result's id, `(details:
      get_result speak:<id>)`. Ids: `speak:<session id>`, `write:<text id>`, `check:<unit>@<the try's time>`,
-     `handin:<page key>@<upto>` (every answer a submission took, the wrong ones in full, Sounds' as heard; each drill run with
+     `handin:<page key>@<upto>` (what a submission took, its wrong answers in full, of many the first ones and a count, Sounds' as heard; each drill run with
      where its missed sentences are, Say it again, each item marked done at its latest line, the words looked up; "Nothing in
      it was wrong" only where something could be), `drill:<unit>/<kind>`, a saved
      card's `saved:<id>`, a Playground session's card `playground:<session id>/<n>`; a card of the teacher's is `get_card`'s.
@@ -698,7 +711,8 @@ conversation that counts with its goals met of those needed, its score against t
 and open_page on Sounds or a drill (`tandem_know.STT_MISSING`). A conversation's report says what it was (the guided dialogue, the mission, Test out's
 conversation, a Speak-page kind) and how it went (`tandem_know.talk_brief`: the help, turns right and how many needed
 more help, or goals met of those needed, the level and the mistakes; or that it was too short for feedback, or its
-feedback failed; a Test out part passed or not), with `speak:<id>`; `get_result speak:` adds each guided turn's task
+feedback failed and its page's *Get feedback again* writes it; a Test out part passed or not), with `speak:<id>`; a
+review written later by *Get feedback again* reports again (its `speak` line's `again`: "reviewed now"); `get_result speak:` adds each guided turn's task
 and help, the mistakes, what was said again. The Speak step's panel line lists its conversations since its last
 submission, which reported themselves, so it never says nothing was done there. The page contexts carry only what is
 live: the Speak step's parts as they stand and the guided dialogue's help chosen (`drillsLine`), a live conversation's
@@ -708,7 +722,8 @@ result and what was said again, the lobby's setting and role-plays. The teacher 
 Dictionary at a word, Saved) beside the chat, never as cards.
 
 **Words, the word bank, Review and Vocabulary, all their parts** (the words-review area of R44). The map's line names
-the kinds: the Words step in daily batches under the new-words limit, kept in Review, the section counting words held over
+the kinds: the Words step met in batches (the "new words at a time" setting, which `get_unit words` names), typed
+till right 3 times, up to the new-words limit a day, kept in Review, the section counting words held over
 days; Review's cards (words, their own mistakes, phrases) up to a daily limit, typed or said; Vocabulary apart from Review
 (articles and plurals, its own strengths, never a card or a section); the word bank's packs; and their lookups. The
 prompt's measure says a word set aside isn't held, and that words waiting for the next days' batches don't send the
@@ -717,7 +732,7 @@ words_today`, checked in node; none today and why, and that "Learn 5 anyway" is 
 by where it stands (held by the unit's own measure, met but not held, set aside by Review, not met: `word_states`), and a
 Vocabulary exercise on the words they have met while some aren't (`which=review`, Already in Review: `all` would quiz words
 never learnt), on all of them once every word is met (`vocab_part`); `look_up vocabulary` says what each `which=` means. `look_up review`: due now, the daily limit, what waits past it (`?more`), what can be done
-ahead (`?ahead`), still learning, the next 24 hours, words known (stable 3+ weeks; a unit's "held" is 3 days), the words
+ahead (`?ahead`), still learning, the next 24 hours, words known (stable 3+ weeks; a unit's "held" is 3 days and an answer on a later day), the words
 known for good (never forgotten, next review 100 days or more away: out of Review, still held and known), the words
 practised inside a phrase card, how many words are asked inside a sentence, the last daily tidy-up, the cards
 set aside with their lapses, waiting to start and parked per level, all undone on `#/de/review/cards`. `look_up
@@ -748,7 +763,7 @@ id, the cheat-sheet blocks that cover it, `tandem_know.sheet_blocks`), its Exerc
 types and its Use it tasks, how many answered and right), its More practice (its other authored exercises and what Write
 10 more wrote, each answered and right) and its page's practice (`generated/fresh.json`: the set, answered, earlier sets),
 each with its address; and a head on the order, the 80% mark, what moves the section, the exercises' aids (Hint, Skip,
-Back, "I think mine is right too") and the rule's own page. Addresses: `#/de/unit/<id>/grammar?g=<rule>&part=exercises|more`
+Back, "I think mine is right too", which, upheld, takes back the slip it counted: `_exercise_mistake`) and the rule's own page. Addresses: `#/de/unit/<id>/grammar?g=<rule>&part=exercises|more`
 (`tandem_know.GRAMMAR_PARTS`; unit.js opens that half, the More practice fold open and brought into view when out of
 view, once; in Tandem the learner's own switch moves the card's address with it, `replaceState`), the Grammar page, a
 sheet at a block (`?block=`, sheets.js scrolls to it), a block's practice with a run's size and order for that visit and
@@ -797,10 +812,11 @@ Records: each take on Sounds goes to answers.jsonl (`sounds:<unit>`, key the ite
 looked up in a text writes a `lookup` line (`where` read:<unit> or input:<id>, from the explain-word job) and a word added
 from it keeps that `where` on its `cards` line (so both go with that text's card); the text's score after "I think mine
 is right too" changed an answer at its end is recounted (`recount`, no second step line); a Real German item's `input` line
-names it (`real`) with their note; Undo, and a podcast lesson un-ticked, write a line with `undo` (`progress`: the
-submission, the panel line (`stage_work`) and seen in passing keep each item's latest line, `_latest_inputs`, so one marked
-done then taken back reads only "taken back"; Done today leaves undo lines out); a new Listen &
-read text writes a `reader` line (seen in passing). Reports: "Sounds, <unit> (<focus>): N takes on n of M items, k heard
+names it (`real`) with their note, time logged by hand its entry (`logged`); Undo, a podcast lesson un-ticked and time
+logged taken back write a line with `undo` (`progress`: the submission, the panel line (`stage_work`) and seen in passing
+keep each item's latest line, `_latest_inputs`, so one marked done then taken back reads only "taken back"; Done today
+leaves undo lines out, and time logged whose entry is gone); a new Listen & read text writes a `reader` line (seen in
+passing). Reports: "Sounds, <unit> (<focus>): N takes on n of M items, k heard
 as written; not matched: …" with `sounds:<unit>`; "Words they looked up in the text: …" and "Their cards: added …" with
 the text's submission; "Real German, <unit>: "<title>" (<source>, <kind>) marked done by them, N min; their note: …"
 with `real:<unit>`; "Podcast lesson heard (their word): …"; "Time logged on Listen & read (their word): …". Results:
@@ -829,20 +845,22 @@ id and the address that writes it again. `get_unit testout`: its three parts (th
 text) with how each went and their bars; the text's own address, `?part=write` (`POINTABLE["testout"]`: unit.js opens it,
 the box ready). `look_up texts`: the Write page's tasks with their addresses, the exam's writing tasks at a level, their
 texts with what each was for. Addresses (`Agentic._write_label`, write.js `render`): `#/de/write?free=1`, `?exam=<n>` (the
-n-th exam-style task at their level, practice), `?level=<L>[&task=<n>]` (the Prüfung's Schreiben: its criteria count for
-the level's part, best kept), each the Write
+n-th exam-style task at their level, practice), `?level=<L>[&task=<n>]` (the Prüfung's Schreiben: a task's first marking
+counts for the level's part, best kept; Check again is feedback only), each the Write
 page's one card; a practice test's Schreiben, `?test=<id>&part=<id>[&task=<n>]`, becomes the test at that part,
 `#/de/tests/<id>?part=<part id>`, its Start theirs (write.js counts a test task down from the moment it opens); `?unit=<id>` becomes the unit's Write step (its card sleeps and keeps the text; write.js opens the task from
 the unit itself, not from a row, for a unit not started too); `#/de/write/<id>` a past text to read, `?rewrite=1` its task
 again with that text in the box and its feedback under it (a unit's counts for its unit; a Prüfung's or a test's is
 feedback only). Records: a text keeps what it was for (`kind`: unit, free, exam, pruefung, test, testout; `label`, the whole
 task, `task_de`, `task_en`, `points`, `min_words`) and the text it rewrites (`rewrite_of`: Check again after feedback, or a
-past text written again); a Test out text keeps its score (`clear`), and its log line says it. Reports (`_write_line`):
+past text written again; feedback only: no evidence of their level nor for the Learner Mind, no Test out score, and only
+corrections that text didn't have count as mistakes and become cards, `_do_write`); a Test out text that is no rewrite
+keeps its score (`clear`), and its log line says it. Reports (`_write_line`):
 "Writing, <what it was for>: N words (the task asks M), level shown A2, criteria task 3/4, …, K corrections (their points),
 J on this unit's grammar", then a rewrite's corrections then and now, Test out's score against its bar (passed, not yet, or
 too short), what a Prüfung or a practice test counted it as, the step done, and `write:<id>`; `get_result write:` adds the
-task, the section's score, each correction with why, what a rewrite put right and what is still there, the phrases and the
-model answer shown, the text. A reminder on the write section notes each text with its score against the bar and its id;
+task, the section's score, each correction with why, what a rewrite put right and what is still there, what became of the
+corrections as review cards (the record's `cards`), the phrases and the model answer shown, the text. A reminder on the write section notes each text with its score against the bar and its id;
 `get_card` on a Write card lists the texts written on it that day; a text's refused address names their newest. The pages
 say what is live: the task, the draft, the feedback with each correction's point and the marked text's id, criteria and
 next focus (`marked`); a Prüfung's Schreiben says so and is exam mode until marked; a past text its summary and why per
@@ -856,7 +874,10 @@ R44). The map gives them two lines: the Check (20 questions drawn afresh, 12 gra
 mixed reviews after every fourth unit of a level, a level's Prüfung by its parts (it places nothing), practice tests, and
 their lookups. The planner's prompt no longer offers a level test to place a learner, and names the mixed reviews' place.
 `get_unit check`: what the Check is, by unit.js's own draw (`CHECK_GRAMMAR`, `CHECK_WORDS`, checked against `runCheck`): from
-all of the unit's grammar exercises, its words never a number, no explanation while it runs, Finish at 20, kept in the
+all of the unit's grammar exercises, its words never a number, a retake after a failed try asking first what that try didn't
+(`CHECK_SEEN`, in the browser), a test while it runs (marked right or wrong, no key, explanation, hint or English line: those
+come with the result, its wrong answers with their keys; common.js `exercise` with `test`, whose context gives the teacher no
+key either), Finish at 20, kept in the
 browser unfinished, Start over, retakes, that passing moves the current unit on and may offer the Prüfung; its tries, best,
 passed, and its last three results each with the address that shows it (`?try=`) and its id. `get_unit testout`: for a unit
 not clear (on a clear one the page says there's nothing to test out of, and `open_page` refuses it), its Check is the unit's,
@@ -877,7 +898,8 @@ exercise, which has no prompt, its words, as common.js names it; `wrong_lines` p
 the key and its point, clipped as `log_answer` clips; on the last `TRIES_WRONG` tries; unit.js and path.js send them); a
 Prüfung set's tries (`levels.<L>.sets.<id>.tries`, the last `EXAM_TRIES`) keep right, total, secs, whether time ran out and
 the answers picked, which the lookup reads against the content; a mixed review's items name their rule (`point`,
-`<unit>/<id>`), kept on each answer (`log_answer`'s `point`); a practice test's line names its attempt. Reports: "Check,
+`<unit>/<id>`), kept on each answer (`log_answer`'s `point`), and its end, like a Check's, counts each answer, right or wrong,
+under its rule (`_items_mistakes`); a practice test's line names its attempt. Reports: "Check,
 <unit>: 70% (14 of 20 right), not passed (80% passes); points it missed: Verben, words (der Tisch)" with its time and
 `check:<unit>@<when>`; Test out's Check says so, and any Test out part ends with what is still to pass, the one that settles it
 with the unit clear and its words in Review; "Prüfung A1, its written test: …" (`level:<L>@<when>`), "Prüfung A1, the Lesen set
@@ -906,7 +928,7 @@ refuses the others, `NO_CLOCK`, checked against cards/*.js); a picture card's "W
 role-play or a dialogue, while a short talk, question cards and shadowing need the microphone; a dialogue card's help to
 start on (`help`: task, guide or model, `DIALOGUE_HELP`; cards/speak.js starts on it, the English guide by default) and
 that it runs on the Speak page and comes back to the card; a short talk's `prep_seconds` (30 to 180, checked); the "Fix
-your mistakes" step after feedback on a free answer without a timer; a words card's words met one at a time (groups of their setting at most, `word_group`: 15, 5 at least), each typed from its English in rounds until it was right 3 times (`common.js wordRounds`, as a unit's Words step and a word bank pack: a miss takes one back; when one word is left, a learnt one is asked in between so its last answer isn't copied; it can be stopped early, and gives no score), then ticked. A noun the teacher wrote with its plural ("die Untersuchung, -en") is asked as the noun, its plural shown beside it (`common.js pluralNote`, `answersFor`; `vocab.py plural_note`). While it is open the card keeps, for `card_progress`, where they are, their last answer and how the card marked it, and the words missed, never the answer being asked; and its counts, so a practice goes on where it was when the card is drawn again. Tandem's catalog ends with
+your mistakes" step after feedback on a free answer without a timer; a words card's words met one at a time (groups of their setting at most, `word_group`: 15, 5 at least), each typed from its English in rounds until it was right 3 times (`common.js wordRounds`, as a unit's Words step and a word bank pack: a miss takes one back and is typed once correctly before going on; when one word is left, a learnt one is asked in between so its last answer isn't copied; it can be stopped early, and gives no score), then ticked. A noun the teacher wrote with its plural ("die Untersuchung, -en") is asked as the noun, its plural shown beside it (`common.js pluralNote`, `answersFor`; `vocab.py plural_note`). While it is open the card keeps, for `card_progress`, where they are, their last answer and how the card marked it, and the words missed, never the answer being asked; and its counts, so a practice goes on where it was when the card is drawn again. Tandem's catalog ends with
 the Playground teacher's own "Pictures" paragraph (how a photo is found, the canvas's `photo` section). Lookups: `look_up
 saved` lists every saved card with its id, kind, level, title, where it came from (one of the teacher's cards by its ref, a
 Playground session, or saved as it was) and its tries; `look_up playground` says what the Playground is and lists their
@@ -941,19 +963,20 @@ against the content. Something live on the card on stage: the page's own context
 facts the teacher could look up. A result not recorded anywhere yet (which sentences a drill missed, what was said on
 Sounds) is recorded in the learner's progress folder in the style of the existing records, then read by its `RESULTS`
 function. Budgets hold this (`check_agentic.py budgets`): the prompt with its map at most `PROMPT_BUDGET` (27,000
-characters; 22,392 before the map, 25,891 with it, 26,391 with the words-review area's corrections, 26,551 with the grammar area's, 26,604 with the read-listen area's, 26,669 with the write area's, 26,663 with the check-tests area's, 26,573 with the playground-cards area's, 26,535 after the reviewers' round) and a busy learner's
+characters; 22,392 before the map, 25,891 with it, 26,391 with the words-review area's corrections, 26,551 with the grammar area's, 26,604 with the read-listen area's, 26,669 with the write area's, 26,663 with the check-tests area's, 26,573 with the playground-cards area's, 26,535 after the reviewers' round, 26,558 after the whole-app review's fixes) and a busy learner's
 whole context block at most `CONTEXT_BUDGET` (4,600; 4,129 before; 4,212 now with the grammar step's own sections as
 unit.js sends them, the next message 650, `course` sending only what moved); each of the page's sections within its cap
 (`PAGE_CAP`, `PAGE_BIG_CAP`); what every turn pays besides: the tools' definitions at most `TOOLS_BUDGET` (19,600; 14,163 before
-the four lookups, 19,250 now), the rendered system prompt `SYSTEM_BUDGET` (44,500; about 37,700 before, 43,603 now), the
-planner's `PLAN_BUDGET` (10,700; 7,433 before, 10,379 now); and a busy submission's report `HANDIN_REPORT` (640 characters).
+the four lookups, 19,350 now), the rendered system prompt `SYSTEM_BUDGET` (44,500; about 37,700 before, 43,882 now), the
+planner's `PLAN_BUDGET` (10,700; 7,433 before, 10,557 now); and a busy submission's report `HANDIN_REPORT` (640 characters).
 A change that needs more than the budget belongs in a lookup.
 
 ## 11. Reports from the app
 
 The teacher hears of the learner's work when the learner **submits it**: a practice page sends nothing by itself,
 however far they get. Only something that is an answer in itself (a unit's Check, a writing task's feedback, a
-conversation ended with its feedback, a test part, a card of the teacher's) reports on its own submit.
+conversation ended with its feedback, a test part, Find my level's result, a card of the teacher's) reports on its own
+submit. (A yes to Find my level's proposal moves the course, which `course` says: its line is `none`.)
 
 **One table.** `Agentic.ACTIVITY` (agentic.py, next to `report()`) classes every kind of line `DeutschAPI.log` writes,
 and the answers that write none, as `done`, `handin`, `progress`, `card` or `none`, by one test: did the learner press
@@ -976,11 +999,11 @@ as `their_work`, in silence (R11).
 | Kind | Class | Why |
 |---|---|---|
 | `step` | progress without `end`; with `end`, done for `write`, `speak` and `check` (`SUBMIT_STEPS`), else handin | A writing task's feedback, a speaking mission's conversation and the Check are submissions (the step goes with the text, conversation or check it was part of). Words, grammar, read and Sounds' "Mark as done" end practice. The grammar step's 80% mark and Sounds' half tried are milestones on the way (`STEP_MARKS`) |
-| `words` | handin with `end`, else progress | Saved every 5 words; the batch's last save says `end`, with `batch` (its count) and `secs`; each save keeps the words it took (`learnt`) and those missed the first time (`missed`), at most 20 each. Learning words has no submit. A word bank pack's is named by its title |
+| `words` | handin with `end`, else progress | Saved every 5 words; the batch's last save says `end`, with `batch` (its count) and `secs`; each save keeps the words it took (`learnt`), those missed the first time (`missed`) and those right the first time but missed in a later round (`slipped`, from each result's `missed` count: the words that took long, named by `get_result`), at most 20 each. Learning words has no submit. A word bank pack's is named by its title |
 | `sitting` | handin | In Tandem only, a page whose sitting reached its end says so (`POST sitting {what, n, wrong, secs, title?, where?, href?}`, common.js `sittingDone`): Review's queue empty, Vocabulary's exercise finished, an exercise set's end reached after answering (a unit's points and More practice, a rule's fresh set, cheat-sheet practice). Reaching the end isn't submitting: the learner may go on |
 | `check` | done; handin for a mixed review | A unit's Check and Test out's are submissions; a mixed review is practice, logged as a check when it ends ("mixed review after <unit>"). Its line keeps the points it missed (`missed`) and its try (`at`); a Check's also `right`, `n`, `secs` and Test out's `testout`. The try in state.json keeps its wrong answers (`wrong`, on the last `TRIES_WRONG`) |
 | `testout` | done | Part of the check, text or conversation that settled it |
-| `speak` | done; none with `turns: 0` or a saved drill's or Playground card's `src`; card with a teacher's card's `src` | "End & feedback" is a submission. Now with `id, turns, mins, mode, unit?, src?`. A conversation run for any card is that card's: its `playground` line reports it. Its report line reads the session's record for how it went (`talk_brief`), and how the turns were made (`how_brief`, from each turn's `how`: `{mode: said, typed or edited (heard, then put right by typing), secs, wait, help: {again, slower, en, hint}, said_words?}`, speak.js `howNow`, checked by `deutsch._how`): how many were typed or corrected by typing, and the help used on the partner's lines; `get_result speak:` adds Again and Slower, how long they took to start answering and the pace of what was said (typed words don't count in it). The review's writer sees a typed or corrected turn marked, and takes the band from what was said. A record without `how` (from before) says nothing of it |
+| `speak` | done; none with `turns: 0` or a saved drill's or Playground card's `src`; card with a teacher's card's `src` | "End & feedback" is a submission. Now with `id, turns, mins, mode, unit?, src?, again?` (again: its feedback written later by *Get feedback again*, once it is). A conversation run for any card is that card's: its `playground` line reports it. Its report line reads the session's record for how it went (`talk_brief`), and how the turns were made (`how_brief`, from each turn's `how`: `{mode: said, typed or edited (heard, then put right by typing), secs, wait, help: {again, slower, en, hint, text (Hide text on, the line shown)}, said_words?: an edited turn's words heard}`, speak.js `howNow`, checked by `deutsch._how`): how many were typed or corrected by typing, and the help used on the partner's lines; `get_result speak:` adds Again and Slower, how long they took to start answering and the pace of what was said (typed words don't count in it). The review's writer sees a typed or corrected turn marked, and takes the band from what was said; a turn after English or a Hint is marked too (a goal met from the hint's phrase is met, and its summary says so); the Learner Mind's maintainer sees the same marks (`Mind._rec_talk`), told such turns are weak evidence of how they speak. A record without `how` (from before) says nothing of it. One with more than a third of its words typed where speech recognition is set up (`mostly_typed`, DESIGN §4) says it doesn't count as speaking, and so does get_unit speak's head |
 | `speak-drill` | handin | A drill of the Speak step run to its end (`{unit, drill, n?, ok?, misheard?, read?, helped?, takes?, wpm?}`; `read`: of those right, said with the German in view, a repeat or after it was shown; `helped`: sentences whose help was opened; `takes`: every take; the teacher's line and `get_result drill:` say them, `tandem_know.drill_how`, the learner's receipt doesn't): practice, submitted with the Speak step's card (`unit:<id>/speak`, which has a Submit for it: `SELF_REPORTING` no longer names speak), or seen in passing. Its result's detail is `drill:<unit>/<kind>` |
 | `resaid` | progress | Say it again after a conversation: a corrected sentence said further (`stage`), or an error taken off as misheard or put back (`dropped`), each with `said` of `kept` said from memory; on the Speak step's page when the conversation has a unit, else seen in passing |
 | `write` | done | Asking for feedback on a text; now with `id, words, unit?, band?, secs?`, `task_kind` (what it was for, `deutsch.WRITE_KINDS`), `rewrite_of`, and a Test out text's `testout, score, ok, mistakes`. Its report reads the record (`Agentic._write_line`); a Prüfung's or a practice test's line joins it and is said in it |
@@ -989,7 +1012,7 @@ as `their_work`, in silence (R11).
 | `input` | handin | Time logged, a podcast lesson ticked as heard, a unit's real item (`unit`): the learner says they did it, nothing to judge |
 | `sheet-practice`, `clear`, `levels`, `unparked` | none | Claude writing questions, housekeeping |
 | `leech`, `cards` | progress | Review's (page `review`): a card set aside, forgotten once too often (`{card, lapses}`, named by `_card_name`: a mistake by what's right, never the learner's wrong sentence), which stops counting for its unit's words until brought back; and what the learner did to their cards (`DeutschAPI._cards_log`, `{act, n}`: discarded, brought back, suspended, started now, brought in, added). Told with Review's Submit or in passing (`Agentic._cards_lines`); the course's own lists skip both |
-| `review`, `vocab`, `answer` | progress | `reviews.jsonl` (now with `given`, what was typed or heard, 120 characters at most), `vocab.json`'s attempts (with `g`, what was typed, on a wrong one), `answers.jsonl` (`DeutschAPI.log_answer`: one exercise or question answered, `{ts, where, ok, key, topic, item, answer, expected, judged?}`; no log line, so the course's own activity list is as before). `where`: a unit's grammar `unit:<id>`, its text's questions `read:<id>`, a rule `grammar:<unit>/<rule>`, a cheat sheet `sheet:<id>/<block>`, a mixed review `mix:<unit>`, an explainer `explainer:<id>`, a Listen & read text's questions `input:<id>` (the last three, the unit's text and the mixed review are logged per answer only for this: `POST unit/<id>/read/answer`, `mix/<unit>/answer`, `reader/<id>/answer`). `judged`: Claude's word on an answer given a moment ago ("I think mine is right too", from every page): `_answer_rows` makes it that answer's verdict, so a disputed exercise is one exercise |
+| `review`, `vocab`, `answer` | progress | `reviews.jsonl` (now with `given`, what was typed or heard, 120 characters at most), `vocab.json`'s attempts (with `g`, what was typed, on a wrong one), `answers.jsonl` (`DeutschAPI.log_answer`: one exercise or question answered, `{ts, where, ok, key, topic, item, answer, expected, judged?}`; no log line, so the course's own activity list is as before). `where`: a unit's grammar `unit:<id>`, its text's questions `read:<id>`, a rule `grammar:<unit>/<rule>`, a cheat sheet `sheet:<id>/<block>`, a mixed review `mix:<unit>`, an explainer `explainer:<id>`, a Listen & read text's questions `input:<id>`, the Grammar refresh `refresh` (with the rule's `point`, `<unit>/<id>`) (the last three, the unit's text and the mixed review are logged per answer only for this: `POST unit/<id>/read/answer`, `mix/<unit>/answer`, `reader/<id>/answer`). `judged`: Claude's word on an answer given a moment ago ("I think mine is right too", from every page): `_answer_rows` makes it that answer's verdict, so a disputed exercise is one exercise |
 
 A section of the unit crossing its bar is no signal of its own: the submission (or a report, or the next message's
 `course` and `sections_changed`) says where it stands. `mark_done` still works only while the measure says ready.
@@ -1013,7 +1036,7 @@ where the app knows it (a text's since it opened or since its last feedback, a c
 said when none is known.
 
 **Submit.** A page card of a practice page (a unit's steps, a grammar rule and its practice, a cheat sheet's practice, a
-explainer's exercises, a word bank level, Review, Vocabulary, a mixed review, Listen & read and each of its texts) on
+explainer's exercises, a word bank level, Review, Vocabulary, a mixed review, the Grammar refresh, Listen & read and each of its texts) on
 stage carries its own "Submit" in the card's
 foot, under its page at the right: a small primary button with what it would send ("Submit · 12 exercises", "Submit ·
 30 words"; the word alone when the card is under 420px), shown only while that page has something not submitted yet.
@@ -1053,8 +1076,10 @@ until its text is through. Outside Tandem there is none: the manual course's but
   sitting reached its end", "Sounds …; not matched: "Tee"", "The read and listen step is done, 5 of 6 questions right", a
   mark passed on the way), the points missed by name with how many (`_missed_points`, at most `HANDIN_MISSED` points; a
   unit's rules are its rule lines), one line on the sections it counts for ("Sections: grammar 78% of 75%, ready; words …
-  (47 of 57 not met, 5 new today)"), and `Every answer: get_result handin:<scope>@<upto>`, left off when that lookup would
-  say nothing more (only items marked done, a step's mark: `HANDIN_DETAIL`). No answer in full (what was asked, written
+  (47 of 57 not met, 5 new today)"), and `Wrong answers in full (of many, the first):
+  get_result handin:<scope>@<upto>` (`Details: get_result handin:…` with none wrong; of many, the first
+  `tandem_know.HANDIN_WRONG` exercise answers, 15 Review or Vocabulary ones), left off when that lookup would say
+  nothing more (only items marked done, a step's mark: `HANDIN_DETAIL`). No answer in full (what was asked, written
   and the key are the lookup's), and no unit's whole standing (`course` carries the current unit's; a busy submission's
   report stays under 640 characters, `check_agentic.py HANDIN_REPORT`). It says only what the rows show: a set or a sitting
   reaching its end when its line is there, never that one didn't (practice in the manual course writes no such line).
@@ -1081,7 +1106,8 @@ until its text is through. Outside Tandem there is none: the manual course's but
 
 **Claimed isn't told.** The page keeps `upto` as its cursor and sends the text with `tell(text, agThread, "app",
 {reported_upto, receipts})`; `tell` queues while the teacher is answering, and two reports waiting for the same answer
-go as one message (the texts joined, the earlier one's "where it stands" left to the later one's, the receipts
+go as one message (the texts joined; the earlier one's "where it stands" lines kept, but a unit or Prüfung the later
+one names again goes by its newer line, since the later lists only what moved since the earlier; the receipts
 stacked, the higher `reported_upto`): sent apart, the first would carry only its own cursor, and the second's work
 would go with it as `since_last_time` and then be told again. `reported_upto` goes with the message's
 context, never shown to the teacher: the Coach notes it (`note_reported`) before it puts `since_last_time` together. A
@@ -1181,6 +1207,13 @@ there, seen in passing.
   characters or fewer stays on one line; a longer one wraps at no less than its length asks for (10em, 14em past 48
   characters, 18em past 100), and a table of one or two columns keeps them within its box (at most 45% of it each). A
   row that comes in while the reply streams fades in (180 ms, none with reduced motion).
+- **The event stream dropping mid-reply** (every chat's): a server that hangs is ended by its watch (`IDLE_LIMIT`, an
+  error and `assistant.done`), but a server restarted never ends the reply its old process was giving, and a dropped
+  stream never replays what it missed. So when the stream comes back (`events.js connectEvents`: EventSource retries by
+  itself, one it gave up on is opened again), `assistant.js resyncAssistant` asks `/api/status`, as a load does: a reply
+  this window waits for that the server no longer gives is over ("Interrupted"; Tandem's is filled in from the log,
+  `recoverReplies`, and the queue goes on); one it still gives is taken up again, its end bringing its whole text. Not
+  while a message is on its way or held for the plan.
 - **Tool calls in the chat** (`static/js/assistant.js` `toolMark`, `ag:` threads only): `assistant.py` publishes
   `assistant.tool_start`, `assistant.tool` and `assistant.tool_result` (with the result's text for `mcp__tandem__*`
   calls). Only what the learner can click stays in the chat; the teacher's own words are the trace of the rest.

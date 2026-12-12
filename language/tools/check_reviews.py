@@ -2,7 +2,8 @@
 lightest nearby day, the daily limit asks the cards closest to being forgotten and leaves the rest waiting, "more"
 goes past it, a repeated card and a card reviewed twice don't use it up twice, and a discarded card is gone. Also what
 the numbers around it say: a word is known once its card holds 3 weeks, and the pace behind the projected dates is over
-the days since the learner started when that's under 4 weeks.
+the completed days since the learner started when that's under 4 weeks, with no date before three of them with study;
+a learner placed past a level has the road start at that level's end.
 The load governor (DESIGN §5): the forecast carries what a day can't take to the next; today's new words are at most
 daily_new and fewer when the next three days are full; a card added past the budget is queued, not lost, and starts on a
 later day in order; a mistake the editor keeps has its own allowance; the plan and the word bank follow the budget; old
@@ -19,6 +20,7 @@ Run: python3 language/tools/check_reviews.py
 """
 
 import datetime as dt
+import json
 import os
 import sys
 import tempfile
@@ -81,7 +83,13 @@ def main():
         check("…and the vocabulary band counts the same", sk["words_known"] == 70 and sk["words_in_review"] == 80, str(sk))
         young = {k: {**c, "s": 2} for k, c in cards.items()}
         sk = de.skill_bands(st, young)
-        check("…none held yet: no estimate, but the words in review are said", sk["wortschatz"] == 0 and sk["words_known"] == 0 and sk["words_in_review"] == 80, str(sk))
+        check("…none known yet: no estimate, but the words in review are said", sk["wortschatz"] == 0 and sk["words_known"] == 0 and sk["words_in_review"] == 80, str(sk))
+        # (one word, one meaning: "known" is 3 weeks, "held" is a unit's measure, deutsch.word_held; Today said "held 3+ weeks")
+        app = ROOT / "app"
+        texts = {n: (ROOT / "static" / "js" / n).read_text(encoding="utf-8") for n in ("today.js", "progress.js")}
+        texts.update({n: (app / n).read_text(encoding="utf-8") for n in ("playground.py", "tandem_know.py")})
+        check("Today, Progress and the teacher say known for 3+ weeks, never held",
+              "words known (3+ weeks)" in texts["today.js"] and not any("held 3+ weeks" in t for t in texts.values()), str([n for n, t in texts.items() if "held 3+ weeks" in t]))
         check("the limit: 50 of 80 today", len(r["cards"]) == 50 and r["stats"]["due"] == 50 and r["stats"]["waiting"] == 30, str(r["stats"]))
         check("closest to being forgotten first", {c["id"] for c in r["cards"][:10]} == {f"w:{i}" for i in range(10)})
         code, m = de.get("review", {"limit": "200", "more": "1"})
@@ -112,17 +120,41 @@ def main():
         before = len(de.cards())
         de.post("cards/delete", {"id": "w:60"})
         check("a discarded card is gone", "w:60" not in de.cards() and len(de.cards()) == before - 1)
-        # -- pace: a week's hour a day is an hour a day, not a quarter of one
+        # -- pace: a week's hour a day is an hour a day, not a quarter of one; over completed days (today is still going)
         today = dt.date.today()
         st["time"] = {(today - dt.timedelta(days=i)).isoformat(): {"study": 60} for i in range(7)}
         h = de.hours(st)
-        check("a new learner's pace is over the days since they started", h["per_day"] == 60 and h["pace_days"] == 7, str(h))
+        check("a new learner's pace is over the completed days since they started", h["per_day"] == 60 and h["pace_days"] == 6, str(h))
         check("projected: the next level (after the one they're at by units), B2 and C1", de.learner_level(st)[0] == "A1"
               and [g["level"] for g in h["goals"]] == ["A2", "B2", "C1"] and h["goals"][0]["next"], str(h["goals"]))
         check("…at that pace", h["goals"][0]["eta"] == (today + dt.timedelta(days=343)).isoformat() and h["eta"] == h["goals"][-1]["eta"], str(h["goals"]))
+        st["time"][today.isoformat()] = {"study": 300}
+        check("…today's minutes count in the hours, not in the pace", de.hours(st)["per_day"] == 60 and de.hours(st)["total"] == 11, str(de.hours(st)))
         st["time"][(today - dt.timedelta(days=40)).isoformat()] = {"study": 60}
         h = de.hours(st)
-        check("after 4 weeks: the last 4 weeks' pace", h["pace_days"] == 28 and h["per_day"] == 15, str(h))
+        check("after 4 weeks: the last 4 weeks' pace", h["pace_days"] == 28 and h["per_day"] == 13, str(h))
+        st["time"] = {today.isoformat(): {"study": 10}}
+        h = de.hours(st)
+        check("a first day's 10 minutes: its pace, no date", h["per_day"] == 10 and h["pace_days"] == 0 and not any(g["eta"] for g in h["goals"]) and not h["eta"], str(h))
+        st["time"].update({(today - dt.timedelta(days=i)).isoformat(): {"study": 30} for i in (1, 4)})
+        h = de.hours(st)
+        check(f"…two completed days of study: still no date (it takes {deutsch.PACE_DAYS})", h["pace_days"] == 4 and h["per_day"] == 15 and not h["eta"], str(h))
+        st["time"][(today - dt.timedelta(days=2)).isoformat()] = {"study": 30}
+        check("…three: dated", de.hours(st)["eta"] is not None, str(de.hours(st)))
+        # placed past A1: the road starts at the hours to the end of the level before (not from zero)
+        st["time"] = {(today - dt.timedelta(days=i)).isoformat(): {"study": 60} for i in range(7)}
+        st["current"] = next(u for u in de.order if de.meta[u]["level"] == "B1")
+        h = de.hours(st)
+        check("placed at B1 with 7 h logged: the road starts at A2's hours, B2 is what's left of them", de.learner_level(st)[0] == "B1" and h["road"] == de.hours_to["A2"]
+              and h["total"] == 7 and h["goals"][0]["level"] == "B2" and h["goals"][0]["eta"] == (today + dt.timedelta(days=de.hours_to["B2"] - de.hours_to["A2"])).isoformat(), str(h))
+        st.pop("current")
+        check("…at A1 the road is the hours logged", de.hours(st)["road"] == 7, str(de.hours(st)))
+        st["placed"] = {"level": "B1", "unit": next(u for u in de.order if de.meta[u]["level"] == "B1")}
+        st["current"] = de.order[0]  # (they went back to it: with nothing picked, the course goes on from the placed unit)
+        check("…placed at B1 by Find my level and back on an A1 unit: the road still starts at A2's hours", de.learner_level(st)[0] == "A1"
+              and de.hours(st)["road"] == de.hours_to["A2"], str(de.hours(st)))
+        st.pop("placed")
+        st.pop("current")
         st["time"] = {}
         check("no time yet: no projection", all(g["eta"] is None for g in de.hours(st)["goals"]))
 
@@ -153,6 +185,32 @@ def main():
         de.post("unit/a1-01/words", {"results": [{"de": w["de"], "grade": 3} for w in u["words"][:15]]})
         code, r = de.get("unit/a1-01", {})
         check("15 words learnt: none left today", r["new_words"]["left"] == 0 and r["new_words"]["words"] == 15, str(r["new_words"]))
+        # A save sent again (as the page closed, then when the batch goes on after a reload): a word learnt already is
+        # taken once, its card and the log as they were (unit.js learnSession, deutsch.py _words_met).
+        was, lines = de.cards()["w:" + deutsch.norm_key(u["words"][0]["de"])], (Path(tmp) / "log.jsonl").read_text().count('"words"')
+        de.mind._queue(lambda q: q.update(jobs=[]))  # (the batch's own ingest gone: a resend must queue none)
+        de.post("unit/a1-01/words", {"results": [{"de": u["words"][0]["de"], "grade": 1}]})
+        check("a word's save sent again changes nothing: one answer, no second log line, nothing for the Learner Mind",
+              de.cards()["w:" + deutsch.norm_key(u["words"][0]["de"])] == was and was["reps"] == 1
+              and (Path(tmp) / "log.jsonl").read_text().count('"words"') == lines and not de.mind.jobs(),
+              str([de.cards()["w:" + deutsch.norm_key(u["words"][0]["de"])], de.mind.jobs()]))
+        code, r = de.post("unit/a1-01/words", {"results": [{"de": u["words"][1]["de"], "grade": 3}], "end": True, "batch": 15})
+        last = [json.loads(x) for x in (Path(tmp) / "log.jsonl").read_text().splitlines() if '"words"' in x][-1]
+        check("…with the batch's end: the end is logged, its words not counted again", last.get("end") is True and last["detail"].endswith(": 0 words")
+              and not last.get("learnt"), str(last))
+        de.post("unit/a1-01/words", {"results": [{"de": u["words"][15]["de"], "grade": 4}]})
+        c = de.cards()["w:" + deutsch.norm_key(u["words"][15]["de"])]
+        check("a Words session's grade is Good at most (an old page's Easy too): its first review in 3 days, not 16",
+              c["s"] == round(srs.W[2], 4) and c["due"] - c["last"] < 5 * srs.DAY, str(c))
+        cards = de.cards()  # (a word put in Review meanwhile, from a text say, and not answered yet: not a save sent again)
+        c = cards[c["id"]] = {**de.word_card(u["words"][16], "a1-01"), "id": "w:" + deutsch.norm_key(u["words"][16]["de"]), "state": "learning", "due": time.time(), "intro": time.time()}
+        de.save_cards(cards)
+        de.post("unit/a1-01/words", {"results": [{"de": u["words"][16]["de"], "grade": 1}]})
+        c = de.cards()[c["id"]]
+        check("…a word in Review but never answered yet is still learnt by its Words save (missed: Again)", c.get("reps") == 1 and c["state"] == "learning", str(c))
+        cards = de.cards()
+        cards.pop(c["id"])  # (out again: what follows counts today's new words)
+        de.save_cards(cards)
         check("…and the plan goes on with the unit's next step", any(b["kind"] == "unit" and not b["href"].endswith("/words") and "go on tomorrow" in b["sub"]
                                                                      for b in de.overview(de.state())["plan"]["blocks"]), str(de.overview(de.state())["plan"]["blocks"]))
         code, a = de.post("cards/add", {"cards": [{"kind": "word", "de": "der Leuchtturm", "en": "lighthouse"}, {"kind": "word", "de": "die Möwe", "en": "seagull"}]})
@@ -317,11 +375,58 @@ def main():
         code, a = de.post("review", {"id": "w:slip", "grade": 1})
         check("a word set aside points to its unit", (a["set_aside"] or {}).get("word", {}).get("href") == "#/de/unit/a1-01/words", str(a["set_aside"]))
     ahead_checks()
+    end_checks()
+    known_checks()
     retire_rule_checks()
     retire_checks()
     seeded_and_twins_checks()
     print(f"{failed} failed")
     return 1 if failed else 0
+
+
+def known_checks():
+    """Words known (Review's Known, the Wortschatz band's count) as a unit's held counts them: a word that left Review as
+    known for good counts, one set aside or suspended by hand doesn't; Words in review counts only what Review asks."""
+    now = time.time()
+    with tempfile.TemporaryDirectory() as tmp:
+        de = deutsch.DeutschAPI(ROOT / "content", Hub(), None, prog=Path(tmp), stt=None)
+        c = lambda i, **kw: {**card(i, 5, 40, now), **kw}  # noqa: E731
+        cards = {x["id"]: x for x in (c(0), c(1, suspended=True, retired=now), c(2, suspended=True, leech=now, lapses=3), c(3, suspended=True))}
+        de.save_cards(cards)
+        st = de.state()
+        stats, bands = de.card_stats(cards, st), de.skill_bands(st, cards)
+        check("words known: one known for good counts, one set aside or suspended by hand doesn't (as a unit's held)",
+              stats["known"] == bands["words_known"] == 2 and stats["in_review"] == 1, f"{stats['known']} {bands['words_known']} {stats['in_review']}")
+
+
+def end_checks():
+    """A session's end (review.js endOffer, endTitle, run in node): a session asks 60 at most, so with a daily limit above
+    that, or none, cards can still be due after one: they come first, and it isn't "all done" while they are."""
+    import json
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    if not node:
+        print("skip  review.js's end of a session needs node")
+        return
+    js = (ROOT / "static" / "js" / "review.js").read_text(encoding="utf-8")
+    code = js[js.index("const SESSION ="):js.index("const AHEAD_NOTE")]
+    test = code + r"""
+const what = (st) => [endTitle(st), (endOffer(st).match(/id="(rv-\w+)"[^>]*>([^<]*)/) || []).slice(1).join(": ")];
+console.log(JSON.stringify({ rest: what({ due: 20, waiting: 0 }), many: what({ due: 150, waiting: 0 }), held: what({ due: 0, waiting: 12 }),
+  ahead: what({ due: 0, waiting: 0, ahead: 30, ahead_batch: 10 }), none: what({ due: 0, waiting: 0, ahead: 0 }), session: SESSION }));
+"""
+    done = subprocess.run([node, "-e", test], capture_output=True, text=True)
+    out = json.loads(done.stdout) if done.returncode == 0 else {}
+    check("review.js's end of a session runs", bool(out), done.stderr.strip()[:200])
+    if not out:
+        return
+    check("a session's end with cards still due (a limit above 60, or none): it says how many and offers the next ones",
+          out["rest"] == ["Fertig! 20 more are due.", "rv-rest: Review the next 20"] and out["many"] == ["Fertig! 150 more are due.", "rv-rest: Review the next 60"]
+          and out["session"] == 60 and "review?limit=${SESSION}" in js, str(out))
+    check("…nothing due: done, then what the limit holds back, or a batch ahead, as before",
+          out["held"] == ["Fertig! Reviews done.", "rv-more: Review 12 more"] and out["ahead"] == ["Fertig! Reviews done.", "rv-ahead: Review 10 ahead"]
+          and out["none"] == ["Fertig! Reviews done.", ""], str(out))
 
 
 def retire_rule_checks():

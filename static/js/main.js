@@ -1,11 +1,13 @@
 // App start: layout, theme, routes, the event stream and the assistant.
 import { $, store, route, render, hydrateIcons, refreshBadges, setupFade, setupDropdowns, ICONS, APP, modKey, isMac } from "./core.js";
-import { initAssistant, onAssistantEvent } from "./assistant.js";
+import { initAssistant, onAssistantEvent, resyncAssistant } from "./assistant.js";
 import { connectEvents } from "./events.js";
 import { initTeacherMode, loadTeacherWindow, isTeacherMode, applyWidth, TEACHER_MIN, PANE_MIN } from "./teacher-mode.js";
 
 route(/^\/de$/, (v) => import("/language/js/today.js").then((m) => m.render(v)));
 route(/^\/de\/path$/, (v) => import("/language/js/path.js").then((m) => m.render(v)));
+// (Find my level: the placement test, offered on the course map and, early on, on Today)
+route(/^\/de\/placement$/, (v) => import("/language/js/placement.js").then((m) => m.render(v)));
 // (?try=<when>: a result taken then, which Tandem's receipt opens; ?part=<written|sprechen|schreiben|a set's id>: the
 // page pointed at that part, its start ready for the learner's press: Tandem's teacher, tandem_know.py pruefung)
 route(/^\/de\/level\/([A-Z]\d)(?:\?(?:try=(\d+)|part=([a-z0-9-]+)))?$/, // (any level: the page and the server know which exist)
@@ -39,6 +41,8 @@ route(/^\/de\/tests$/, (v) => import("/language/js/tests.js").then((m) => m.rend
 route(/^\/de\/tests\/([a-z0-9-]+)(?:\?part=([a-z0-9-]+))?$/, (v, id, part) => import("/language/js/tests.js").then((m) => m.renderTest(v, id, part)));
 route(/^\/de\/tests\/([a-z0-9-]+)\/([a-z0-9-]+)(?:\?(.*))?$/, (v, id, part, q) => import("/language/js/tests.js").then((m) => m.renderPart(v, id, part, q)));
 route(/^\/de\/mix\/([a-z0-9-]+)(?:\?try=(\d+))?$/, (v, id, at) => import("/language/js/mix.js").then((m) => m.render(v, id, at)));
+// (today's questions on earlier grammar, each point back at spaced intervals: deutsch.py refresh_set)
+route(/^\/de\/refresh$/, (v) => import("/language/js/refresh.js").then((m) => m.render(v)));
 route(/^\/de\/progress$/, (v) => import("/language/js/progress.js").then((m) => m.render(v)));
 route(/^\/de\/mind$/, (v) => import("/language/js/mind.js").then((m) => m.render(v)));
 route(/^\/de\/mind\/wiki(?:\/(.+))?$/, (v, path) => import("/language/js/mindwiki.js").then((m) => m.render(v, path)));
@@ -159,7 +163,7 @@ const profileReady = APP !== "language" || await import("/language/js/profiles.j
 });
 if (profileReady) {
   if (APP === "language") loadTeacherWindow(); // (Tandem's window state is the learner's: their keys, now they're known)
-  connectEvents(onAssistantEvent);
+  connectEvents(onAssistantEvent, resyncAssistant);
   initAssistant();
   window.addEventListener("hashchange", render);
   render();

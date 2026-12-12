@@ -24,6 +24,7 @@ import time
 
 CAP = 3600        # one lookup's answer, characters at most (a section with every part listed fits well under it)
 LIST_MAX = 30     # lines of a catalog
+HANDIN_WRONG = 20  # a submission's wrong exercise answers in full (res_handin; the rest counted): its report's footer says so
 ITEM = 160        # a part's own text, clipped
 # A unit's steps, in the page's order (deutsch.STEPS, with the extra tabs): the order the parts of the course come in.
 ORDER = ("words", "grammar", "read", "sounds", "speak", "write", "check", "real", "testout")
@@ -315,11 +316,12 @@ def words_today(words, cards, nb):
 
 
 def word_states(de, words, st=None):
-    """A list of words by where each stands, by the unit's words measure (deutsch.unit_skills): held (in Review, a
-    stability of CLEAR_WORD_S days or more, no Again in its last CLEAR_WORD_LAST answers, not set aside; a word known
-    for good or practised inside another card is held too: deutsch.kept_out), met but not
-    held yet, set aside by Review, not met. -> {held, met, aside, new}: lists of the words' German."""
-    from deutsch import norm_key, _known, CLEAR_WORD_S, kept_out
+    """A list of words by where each stands, by the unit's words measure (deutsch.unit_skills, word_held): held (in
+    Review, a stability of CLEAR_WORD_S days or more, no Again in its last CLEAR_WORD_LAST answers, not set aside, and
+    answered in Review on a later day than it was learnt; a word Test out seeded, known for good or practised inside
+    another card is held too), met but not held yet, set aside by Review, not met. -> {held, met, aside, new}: lists of
+    the words' German."""
+    from deutsch import norm_key, _known, word_held
     data = de._clear_data(st or de.state())
     cards = data["cards"]
     out = {"held": [], "met": [], "aside": [], "new": []}
@@ -329,7 +331,7 @@ def word_states(de, words, st=None):
             out["new"].append(w["de"])
         elif c.get("suspended") and c.get("leech"):
             out["aside"].append(w["de"])
-        elif (not c.get("suspended") or kept_out(c)) and c.get("state") == "review" and (c.get("s") or 0) >= CLEAR_WORD_S and 1 not in (data["last"].get(c["id"]) or []):
+        elif word_held(c, data["last"].get(c["id"])):
             out["held"].append(w["de"])
         else:
             out["met"].append(w["de"])
@@ -365,8 +367,8 @@ def step_words(k):
             "head": [f"Learn: up to {k.st['settings'].get('word_group') or 15} words (their setting) met one at a time (heard, with its example), then each typed from the English in rounds until it "
                      f"was right 3 times (a noun with its article; a miss takes one back and is typed again correctly). At most their "
                      f"new-words limit a day{lim}, the rest wait for the next days; saved every 5.",
-                     "Each word then comes back in Review; the section counts the words held there (stable 3+ days, no Again in the last "
-                     "3, not set aside): days, not one sitting. Submit sends the batches with the words missed the first time "
+                     "Each word then comes back in Review; the section counts the words held there (answered on a later day than it was "
+                     "learnt, stable 3+ days, no Again in the last 3, not set aside): never the day it is learnt. Submit sends the batches with the words missed the first time "
                      "(get_result handin:… lists them all)."],
             "parts": [_part("learn", "Learn a batch", _today_line(batch, unseen, nb), k.done_mark("words") or "", part_href(k.uid, "words")),
                       _part("list", f"All {len(words)} words (the page's list)", "; ".join(f"{name} ({len(ws[key])}): {_names(ws[key])}" for key, name in
@@ -377,7 +379,7 @@ def step_words(k):
 
 def vocab_part(uid, n, met):
     """A Vocabulary exercise on a unit's words: on the ones they have met while some aren't (which=review, Already in Review:
-    all would quiz words never learnt), on all of them once every word is met."""
+    all would quiz words never learnt; it leaves out a word known for good or set aside), on all of them once every word is met."""
     what = "card practice apart from Review, articles and plurals too; it doesn't move the section"
     if met and met < n:
         return _part("vocab", f"Vocabulary on the {met} words they have met", what, "", f"#/de/vocab?units={uid}&which=review&amount={min(100, met)}")
@@ -491,7 +493,7 @@ def step_grammar(k):
                      "The section: the share right of the rule's own exercises (step, More practice, its page's practice) over at least "
                      "60% of the step's own; Write 10 more's, explainers' and cheat sheets' don't move it.",
                      "Each exercise has Hint, Skip and Back; under a wrong answer \"I think mine is right too\" has Claude re-check it "
-                     "(right when Claude agrees).",
+                     "(right when Claude agrees, and the slip it counted taken back).",
                      "A rule's own page #/de/grammar/<unit>/<id>: the explanation, their slips, its explainers; + /practice: 20 exercises "
                      "Claude writes (a wait the first time), kept until they press 20 new exercises; Reset blanks them, counted again. "
                      "Their wrong answers on a rule: get_result rule:<unit>/<id>."],
@@ -569,11 +571,11 @@ def step_read(k):
     looked, added = lookups(k.de, f"read:{uid}")
     kind = f"a dialogue ({', '.join(who)})" if len(who) >= 2 else "a text"
     return {"brief": f"\"{_clean(t.get('title'), 50)}\", {kind}, {_plural(len(qs), 'question')}" + (", done" if done else ""),
-            "head": ["The text with a German voice: Play all reads it line by line, a line clicked is heard alone; Listen only hides "
-                     "the text (to hear it first); English shows each line's translation; a word clicked is looked up by Claude, "
+            "head": ["The text with a German voice (a dialogue: one per speaker): Play all reads it line by line, a line clicked is heard alone; Listen only hides "
+                     "the text (to hear it first; no word lookup then; heard and hidden to the last answer, it counts as listening); English shows each line's translation; a word clicked is looked up by Claude, "
                      "with Add to my cards. Then its questions, beside it.",
-                     "The step is done once every question is answered, whatever the score (that is the read section); a wrong gap "
-                     "has \"I think mine is right too\". Submit sends their answers and the words they looked up and added "
+                     "The step is done once every question is answered, whatever the score (that is the read section); a wrong "
+                     "answer has \"I think mine is right too\". Submit sends their answers and the words they looked up and added "
                      f"(get_result read:{uid} has each question with their answer)."],
             "parts": [_part("text", f"\"{_clean(t.get('title'), 60)}\"", f"{kind}, {_plural(len(lines), 'line')}, read aloud",
                             looked_line(looked, added) or "no word looked up yet", part_href(uid, "read")),
@@ -676,9 +678,10 @@ def step_speak(k):
             "head": ["Drills are said aloud, checked by the words heard (not pronunciation). A new scene: drills; they freeze: the guided "
                      "dialogue, then with less help; ready alone: the mission.",
                      "Only the mission moves the section (Test out's conversation too): their best, the share of its goals needed less "
-                     "their mistakes on the unit's grammar per turn; it needs 2 turns and feedback. Nothing else here does, nor the Speak page.",
+                     "their mistakes on the unit's grammar per turn; it needs 2 turns, feedback and (voice set up) at most a third of their words typed. "
+                     "Nothing else here does, nor the Speak page.",
                      "In a conversation they speak or type; Again, Slower, English and (not in a guided dialogue) a Hint sit under the "
-                     "partner's line; what was heard shows with Redo and Edit before it goes. A guided turn's Show it in English / in "
+                     "partner's line (their Hide text keeps it unread until answered); what was heard shows with Redo and Edit before it goes. A guided turn's Show it in English / in "
                      "German gives more help: send them there before you give the German. End & feedback reports it, with how many turns "
                      "were typed and the help used; one left by the back arrow isn't kept.",
                      "A drill run goes with the card's Submit (or in passing). An address opens the step at its part; only their Start "
@@ -707,7 +710,7 @@ def how_brief(rec, full=False):
         out.append(f"{edited} of {n} said then corrected by typing")
     if not typed and not edited:
         out.append("every turn said")
-    names = (("en", "its English shown"), ("hint", "a hint taken")) + ((("slower", "played slower"), ("again", "played again")) if full else ())
+    names = (("en", "its English shown"), ("hint", "a hint taken"), ("text", "its hidden text shown")) + ((("slower", "played slower"), ("again", "played again")) if full else ())
     helps = [f"{what} on {used(k)}" for k, what in names if used(k)]
     out.append(f"help on the partner's lines ({n} answered): " + ", ".join(helps) if helps else "no help used on the partner's lines")
     if full:
@@ -732,7 +735,7 @@ def talk_brief(rec):
     out = [f"with {HELP_NAME.get(rec['help'], rec['help'])}"] if rec.get("help") in HELP_NAME else []
     turns = [t for t in (d or {}).get("turns") or [] if isinstance(t, dict)]
     if not d:
-        out.append("its feedback couldn't be written" if rec.get("debrief_error") else
+        out.append("its feedback couldn't be written (its page's Get feedback again writes it)" if rec.get("debrief_error") else
                    f"too short for feedback ({_plural(len(mine), 'turn')} of theirs): nothing was judged")
     elif rec.get("mode") == "guided" and turns:
         lv = list(HELP_NAME)
@@ -749,6 +752,8 @@ def talk_brief(rec):
         out.append(_plural(len(_errors_kept(rec)), "mistake"))
     if how_brief(rec):  # (typed or said, and the help on the partner's lines: what the result is worth as speaking)
         out.append("how they answered: " + how_brief(rec))
+    if rec.get("mostly_typed"):  # (deutsch.TYPED_MAX: reviewed, but no step, score, Test out or evidence)
+        out.append("more than a third typed, so it doesn't count as speaking")
     if isinstance(rec.get("clear"), dict):
         out.append(clear_brief(rec["clear"]))
     return ", ".join(out)
@@ -757,7 +762,8 @@ def talk_brief(rec):
 def clear_brief(c):
     """A Test out's speaking part, as its conversation's page says it (speak.js testoutCard)."""
     return "Test out's speaking part: " + ("passed" if c.get("ok") else f"too short to count ({c.get('turns') or 0} turns of theirs, it needs "
-                                           f"{c.get('min_turns')})" if c.get("short") else "not passed") + ("" if c.get("short") else f" ({_pc(c.get('score'))})")
+                                           f"{c.get('min_turns')})" if c.get("short") else "more than a third typed, so not counted" if c.get("typed")
+                                           else "not passed") + ("" if c.get("short") or c.get("typed") else f" ({_pc(c.get('score'))})")
 
 
 # ----------------------------------------------------------------------------- writing (the Write step, the Write page)
@@ -851,7 +857,7 @@ def step_write(k):
             "parts": parts}
 
 
-CHECK_GRAMMAR, CHECK_WORDS = 12, 8  # (unit.js runCheck: its grammar exercises and its words, drawn afresh each try)
+CHECK_GRAMMAR, CHECK_WORDS = 12, 8  # (unit.js runCheck: its grammar exercises and its words, drawn afresh each try, a failed try's last)
 
 
 def try_line(t, when=True):
@@ -876,9 +882,10 @@ def step_check(k):
                            f"get_result check:{k.uid}@{at}", f"#/de/unit/{k.uid}/check?try={at}"))
     return {"brief": f"20 questions, {_pc(PASS)} passes",
             "head": [f"20 questions drawn afresh each try: {CHECK_GRAMMAR} of the unit's {g} grammar exercises (More practice's too) and "
-                     f"{CHECK_WORDS} of its words (of {w}) typed in German from the English, a noun with its article. Each is marked as they "
-                     "answer, with no explanation; Finish once all 20 are answered. One left unfinished waits in their browser and opens "
-                     "where it was (Start over: new questions).",
+                     f"{CHECK_WORDS} of its words (of {w}) typed in German from the English, a noun with its article; a retake after a failed "
+                     "try asks first what that try didn't. A test: each is marked right or wrong as they answer, with no key, explanation, "
+                     "hint or English line (those come with the result); Finish once all 20 are answered. One left unfinished waits in "
+                     "their browser and opens where it was (Start over: new questions).",
                      f"{_pc(PASS)} passes; they may take it as often as they like. Passing moves the current unit on (it isn't your "
                      "sign-off); when every unit of the level is then clear, its result offers the level's Prüfung (look_up pruefung). "
                      "It reports itself when finished: get_result check:<unit>@<when> has each wrong answer, what they wrote and the key."],
@@ -1121,7 +1128,7 @@ def cat_review(ag, id=None, **_):
              "correct the sentence; one from a conversation is answered aloud) and phrases. Typed, or said (Say it); a word and a "
              "rewritten mistake are marked by their answer, the rest they grade (Again, Hard, Good, Easy). A sitting takes 60 at most.",
              f"Now: {now}",
-             f"Cards: {cs['total']}; {cs['known']} words known (stable 3+ weeks; a unit's words count as held from 3 days); "
+             f"Cards: {cs['total']}; {cs['known']} words known (stable 3+ weeks; a unit's words count as held from 3 days and an answer on a later day); "
              f"{cs['mistakes']} mistake cards."]
     if cs.get("retired"):
         lines.append(f"Known for good ({cs['retired']}): never forgotten and next review 100 days or more away, so out of Review; still "
@@ -1137,7 +1144,7 @@ def cat_review(ag, id=None, **_):
         # (the words that have a sentence to be asked in, not the ones that could: a word with none is asked alone)
         n = sum(1 for c in cards.values() if sentences.evolved(c, ctx) and sentences.pool(de, c, ctx))
         if n:
-            lines.append(f"Asked inside a sentence ({n}): words held 3+ weeks of a level behind theirs ({ctx['gate']}) take turns with "
+            lines.append(f"Asked inside a sentence ({n}): words known (3+ weeks) of a level behind theirs ({ctx['gate']}) take turns with "
                          "being asked alone, in sentences of a later level (their setting, on #/de/settings).")
     if up and (any(up.get(k) for k in ("retired", "unfolded", "merged", "folded", "sentences")) or up.get("error")):
         from upkeep import summary
@@ -1186,7 +1193,7 @@ def cat_vocabulary(ag, level=None, **_):
         f"{count('weak')} weak, {count('new')} not practised.",
         "The weakest: " + ("; ".join(f"{heads[r['key']]['head']}" + (f" ({', '.join(low(r))})" if low(r) else "") for r in weak[:10]) or "none"),
         "Exercises (the page's own choices; it starts at once): #/de/vocab?weak (their 20 weakest); #/de/vocab?units=<unit id,…> or "
-        "?levels=<A1,…>, with &which=mixed|weak|shaky|new|review|all (review: already in Review, the words met; new: not "
+        "?levels=<A1,…>, with &which=mixed|weak|shaky|new|review|all (review: the words met that Review still asks; new: not "
         "practised here yet; all: every word, met or not), &amount=<1-100>, &kind=noun" +
         (f"; e.g. the current unit's words they have met: #/de/vocab?units={cur}&which=review&amount=20" if cur else "") + ".",
         "An exercise they submitted: its report names the words wrong and which part (article, plural, word); get_result handin:vocab@… "
@@ -1270,7 +1277,11 @@ def cat_mistakes(ag, **_):
     rows = de.top_mistakes(st, 8)
     if not rows:
         return "No mistakes recorded yet."
-    lines = ["What trips them up, most first (recent mistakes weigh more; the Grammar page #/de/grammar shows it too):"]
+    # (the Grammar refresh: earlier units' points back at spaced intervals, the weak ones first; what Today's line says is
+    # left of it, not every point due, which a set done today leaves for the next days)
+    left = de.refresh_left(st)
+    lines = ["What trips them up, most first (recent mistakes weigh more; the Grammar page #/de/grammar shows it too; the Grammar "
+             f"refresh #/de/refresh asks the points of units passed again, spaced, the weak first: {left} question{'' if left == 1 else 's'} left today):"]
     for m in rows:
         lately = f", lately {m['lately']['wrong']} of {m['lately']['of']} wrong" if m.get("lately") else ""
         if m.get("kind") == "grammar":
@@ -1532,7 +1543,8 @@ def cat_pruefung(ag, level=None, **_):
             if not ks:
                 continue
             lines.append(f"- {name}{' (telc only, extra: not needed to pass)' if k == 'sprachbausteine' else ''}: sets in the exam's formats, timed, "
-                         + ("each task's recording played at most twice with a voice per speaker, the transcript only at the end; " if k == "hoeren" else "")
+                         + (f"each task's recording played at most twice{' (once where the exam plays it once)' if any(t.get('plays') == 1 for x in ks for t in x.get('tasks') or []) else ''} "
+                            "with a voice per speaker, the transcript only at the end; " if k == "hoeren" else "")
                          + f"marked at the end with each question's key and why · {best(k)}")
             for x in ks:
                 t = [y for y in (mine.get(x["id"]) or {}).get("tries") or [] if isinstance(y, dict)]
@@ -1676,8 +1688,8 @@ def cat_texts(ag, level=None, offset=None, **_):
              "Get feedback; only a unit's own task counts for its write section.",
              "- Free writing, anything they want to say (20 words asked): #/de/write?free=1",
              f"- Exam-style tasks at their level ({mine}), as practice: #/de/write?exam=<n>",
-             f"- A level's Prüfung Schreiben ({ex['minutes'].get(L, '?')} min in the exam): its tasks' criteria count for that level's Schreiben part "
-             "(best kept, 60% passes): #/de/write?level=<A1…C1>[&task=<n>]; open it as the exam, not as practice",
+             f"- A level's Prüfung Schreiben ({ex['minutes'].get(L, '?')} min in the exam): a task's first marking counts for that level's Schreiben part "
+             "(best kept, 60% passes; Check again is feedback only): #/de/write?level=<A1…C1>[&task=<n>]; open it as the exam, not as practice",
              "- A practice test's Schreiben: the test at its part, #/de/tests/<id>?part=<part id> (they press Start: its tasks are timed; its first marking counts)",
              f"- Their texts: #/de/write/<id> to read (read-only); ?rewrite=1 opens its task with that text and its feedback, to write it again. {FEEDBACK_SEEN}",
              f"The exam's writing tasks at {L} (n: as ?exam= at their level, or ?level={L}&task=):"]
@@ -1714,13 +1726,13 @@ def cat_readers(ag, level=None, **_):
     L = level or (de.level_label(st) or "A1")[:2]
     L = L if L in _LEVELS else "A1"
     lines = ["Listen & read (#/de/input), in the page's order:",
-             "1. A new text Claude writes for them (a short wait): a level (theirs by default), a topic (one of four ideas or their own), "
-             "a story to read or a dialogue to listen to (its text hidden until its questions are answered). Each has a German voice, "
+             "1. A new text Claude writes for them (a short wait: written, then checked by a second reader): a level (theirs by default), a topic (one of four ideas or their own), "
+             "a story to read or a dialogue to listen to (its text hidden until its questions are answered; shown sooner, it counts as reading). Each has a German voice (one per speaker), "
              "English, words to look up, 4-5 choice questions and a word list to add to their cards. "
              f"{input_href('listen', L, 'Im Café')} opens the form filled in (kind=read|listen, level, topic): they press its button.",
              "2. Their texts (below): one opens at #/de/input/<id>; its questions are its result, Submit sends them (get_result reader:<id>).",
              f"3. The {de.podcast().get('title') or 'podcast'} course, ticked when heard: {input_href(season=1)} puts it first, at a season.",
-             "4. Real German by level, outside links with Log time (their word, no result). Only a text's questions have a result."]
+             "4. Real German by level, outside links with Log time (their word, no result; each entry has Undo). Only a text's questions have a result."]
     xs = de._listing("readers")
     if xs:
         rows = answers(de, lambda r: str(r.get("where") or "").startswith("input:"), n=3000)
@@ -1820,7 +1832,7 @@ def res_speak(ag, key):
              + (f", with {({'task': 'the task only', 'guide': 'the English guide', 'model': 'the German shown'}).get(rec.get('help'), rec.get('help'))}" if rec.get("help") else "")
              + f" · {_plural(len(mine), 'turn')} of theirs, {rec.get('minutes') or '?'} min · #/de/speak/{key}"]
     if how_brief(rec):
-        lines.append("How they answered: " + how_brief(rec, full=True))
+        lines.append("How they answered: " + how_brief(rec, full=True) + ("; more than a third typed, so it doesn't count as speaking" if rec.get("mostly_typed") else ""))
     if not d:
         lines.append("No feedback: " + (_clean(rec.get("debrief_error"), 120) if rec.get("debrief_error") else "too short to judge (it needs 2 turns and 8 words of theirs)."))
         if isinstance(rec.get("clear"), dict):
@@ -1899,7 +1911,16 @@ def res_write(ag, key):
         gone = [e for e in was if e not in still]
         lines.append(f"A rewrite of write:{rec['rewrite_of']} ({_plural(len(was), 'correction')} then, {len(errs)} now)" + (
             "; put right: " + "; ".join(f"\"{_clean(e['wrong'], 40)}\" → \"{_clean(e.get('right'), 40)}\"" for e in gone[:6]) if gone else "")
-            + ("; still there: " + "; ".join(f"\"{_clean(e['wrong'], 40)}\"" for e in still[:6]) if still else ""))
+            + ("; still there: " + "; ".join(f"\"{_clean(e['wrong'], 40)}\"" for e in still[:6]) if still else "")
+            # (a text marked before rewrites were feedback only has no `cards`: it was counted then, so it isn't said)
+            + ("; feedback only: no evidence of their level, and the corrections it had already weren't counted or carded again"
+               + ("; it doesn't score Test out's text" if rec.get("kind") == "testout" else "") if "cards" in rec else ""))
+    n = rec.get("cards") if isinstance(rec.get("cards"), dict) else {}  # (what became of them as cards, deutsch._mistake_cards' tally)
+    said = {"new": "new", "back": "back in Review (made again)", "had": "had one", "later": "parked for a later level", "dropped": "dropped by the editor before",
+            "old": "in the text it rewrites", "caps": "a capital only (no card)",
+            "punct": "punctuation only (no card)", "over": f"past the {n.get('max')} a text makes"}
+    if n.get("off") or any(n.get(k) for k in said):
+        lines.append("As review cards: " + ("none (their setting: only in the debrief)" if n.get("off") else ", ".join(f"{n[k]} {v}" for k, v in said.items() if n.get(k))))
     if fb.get("upgrades"):
         lines.append("Shown to sound more advanced: " + "; ".join(_clean(u.get("de"), 60) for u in fb["upgrades"][:4] if isinstance(u, dict)))
     if fb.get("next_focus"):
@@ -1943,7 +1964,7 @@ def res_check(ag, key):
         raise LookupError(f"There's no Check of {uid} at that time (get_unit {uid} check lists its last results).")
     return "\n".join([f"check:{key} · {_day(t.get('ts'))} · {'Test out' + chr(39) + 's Check' if t.get('testout') else 'the Check'} of {ag.de.meta[uid]['title']} ({uid}): "
                       f"{try_line(t, when=False)}" + (" (passed)" if (t.get("score") or 0) >= PASS else f" (not passed), {_pc(PASS)} passes") + f" · as they saw it: #/de/unit/{uid}/check?try={at}",
-                      "The questions were drawn for that try only (no explanation was shown while it ran: give them now).", *wrong_lines(t)])
+                      "The questions were drawn for that try (a test: no key or explanation was shown while it ran; its result shows each wrong one's key and its exercise's own note: explain them now).", *wrong_lines(t)])
 
 
 def res_level(ag, key):
@@ -2089,7 +2110,8 @@ def res_drill(ag, key):
 
 
 def res_handin(ag, key):
-    """A submission (handin:<scope>@<upto>): everything it took, every answer it got wrong (the report names the first few)."""
+    """A submission (handin:<scope>@<upto>): everything it took, the first HANDIN_WRONG answers it got wrong in full (the
+    rest counted; the report names the first few)."""
     m = re.fullmatch(r"([a-z]+(?::[\w./-]{1,100})?)@(\d+(?:\.\d+)?)", key)
     if not m:
         raise ValueError("A submission is handin:<page>@<when>, as its report names it.")
@@ -2111,8 +2133,8 @@ def res_handin(ag, key):
         out.append(f"Wrong ({len(wrong)}): " + "; ".join((f"\"{_clean(r.get('item'), 70)}\" heard as \"{_clean(r.get('answer'), 40) or 'nothing'}\"" if said(r) else
                                                          f"\"{_clean(r.get('item'), 70)}\": they wrote \"{_clean(r.get('answer'), 40)}\", key \"{_clean(r.get('expected'), 40)}\"")
                                                         + (f" ({_clean(r.get('topic'), 30)})" if r.get("topic") else "") + part(r)
-                                                        + (f" [rule {r['point']}]" if r.get("point") else "") for r in wrong[:20])
-                   + (f"; +{len(wrong) - 20} more" if len(wrong) > 20 else ""))
+                                                        + (f" [rule {r['point']}]" if r.get("point") else "") for r in wrong[:HANDIN_WRONG])
+                   + (f"; +{len(wrong) - HANDIN_WRONG} more" if len(wrong) > HANDIN_WRONG else ""))
     out += _review_detail(ag, [r for r in rows if r.get("type") == "review"])
     out += _vocab_detail(ag, [r for r in rows if r.get("type") == "vocab"])
     learnt = [w for r in rows if r.get("type") == "words" for w in (r.get("learnt") or []) if isinstance(w, str)]
@@ -2121,6 +2143,9 @@ def res_handin(ag, key):
     missed = [w for r in rows if r.get("type") == "words" for w in (r.get("missed") or []) if isinstance(w, str)]
     if missed:
         out.append("Words missed the first time: " + ", ".join(dict.fromkeys(missed)))
+    slipped = [w for r in rows if r.get("type") == "words" for w in (r.get("slipped") or []) if isinstance(w, str)]
+    if slipped:  # (right the first time, then missed in a later round: the words that took long)
+        out.append("Right the first time, then missed in a later round: " + ", ".join(dict.fromkeys(slipped)))
     out += [x[0].upper() + x[1:] for x in ag._cards_lines([r for r in rows if r.get("type") in ("leech", "cards")])]
     # (the Speak step's drills: each run's sentences said, the ones missed are its drill's result; Say it again after a
     # conversation; what they say they did outside, each item's latest line; the words looked up in a text)
@@ -2228,8 +2253,9 @@ def _wrong_line(r, where=""):
 
 def res_rule(ag, key):
     """A grammar rule's record: its answers by part (the step's own, Use it, More practice, Write 10 more's, its page's
-    practice), its mistakes, and their wrong answers on it lately wherever they were (the step, its page, a cheat sheet's
-    block on it, an explainer about it), newest first."""
+    practice), its mistakes, how it went in the Grammar refresh and when it comes back there, and their wrong answers on it
+    lately wherever they were (the step, its page, a cheat sheet's block on it, an explainer about it, the Grammar
+    refresh), newest first."""
     from deutsch import _read_json
     de = ag.de
     m = re.fullmatch(r"([a-z0-9-]+)/([a-z0-9-]+)", key)
@@ -2252,11 +2278,16 @@ def res_rule(ag, key):
     except Exception:
         pass
     title = g.get("title")
-    where = lambda r: {"unit": PART_NAME.get((grammar_part(r.get("key"), g) or ("", ""))[1], "the step"), "grammar": "its page's practice"}.get(
+    where = lambda r: {"unit": PART_NAME.get((grammar_part(r.get("key"), g) or ("", ""))[1], "the step"), "grammar": "its page's practice", "refresh": "the Grammar refresh"}.get(
         str(r.get("where")).split(":")[0]) or str(r.get("where")).replace("sheet:", "cheat sheet ").replace("explainer:", "explainer ")
     rows = answers(de, lambda r: (r.get("where") == f"unit:{uid}" and bool(grammar_part(r.get("key"), g))) or r.get("where") == f"grammar:{uid}/{gid}"
-                   or (str(r.get("where")).startswith("sheet:") and r.get("topic") == title) or r.get("where") in [f"explainer:{c}" for c in cards])
+                   or (str(r.get("where")).startswith("sheet:") and r.get("topic") == title) or r.get("where") in [f"explainer:{c}" for c in cards]
+                   or (r.get("where") == "refresh" and r.get("point") == key))
     wrong = [r for r in rows if not r.get("ok")][::-1]
+    rf, sched = [r for r in rows if r.get("where") == "refresh"], ((st.get("refresh") or {}).get("pts") or {}).get(key)
+    if rf or isinstance(sched, dict):  # (when it comes back there: deutsch.refresh_answer's ladder)
+        out.append(f"The Grammar refresh: {sum(1 for r in rf if r.get('ok'))} of its last {len(rf)} answers there right"
+                   + (f"; due there again {sched.get('due')}" if isinstance(sched, dict) and sched.get("due") else ""))
     out.append(f"Wrong lately ({len(wrong)} of their last {len(rows)} answers on it), newest first: " + "; ".join(_wrong_line(r, where(r)) for r in wrong[:12])
                if wrong else f"None of their last {len(rows)} answers on it was wrong." if rows else "No answers on it recorded yet.")
     return "\n".join(out)
@@ -2342,7 +2373,8 @@ def res_reader(ag, key):
     looked, added = lookups(de, f"input:{key}")
     return "\n".join([f"reader:{key} · {_day(r.get('ts'))} · \"{_clean(r.get('title'), 60)}\", {r.get('level')} "
                       f"{'listening dialogue (hidden until its questions are answered)' if r.get('kind') == 'listen' else 'reading text'}"
-                      + (f" on \"{_clean(r.get('topic'), 50)}\"" if r.get("topic") else "") + f" · {_answered(rows, len(qs))} · #/de/input/{key}",
+                      + (f" on \"{_clean(r.get('topic'), 50)}\"" if r.get("topic") else "") + (" · not checked (the second reading failed)" if r.get("checked") is False else "")
+                      + f" · {_answered(rows, len(qs))} · #/de/input/{key}",
                       *q_lines([{"type": "choice", **q} for q in qs], rows)]
                      + ([looked_line(looked, added)[0].upper() + looked_line(looked, added)[1:]] if looked or added else []))
 

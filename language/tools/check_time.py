@@ -2,9 +2,11 @@
 progress folder: a stretch reported by two windows, or sent again after a failure, counts once; only what's new in an
 overlap counts; a page's clock running ahead is shifted, the future and very old reports aren't credited, midnight
 splits a stretch; "browse" is kept apart from the learning minutes and the projections; minutes as such (an older page,
-time logged by hand) still count; every review answer is logged with its time and whether it was spoken; old progress
+time logged by hand) still count, and time logged by hand is kept, refused the same day twice unless asked, taken back; every review answer is logged with its time and whether it was spoken; old progress
 without the new files reads as before. The page's clock (node): what counts as engaged for each kind, focus, hidden
 windows with and without audio, waiting on Claude and reading the answer, the route's kind, retrying a failed report.
+Today's plan against the daily goal (the course's next step stays on a small one) and the exam (its parts first in its
+last weeks; the forecast line; the countdown once the date has passed).
 
 Run: python3 language/tools/check_time.py
      CHECK_TIME_AT=00:20 python3 language/tools/check_time.py   (as if it were that time of day today)
@@ -149,6 +151,7 @@ def check_api():
         code, r = de.get("state", {})
         tt = r["today_time"]
         check("old progress reads as before", code == 200 and tt["minutes"] == {"review": 82, "study": 61}, str(tt))
+        check("…no time logged by hand yet: none listed", de.get("resources", {})[1]["logged"] == [] and "logged" not in de.state())
 
         now = time.time()
         rep = {"spans": [[now - 120, now - 60, "review"], [now - 60, now, "browse"]], "now": now}
@@ -170,6 +173,22 @@ def check_api():
         code, r = de.post("time", {"kind": "input", "minutes": 20, "what": "a podcast"})
         st = de.state()
         check("minutes as such still count (an older page, time logged by hand)", st["time"][today].get("input") == 20)
+        # Time logged by hand (input.js Log time): kept so it can be taken back, the same thing twice in a day only on purpose
+        first = r.get("saved") or {}
+        check("…kept, and the answer says what was saved", code == 200 and first.get("minutes") == 20 and first.get("what") == "a podcast"
+              and de.state()["logged"] == [first] and r["logged"] == [first], str(r))
+        code, r = de.post("time", {"kind": "input", "minutes": 15, "what": "a podcast"})
+        check("…the same thing again today: refused, nothing added", code == 409 and "already logged today" in r["error"]
+              and de.state()["time"][today]["input"] == 20, f"{code} {r}")
+        code, r = de.post("time", {"kind": "input", "minutes": 300, "what": "a podcast", "again": True})
+        check("…again on purpose: added, and the toast's minutes are what the server kept (4 h, not 5)", code == 200 and r["saved"]["minutes"] == 240
+              and de.state()["time"][today]["input"] == 260 and [x["id"] for x in r["logged"]] == [r["saved"]["id"], first["id"]], f"{code} {r}")
+        code, r = de.post("time", {"undo": r["saved"]["id"]})
+        de.post("time", {"undo": "nonesuch"})
+        check("…taken back: its minutes off, its entry gone; an unknown one changes nothing", code == 200 and de.state()["time"][today]["input"] == 20
+              and [x["id"] for x in r["logged"]] == [first["id"]] and de.get("resources", {})[1]["logged"] == [first], str(r))
+        rows = [x for x in de.done_today(de.state(), de.cards())["rows"] if x["kind"] == "input"]
+        check("…Done today: the entry that stands, not the one taken back", len(rows) == 1 and rows[0]["detail"] == "a podcast" and rows[0]["minutes"] == 20, str(rows))
         code, r = de.post("time", {"kind": "browse", "minutes": 1})
         check("…browse minutes too, apart", abs(de.state()["browse"][today] - 31) < 0.02)
         check("clock.json keeps the union", [x[2] for x in json.loads((prog / "clock.json").read_text())["days"][today]] == ["browse", "study", "browse", "review", "browse"])
@@ -229,6 +248,124 @@ def check_durations():
     except ValueError:
         return check("common.js fmtDuration runs", False, run.stderr[:300])
     check("common.js fmtDuration says the same as deutsch.py fmt_dur", out == [got, ga, gh], str(out))
+
+
+def check_plan():
+    """Today's plan against the daily goal (deutsch.py plan, DESIGN §11): on a small goal the course's next step stays."""
+    with tempfile.TemporaryDirectory() as tmp:
+        de = deutsch.DeutschAPI(ROOT / "content", Hub(), None, prog=Path(tmp), stt=None)
+        st = de.state()
+        st["settings"]["daily_minutes"] = 20
+        de.save(st)
+        now = time.time()
+        de.save_cards({f"w:{i}": {"id": f"w:{i}", "kind": "word", "de": str(i), "en": str(i), "state": "review", "s": 5, "d": 5, "reps": 2,
+                                  "lapses": 0, "last": now - 5 * 86400, "due": now - 3600} for i in range(40)})
+        blocks = de.overview(de.state())["plan"]["blocks"]
+        check("a 20-minute goal with 40 cards due: reviews, and still the unit's next step", [b["kind"] for b in blocks][:2] == ["review", "unit"], str(blocks))
+        # Speaking (DESIGN §11): not in the first unit; once past it, a conversation while under 10 minutes spoken today
+        st = de.state()
+        st["settings"]["daily_minutes"] = 60
+        de.save(st)
+        check("in the first unit the plan has no conversation", all(b["kind"] != "speak" for b in de.overview(de.state())["plan"]["blocks"]))
+        st = de.state()
+        st["units"]["a1-01"] = {"steps": {"words": True}}
+        st["current"] = de.order[1]
+        de.save(st)
+        check("…past it, a conversation is planned", any(b["kind"] == "speak" for b in de.overview(de.state())["plan"]["blocks"]))
+        st = de.state()
+        st["units"].pop("a1-01")
+        de.save(st)
+        check("…and for a learner placed past it, with none of the first unit's steps done", any(b["kind"] == "speak" for b in de.overview(de.state())["plan"]["blocks"]))
+        # The exam's last weeks: one of its parts first, a focus part first (the weakest of them), and the day's step when
+        # the learner is on its level
+        day = lambda n: (dt.date.today() + dt.timedelta(days=n)).isoformat()
+        st = de.state()
+        st["settings"]["daily_minutes"] = 60
+        st["levels"]["B1"] = {"parts": {"sprechen": 0.7, "schreiben": 0.2}}
+        st["time"] = {day(-i): {"study": 60} for i in range(1, 8)}
+        de.save(st)
+        de.mind.set_exam("Goethe", "B1", day(deutsch.EXAM_WEEKS * 7), ["Sprechen", "Schreiben"])
+        ov = de.overview(de.state())
+        b = ov["plan"]["blocks"]
+        check(f"{deutsch.EXAM_WEEKS} weeks before the exam: its weakest focus part first, then reviews and the unit", b[0]["title"] == "Goethe B1: Schreiben"
+              and b[0]["href"] == "#/de/level/B1" and [x["kind"] for x in b][:3] == ["test", "review", "unit"], str(b[:3]))
+        st = de.state()
+        st["settings"]["daily_minutes"] = 20
+        de.save(st)
+        b = de.overview(de.state())["plan"]["blocks"]
+        check("…on a 20-minute goal, an exam above the current unit's level isn't the step: the unit stays, the exam's part waits for room",
+              [x["kind"] for x in b] == ["review", "unit", "speak"], str(b))
+        st = de.state()
+        st["current"] = next(u for u in de.order if de.meta[u]["level"] == "B1")
+        de.save(st)
+        b = de.overview(de.state())["plan"]["blocks"]
+        check("…on the exam's level, its part is the step that stays (reviews and speaking as ever, the unit not)", [x["kind"] for x in b] == ["test", "review", "speak"], str(b))
+        st = de.state()
+        st["current"] = de.order[1]
+        de.save(st)
+        de.mind.set_exam("Goethe", "B1", day(deutsch.EXAM_WEEKS * 7 + 1), ["Sprechen"])
+        check("…a day further out, the plan as before", de.overview(de.state())["plan"]["blocks"][0]["kind"] == "review")
+        # Today's line: whether the forecast reaches the exam's level (B1's 650 h, 7 h done at an hour a day) by the date
+        check("the exam's forecast: the day the pace reaches its level's hours", ov["exam"]["reach"] == day(643), str(ov["exam"]))
+        st = de.state()
+        st["current"] = next(u for u in de.order if de.meta[u]["level"] == "B2")
+        de.save(st)
+        check("…a learner past the level: today", de.overview(de.state())["exam"]["reach"] == day(0), str(de.overview(de.state())["exam"]))
+        de.mind.set_exam("Goethe", "B1", day(-3))
+        ov = de.overview(de.state())
+        check("…the exam past its date: no exam block", ov["exam"]["days_left"] == -3 and all(x["kind"] != "test" for x in ov["plan"]["blocks"]), str(ov["plan"]["blocks"]))
+    # An earlier level's Prüfung not complete (A1 and A2 clear, one A2 part not passed) on a learner now on B1: the B1
+    # unit's step stays on a 20-minute goal; the Prüfung comes when it fits, and is the step once they are on its level.
+    with tempfile.TemporaryDirectory() as tmp:
+        de = deutsch.DeutschAPI(ROOT / "content", Hub(), None, prog=Path(tmp), stt=None)
+        st = de.state()
+        st["settings"]["daily_minutes"] = 20
+        for u in de.order:
+            if de.meta[u]["level"] in ("A1", "A2"):
+                st["units"][u] = {"steps": {}, "ex": {}, "check": {}, "tested_out": {"ts": time.time()}}
+        st["levels"]["A2"] = {"parts": {p: 1.0 for p in deutsch.LEVEL_PARTS if p != "sprechen"}}
+        b1 = next(u for u in de.order if de.meta[u]["level"] == "B1")
+        st["current"] = b1
+        de.save(st)
+        b = de.overview(de.state())["plan"]["blocks"]
+        check("a 20-minute goal, on B1 with one A2 Prüfung part not passed: the B1 unit's step is in the plan, the Prüfung waits for room",
+              any(x["kind"] == "unit" and b1 in x["href"] for x in b) and not any(x["title"] == "Prüfung A2" for x in b)
+              and sum(x["minutes"] for x in b) <= 35, str(b))
+        st = de.state()
+        st["settings"]["daily_minutes"] = 60
+        de.save(st)
+        b = de.overview(de.state())["plan"]["blocks"]
+        check("…on a 60-minute goal both", [x["kind"] for x in b][:2] == ["test", "unit"] and b[0]["title"] == "Prüfung A2", str(b))
+
+
+def check_today_exam():
+    """Today's exam lines (today.js): the countdown Claude is told, as mind.py's briefs say it, never a negative "left"."""
+    node = shutil.which("node")
+    if not node:
+        return print("skip  today.js's exam lines need node")
+    js = (ROOT / "static" / "js" / "today.js").read_text(encoding="utf-8")
+    cut = lambda start: js[js.index(start):js.index("\n", js.index(start))]
+    fn = "\n".join(cut(s) for s in ("const plural =", "const daysLeft ="))
+    run = subprocess.run([node, "-e", fn + "\nconsole.log(JSON.stringify([12, 1, 0, -1, -11, null].map(daysLeft)))"], capture_output=True, text=True)
+    try:
+        out = json.loads(run.stdout)
+    except ValueError:
+        return check("today.js's exam lines run", False, run.stderr[:300])
+    check("Today tells Claude the exam's days left, and once past how long ago", out == [" (12 days left)", " (1 day left)", " (today)", " (1 day ago)", " (11 days ago)", ""], str(out))
+    fit = js[js.index("function examFit("):]
+    fit = fit[:fit.index("\n}\n") + 2]
+    cases = [{"days_left": 30, "level": "B1", "date": "2027-01-11", "reach": None}, {"days_left": 30, "level": "B1", "date": "2027-01-11", "reach": "2026-12-12"},
+             {"days_left": 30, "level": "B1", "date": "2027-01-11", "reach": "2027-01-05"}, {"days_left": 30, "level": "B1", "date": "2027-01-11", "reach": "2027-09-01"},
+             {"days_left": -2, "level": "B1", "date": "2026-12-10", "reach": "2027-09-01"}, {"days_left": 30, "level": "B1", "date": "2027-01-11"}]
+    run = subprocess.run([node, "-e", "const esc = (s) => String(s);\n" + fit + f"\nconsole.log(JSON.stringify({json.dumps(cases)}.map((x) => examFit(x, '2026-12-12'))))"],
+                         capture_output=True, text=True)
+    try:
+        out = json.loads(run.stdout)
+    except ValueError:
+        return check("today.js's examFit runs", False, run.stderr[:300])
+    check("Today's exam line says whether the forecast reaches the level before the date; nothing once it has passed",
+          "No forecast for B1 yet" in out[0] and "have reached B1's" in out[1] and "Jan 2027, before the exam" in out[2]
+          and "2027, after the exam" in out[3] and " late" in out[3] and out[4] == out[5] == "", str(out))
 
 
 def check_done():
@@ -383,6 +520,8 @@ def main():
         check_api()
     check_page_clock()
     check_durations()
+    check_today_exam()
+    check_plan()
     with CLOCK.room(3600):  # (today's sittings: a few minutes back from now)
         check_done()
     print("all good" if not failed else f"{failed} failed")

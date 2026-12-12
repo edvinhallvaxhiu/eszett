@@ -29,7 +29,8 @@ export async function render(view) {
   let shown = saved?.at === here && s.levels.some((L) => L.id === saved.pick) ? saved.pick : here;
   view.innerHTML = `<div class="page scroll fade-top"><div class="page-inner">
     <div class="page-head"><div><h1>Course</h1>
-      <p class="sub">${s.units.length} units. A unit is clear when each of its skills reaches its bar; know one already? Test out of it.</p></div>
+      <p class="sub">${s.units.length} units. A unit is clear when each of its skills reaches its bar; know one already? Test out of it.
+        Know some German already? <a href="#/de/placement">Find my level</a>: a short test that puts you at the right unit.</p></div>
       <span class="level-pick"><select id="level-pick" title="Level" aria-label="Level">${s.levels.map((L) =>
         `<option value="${L.id}">${L.id} · ${LEVEL_NAME[L.id]}</option>`).join("")}</select></span></div>
     <div id="level-view"></div>

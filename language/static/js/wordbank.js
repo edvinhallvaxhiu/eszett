@@ -74,9 +74,8 @@ function renderPack(view, L, pack, known, nw) {
   let off = null, learning = ""; // (learning: where a batch under way stands, for the teacher and the tutor)
   const host = $("#learn-host", view);
   $("#learn", view)?.addEventListener("click", (e) => { off = learnSession(host, {
-    intro: $(".words-intro", view),
+    intro: $(".words-intro", view), key: `pack:${pack.id}`, path: `wordbank/${pack.id}/words`,
     onState: (line) => { learning = line; pageContext.changed(); },
-    post: (results, extra) => de(`wordbank/${pack.id}/words`, { results, ...extra }),
     // Painted again through the router, and only while this page is still the one on screen.
     done: () => { refreshBadges(); if (host.isConnected && inFront(host)) { batchEnded(`pack:${pack.id}`); go(location.hash); } } }, batchFor(e.currentTarget, today, unseen)); });
   pageContext.set(() => ({ label: `Deutsch · ${pack.title}`, thread: deThread(), context: { page: `Word bank pack ${pack.title} (${L})`, words: pack.words.map((w) => `${w.de} = ${w.en}`).join("; "),

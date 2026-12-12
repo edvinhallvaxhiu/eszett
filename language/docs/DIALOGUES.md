@@ -42,7 +42,7 @@ The Speak step reads: the drills → the guided dialogue → the mission. Every 
 - `title`, `setting_en`, `role`, `opener`: the unit's mission scene (its `speak` block), so the dialogue rehearses
   exactly what the mission then asks for freely. `role` says who Claude plays, `du` or `Sie`, and how simple its German
   is at the level.
-- `beats`: 5 to 9 in practice (4 to 12 allowed), in the order the scene goes. Each beat is one turn of the learner's:
+- `beats`: 6 to 10 in practice (4 to 12 allowed), in the order the scene goes. Each beat is one turn of the learner's:
   - `partner`: in English, what the other person does just before it (beat 1: what the opener does).
   - `task`: one short English instruction, an imperative of at most 12 words: *Ask Jonas where he comes from.*
   - `guide`: what to say, as natural English sentences a learner can translate.

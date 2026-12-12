@@ -30,22 +30,24 @@ from your actual pace.
 1. **Speak from day one.** Most learners stall because they never speak. Every unit has its lines to say aloud and
    ends in a spoken mission with Claude, and a short daily voice session is part of the default plan. At A1 Claude
    speaks slowly with very short sentences and shows a translation. By B2 it argues with you at native speed.
-2. **Retrieval with spacing, not re-reading.** Words, phrases, grammar patterns and *your own mistakes* go into one
-   spaced-repetition queue (FSRS). You type German answers rather than recognising them. Nouns are always learned with
-   their article and plural.
+2. **Retrieval with spacing, not re-reading.** Words, phrases and *your own mistakes* go into one spaced-repetition
+   queue (FSRS). Grammar points come back on a spaced schedule of their own, the **Grammar refresh** (§3). You type
+   German answers rather than recognising them. Nouns are always learned with their article and plural.
 3. **Your mistakes are the syllabus.** Every speaking session and writing task ends in a debrief that turns your actual
    errors into review cards ("you said / better / why"), grouped by grammar topic. Topics where you keep making the
    same error come back as targeted practice.
 4. **Comprehensible input, lots of it.** Graded texts and dialogues at your level, read aloud by a German voice, plus
    a curated path through real material (DW, Easy German, Tagesschau in 100 Sekunden, Langsam gesprochene Nachrichten).
    Time spent listening and reading is logged, because it is most of the 1,000 hours.
-5. **Mastery gates.** A unit is done when its check is passed at 80% or more, not when its pages have been opened. A
-   level is done when its level test, including a spoken part, is passed.
+5. **Mastery gates.** A unit's Check passed at 80% or more moves you on to the next unit; the unit is *clear* (done
+   for its level) when each of its skills reaches its bar, not when its pages have been opened. A level is done when
+   its level test, including a spoken part, is passed.
 6. **Exam-shaped at the end.** Each level ends in its exam in the Goethe/telc format (A1 to C1): Lesen, Hören,
    Schreiben, Sprechen, timed and scored against the official criteria. Real mock exams (a telc Übungstest, say) can
    be added as **practice tests** (§3b): they stay outside the repository and count for the same Prüfung.
 7. **One next step, always.** Today builds a daily plan for your time budget: reviews due, the next step of the current
-   unit, a speaking session, input, and writing two or three times a week.
+   unit, the Grammar refresh, a speaking session (from the end of the first unit), input, and writing two or three
+   times a week.
 
 ## 3. Structure: levels, units, steps
 
@@ -57,12 +59,12 @@ Each unit is worked through in these steps:
 | Step | What you do | How it's checked |
 | --- | --- | --- |
 | **Words** | Meet the unit's words and phrases (audio, example sentence, article and plural), then they join the review queue | FSRS reviews, typed |
-| **Grammar** | A short explanation with tables and examples, then exercises: gaps, choices, word order, transformations, translations | Exact match with accepted answers. A miss you think is right goes to Claude to check |
-| **Read & listen** | The unit's dialogue or text, read aloud line by line, with an English line under each one that you can hide. Comprehension questions follow | Auto-checked |
+| **Grammar** | A short explanation with tables and examples, then exercises: gaps, choices, word order, transformations, translations | Exact match with accepted answers. A miss you think is right (a choice too) goes to Claude to check, told the point it practises: another wording passes only when it uses that structure correctly. When Claude agrees, the slip it counted is taken back |
+| **Read & listen** | The unit's dialogue or text, read aloud line by line (a dialogue in a voice for each speaker), with an English line under each one that you can hide. Listen only hides the text (a word can't be looked up then). Comprehension questions follow | Auto-checked: Hören evidence if the text was heard and stayed hidden to the last answer, none if it stayed hidden unheard, else Lesen |
 | **Sounds** (every A1 unit, a few at each later level) | Pronunciation focus (ü/ö, ch, r, final devoicing, word stress…): hear, repeat, Whisper transcribes you | The transcript matched against the target |
 | **Speak** | The mission's lines, the rescue phrases and the unit's dialogue said aloud; then a spoken mission with Claude in a role (receptionist, landlord, colleague, examiner) with goals to reach; then its corrected sentences said again, and a short talk (§4) | The drills: what Whisper heard against the sentence, on this Mac. The mission: Claude checks off the goals live, then a debrief |
 | **Write** | A writing task of the level's kind (A1: a text message; B2: an argued forum post or formal complaint; C1: a discussion contribution or a formal e-mail) | Claude's feedback against the Goethe criteria, with corrections and a rewrite |
-| **Check** | A mixed test of the unit's words and grammar, drawn from its exercises and words | ≥ 80% passes it and moves the current unit on |
+| **Check** | A mixed test of the unit's words and grammar, drawn from its exercises and words. It is a test: no hints and no English line under a gap, a wrong answer is marked wrong without its key, and the keys and explanations come with the result. A retake after a failed try draws first from the items that try didn't ask (a mixed review stays practice: keys as you go) | ≥ 80% passes it and moves the current unit on |
 
 **Unit clear.** A passed Check alone doesn't finish a unit: its words may not have settled yet. A unit is *clear* when each
 of its skills reaches its bar (`unit_skills`, `CLEAR_BARS` in `language/app/deutsch.py`), shown as a row of small meters under the
@@ -70,17 +72,18 @@ unit's title, each linking to its step:
 
 | Skill | Score (0-1) | Bar |
 | --- | --- | --- |
-| Words | the share of the unit's words held: a card in review, stability ≥ 3 days, no Again in its last 3 answers (a word known for good, §5, is held) | 75% |
+| Words | the share of the unit's words held: a card in review, stability ≥ 3 days, no Again in its last 3 answers, and answered in Review on a later day than it was learnt (so never on the day of its Words session; read from the card's answers and dates, `deutsch.word_held`). A word known for good (§5) or put in by Test out is held without that later answer | 75% |
 | Grammar | the share right of the unit's exercises (the step's and the fresh ones), over at least 60% of them | 75% |
 | Read & listen | the step done (it's marked once every question is answered; the score is kept from now on) | done |
-| Speak | the best conversation on the unit: the goals met (the mission's pass rule, §4: 4 of 5, 6 of 8), less its mistakes on the unit's grammar per turn (one dropped as misheard isn't counted) | 0.7 (≤ 3 in 10 turns) |
+| Speak | the best conversation on the unit: the goals met (the mission's pass rule, §4: 4 of 5, 6 of 8), less its mistakes on the unit's grammar per turn (one dropped as misheard isn't counted; one with more than a third typed, §4, scores 0) | 0.7 (≤ 3 in 10 turns) |
 | Write | the best text on the unit of at least half the task's words, less its mistakes on the unit's grammar per sentence | 0.7 (≤ 3 in 10 sentences) |
 | Check | passed | 80% |
 
 A mistake is "on the unit's grammar" when its point is one of the unit's points, or its topic is. A step marked done
 before scores were kept counts as reached. `unit_status` keeps `mastered` (the Check passed): the current unit still
-moves on with it, so a learner isn't sent back to an older unit. "Clear" is what finishes a unit for the level (its share
-on Today, the course map, Progress, and the Prüfung suggested once every unit of the level is clear). Today shows a
+moves on with it, so a learner isn't sent back to an older unit, and so do the learner's level (the current unit's, which
+pitches Claude's German) and the card gate (§5). "Clear" is what finishes a unit for the level (its share on Today, the
+course map, Progress, and the Prüfung suggested once every unit of the level is clear). Today shows a
 quiet note when three or more units are started and not clear, pointing at the oldest one with a step that can be done
 today (a unit missing only its words points at Review: words fill in there), and the plan's unit block goes there too.
 Grammar's coverage is counted against what the grammar step shows (its core exercises and production tasks); More
@@ -88,14 +91,56 @@ practice only adds to what's done and right. Units whose Check was passed before
 (`clear_kept`, once, `state.json` `unit_clear`): they count as clear, their meters still show the measure.
 
 **Test out.** On a unit not yet clear: the Check, a short conversation (5-8 turns, the mission's first four goals) and a
-short text (half the task's words), each scored as above; the talk needs at least five turns from the learner, and a
+short text (half the task's words), each scored as above; the talk needs at least five turns from the learner (one
+whose feedback couldn't be written isn't a try: it is scored once *Get feedback again* writes it, unless a later
+Test out talk was scored meanwhile), the text's Check again is feedback only (§6: a rewrite doesn't score the part, so
+each opening of the text starts afresh, also in Tandem), and a
 Check passed the usual way counts for the Check part. All three passed mark the unit clear (`tested_out`, with the
 scores) and put its words into Review as known: a review state with a stability of 21-35 days, due on days spread
 around that, never one of the day's new cards ("seeded"), nor a review sitting in Done today or a word known until its
 first real review. A word already in learning or review keeps its own memory.
 
+**Find my level.** For a learner who knows some German, so they don't start at A1, Unit 1 and test out of every unit
+one by one (`#/de/placement`, `language/static/js/placement.js`; `placement_items` and `placement_result` in
+`language/app/deutsch.py`). No Claude call: each level is 12 items from its units, 8 grammar exercises (held out of the
+step where a point has some, never a free one) and 4 words, spread over the level's units in order, answered as a test
+(no Hint, no English line under a gap, no key until the end; an answer typed and not checked is marked as it stands when the level is done, one left empty
+counts as not known). It runs from A1; a level passes at 75% and the test goes on to the next, stopping at the first
+level not passed. In that level the unit proposed is the first whose item was missed (with every level passed, C1's
+first missed, else its last unit; a unit whose Check is passed gives way to the next). The result is kept
+(`state.json` `placement`, the latest) and logged, so Tandem's teacher hears of it; the page says the level reached and
+the unit in plain words and asks first (its start page offers the last proposal again until the course is there).
+Only a yes moves the current unit there, as the teacher's `set_current_unit` does, and records `placed` (`{level, unit,
+ts, reached}`). Nothing is marked learnt, no word is seeded as known and no Check is passed: the units before stay open,
+and Test out is there for them. A unit passed (its Check or its Test out) moves the current unit on to the next unit
+after it in course order that has steps and isn't passed, from `placed`'s unit when none is picked, and back to the first
+open unit only when nothing after it is open: so a placed learner goes on from there, not back to A1, Unit 1, and so do
+their level, Today and the course map (`current_unit`). Like the unit Check, Find my level is marked in the page and
+the server takes the result it is sent (`placement_result` reads each item's right or wrong; the items' keys are in the
+page). Today offers it while the learner is on the first unit with fewer than 100 cards and
+hasn't taken it; the course map links it always.
+
 When a unit's exercises run out, **More practice** has Claude generate fresh items on the same grammar point, using
-the words you already know. They are checked the same way and kept, so they can be done again.
+the words you already know. They are checked the same way and kept, so they can be done again. Whatever Claude writes
+as exercises (More practice, a rule's page, a cheat-sheet block's bank) is read once more before it is kept: a second
+call reads each item against its key (a choice: exactly one option right) and corrects the key or drops the item; when
+that read fails, the items are kept and each says *key not double-checked*.
+
+**Grammar refresh** (`#/de/refresh`). Grammar learnt in a unit comes back after it, spaced. Each grammar point of a unit
+whose Check is passed (or tested out of), and each point of the current unit whose step's exercises are all answered, has
+a schedule in `state.json` (`refresh.pts`, `<unit>/<id>`: its rung, its due day): one answered right comes back after the
+next gap of a ladder (1, 3, 7, 16, 35, then every 90 days), one missed starts the ladder again and is due tomorrow; a
+point never asked here is due. Each day, the first time the page is opened, it makes the day's set without Claude and
+keeps it for the day (`refresh.today`): one question for each of up to six points due, those "What trips you up" ranks
+(§8) first, then the longest overdue, then those never asked, the one practised longest ago first. The question is one
+of the point's own exercises (the unit's, all of them, and its rule's fresh set where there is one; never a free answer,
+which is Claude's to mark), one not answered anywhere in the last 7 days where the point has another. It is practice:
+marked one by one with the key shown, each answer recorded as the unit's exercises are (the mistakes under its point,
+right ones too, and `answers.jsonl`, `where` "refresh" with its `point`; Claude's word that a wrong one is right
+after all takes back the mistake it counted), its time counted as study. Today offers it as
+one line while points are due and the day's set isn't done ("Grammar refresh: 6 questions", about 40 seconds a
+question). The mixed reviews (one after every fourth unit of a level, twelve of the last four units' core exercises,
+from the course map) stay as they were.
 
 Grammar also has **cheat sheets**, a level's grammar on one printable page (`language/content/sheets/`). Next to the
 levels sit **topic sheets** (`language/content/sheets/topics/`): each on a single subject across levels, written for the
@@ -105,14 +150,18 @@ Sprechen and Schreiben cards). A topic sheet's block links the course's grammar 
 phrases or words links none. Each block on a sheet can be asked about (the tutor gets the block as context) or
 practised on its own page: Claude writes a bank of exercises for that block (15 at first, more on request, at most
 100), grounded in the block and its grammar points (or the block alone when it has none), done in runs that can be
-reset, with every answer kept in the question's history and mistakes going to Review like any other.
+reset, with every answer kept in the question's history and mistakes going to Review like any other. Its list of
+questions names an order question by its words until it has been tried, never by its key.
 
 ## 3b. The Prüfung and practice tests
 
 Each level ends in its **Prüfung** (`#/de/level/<L>`): a written test of 40 typed items (75% passes), the course's own
-Lesen and Hören sets (`language/content/exams/<L>.json`, telc's Sprachbausteine as an extra), the speaking exam with
-Claude as examiner and partner, and the exam's writing tasks. Each part keeps its best score (60% passes it, as at
-Goethe); the level's exam is passed when all five are.
+Lesen and Hören sets (`language/content/exams/<L>.json`, telc's Sprachbausteine as an extra; a Hören task is played
+twice, or as often as its `plays` says, which is once where its instructions say "einmal", as in the exam, the level's
+guide saying the same: `language/tools/check_exams.py`), the speaking exam with Claude as examiner and partner, and the
+exam's writing tasks. Each part keeps its best score (60% passes it, as at
+Goethe); the level's exam is passed when all five are. A writing task counts at its first marking each time it is opened,
+as in the exam: *Check again* after the feedback and the model answer is feedback only (`write.js` `firstMarking`).
 
 **Practice tests** are real mock exams the learner adds: a telc Deutsch B1 Übungstest from a book, a Goethe Modellsatz,
 typed up as one JSON file in the format of `language/docs/TESTS.md` (checked by `language/app/testpacks.py`, which the
@@ -225,12 +274,32 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
   ("Sonst noch etwas?", or what's missing brought up as the role would) and waits. Only an exam ends by its script.
 - **Heard, before it's sent:** What Whisper heard stays in view for a moment (2.5 s) before it goes to the partner:
   *Redo* says it again, *Edit* puts it in the text box to put right, *Send* (Enter) sends it now. A mishearing is then
-  not answered as the learner's German. Not in an exam, whose turns go as they are heard. Talking on adds to the turn
+  not answered as the learner's German. Not in an exam, whose turns go as they are heard, nor in a guided dialogue,
+  where the wait slowed each short turn down: there the words go to the partner as soon as they are heard. Talking on adds to the turn
   and starts the 2.5 s again; a sound that adds nothing (too short to be a turn, or no words in it) lets the countdown
   go on from where it stopped, at least 1 s, and the bar shows the time really left.
 - **Help with a line:** Under the partner's latest line: *Again*, *Slower* (0.65×), *English* (the translation) and
   *Hint* (what counts for the open goal, with a phrase for it from the mission's lines). They are the page's own: the
-  partner hears nothing of them and they count against nothing.
+  partner hears nothing of them and they count against nothing. The review's writer sees a turn answered after the
+  English or a Hint marked (`_how_mark`): a goal met by reading out the hint's phrase is met, and its summary says so.
+- **Hide text** (a switch under the answer box, kept per profile, off at first): for listening, the partner's line is
+  said and its text shows only once the learner has answered it, or when they tap *Show the text*, which is help on
+  that line like its English (`help.text` in the turn's `how`).
+- **Typed turns:** A turn can be typed instead of said (the box under the microphone), and must be where speech
+  recognition isn't set up. Where it is, a conversation counts as speaking (the unit's Speak step and score, a Test
+  out's speaking part, a Prüfung's or practice test's Sprechen, the speaking evidence) only when at most a third of
+  the learner's words were typed (`TYPED_MAX`, counted in words: a typed turn's all, a turn heard and then edited its
+  words beyond those heard, `said_words`, which the page sends with every edited turn; a said turn, and a turn from
+  before turns said how they were made, none). So a typed sentence sent as an edit of a heard "Ja" is typed, and so is a
+  typed Thema talk, while one word put right isn't. One over that still gets its whole feedback and its mistake cards,
+  but its page says plainly that more than a third was typed (the words) and it doesn't count for speaking, and
+  nothing of it is booked as speaking (`mostly_typed` on the record). One too short for a review isn't judged (it
+  counts for nothing anyway). Without speech recognition, or when the page couldn't open the microphone, typing
+  counts.
+- **Leaving:** A conversation ends when its page goes, without feedback. Once the learner has said something, leaving
+  it by the sidebar, a link or the back key asks first, in the words Tandem's role-play card uses ("A conversation ends
+  when you leave it. End it first (End & feedback)."): *Leave* goes on, *Cancel* stays (`speak.js onNav`, where the
+  browser lets a navigation wait: the Navigation API). In Tandem the panel keeps a live page itself (AGENTIC.md).
 - **Rescue phrases:** What a learner says when they're lost, honoured by the partner in role: "Noch einmal, bitte.",
   "Langsamer, bitte.", "Wie bitte?", "Ich verstehe das nicht.", "Was bedeutet …?", "Wie sagt man … auf Deutsch?",
   "Einen Moment, bitte."; from B1 also "Können Sie das bitte anders erklären?", "Mir fällt das Wort nicht ein." and
@@ -248,7 +317,11 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
   - an estimated CEFR band for speaking, with the reason
   - one thing to focus on next time
 
-  Errors and useful phrases become review cards with one click (or automatically, a setting).
+  Errors and useful phrases become review cards with one click (or automatically, a setting). Feedback that couldn't
+  be written (Claude failed: `debrief_error`; or the app closed while it was being written: the record is kept as
+  cut off, `DEBRIEF_CUT`, until the review is in) leaves the conversation kept, and its page offers *Get feedback again*
+  (`POST session/<sid>/review`, `_do_review_again`): the same review from the saved record (its turns, goals and
+  beats), then all a first one does (the step, the cards, the evidence, a Test out's part, a Prüfung's Sprechen).
 - **Say it again:** On the debrief each error's better sentence is said aloud, twice: once with it in view, once from
   memory (*Peek* shows it). What Whisper heard is checked on this Mac against the sentence (`language/static/js/saycheck.js`: the same
   words, capitals and punctuation aside; from six words on, all but about one in seven, since Whisper mishears a
@@ -290,7 +363,7 @@ One queue for every kind of card:
 | Card | Front | You answer |
 | --- | --- | --- |
 | Word | English + hint (noun: with der, die or das; verb…) | the German, typed, a noun with its article (its plural is shown after the answer, never asked) |
-| Word in a sentence (a word held 3+ weeks, of a level behind yours, in turn) | the English, and a German sentence of a later level with a gap | the word in the form the sentence needs |
+| Word in a sentence (a word known, 3+ weeks, of a level behind yours, in turn) | the English, and a German sentence of a later level with a gap | the word in the form the sentence needs |
 | Phrase | an English situation ("ask for the bill") | the German phrase |
 | Mistake, or a phrase the card editor rewrote | say it in German, fill the gap, or correct this sentence | the German, checked against every accepted answer |
 
@@ -306,7 +379,9 @@ stays for the session) and there at once when the microphone can't be used.
 
 The grade comes from the result (wrong is Again, slow or with a hint is Hard, otherwise Good, very fast is Easy), and
 FSRS-5 schedules the next review. Reviews are capped per day (`daily_reviews`, default 50; *Review … more* goes past
-it), the cards closest to being forgotten first; the rest wait for the next days.
+it), the cards closest to being forgotten first; the rest wait for the next days. A session asks 60 at most: when cards
+are still due after one (a limit above 60, or none), its end says how many and offers *Review the next …*, never that
+the reviews are done.
 
 **Review ahead.** With nothing due and nothing held by the limit, Review offers *Review 10 ahead*: review cards due on
 a later day (from the next local midnight), at most 20% of their gap early (`due - now <= 0.2 × (due - last)`), due
@@ -333,11 +408,18 @@ marks it `"ahead": true`, and Today counts it as a review card answered, once.
   push them over the cap. With no review limit there's no room to keep: the budget is `daily_new`. With `daily_new`
   at 0 (the server takes 0 to 100) new words are off, and Today and the unit say it's the learner's setting.
 - *How a word is learnt.* In a unit's Words step, a word bank pack and the teacher's words card alike (`common.js
-  wordRounds`): up to 15 words (the setting `word_group`, "New words at a time": 5 at least; a longer batch goes in even groups) are met one at a time (heard, with an example), then each is typed from its English in
-  shuffled rounds until it has been right 3 times. A miss takes one right answer back and never resets the count; the
+  wordRounds`): a group of words, 15 by default (the setting `word_group`, "New words at a time": Settings offers 5 to 30,
+  the server takes 5 to 100; a longer batch goes in even groups of that many at most), is met one at a time (heard, with an example), then each is typed from its English in
+  shuffled rounds until it has been right 3 times. A miss takes one right answer back, never resets the count and is
+  typed once correctly before going on (only the first answer to an asking counts); the
   same word never comes twice running, and when one word is left a learnt one is asked in between, so its last answer
-  is recalled and not copied. A word is saved once it gets there. Its first answer sets its first review: missed is
-  Again; right, quick and never missed after is Easy; else Good.
+  is recalled and not copied. A word is saved once it gets there (in a unit or a pack: every 5 words, at the batch's
+  end and as the page closes, so a reload loses none, and the server takes a word once; a batch under way is kept in
+  the browser for that page and learner, and started again the same day it goes on where it was: a word tried, or in a
+  group whose practice had begun, is not met again, and a word only shown before the reload is shown again; its end
+  counts every word the batch learnt that day, those saved before a reload too).
+  Its first answer sets its first review: missed is Again, right is Good. Never Easy: a word typed minutes after it was
+  shown says little about whether it will last, and Easy would put its first review 16 days out (Good: 3).
 - *What counts.* New vocabulary: a unit's Words step, a word bank pack, and words and phrases the learner adds (the word
   popup, a reader's glossary, a Playground words card, a debrief's phrase upgrades, the tutor's *Add to Review*). The
   learner's own mistakes (from a debrief or a text, once the card editor keeps them) don't use the words' budget, which
@@ -384,7 +466,8 @@ break or the daily limit can leave it unasked for three weeks), so the earliest 
 answer. Not on *I was right (typo)* or *It misheard me* (`override`: the page marked that answer wrong), nor on an answer
 inside a sentence, and never for a card the learner kept (`kept`). The card stays as it was, `state` "review" and its memory, with `suspended` and `retired`
 (`kept_out` in `language/app/deutsch.py`): Review, the forecast and the load leave it out; the words known, a unit's words
-held, Unit clear and the plan keep counting it. The answer that retires a word says so when Review can tell beforehand
+held, Unit clear and the plan keep counting it. A word set aside or suspended by hand counts in none of them, and
+Vocabulary's *Already in Review* leaves out all three. The answer that retires a word says so when Review can tell beforehand
 (GET review serves `retire_on`, the grades that would), with *Keep it in my reviews* (`keep`); a toast says it otherwise.
 Each retirement is a line in `editor.jsonl` (with Undo), and the card carries that line's change id (`out_change`), so a
 line whose change never reached `cards.json` is not listed. The words that already met the rule when it came left once, on
@@ -414,6 +497,12 @@ untouched, so a wrong tie costs nothing and Review's own answer decides by today
 when it had left as known for good (`returned.was` "retired"); a word back from a phrase card it was practised in
 (`was` "folded") waits the three weeks like any other. The card's face says why it is back, and adds "Your answer here
 decides whether it leaves again" only when an answer now could (`retire_on`).
+A mistake card has its own rule: right three times in a row, its stability a week or more, it leaves Review (`retired`,
+a line in `editor.jsonl` with Undo). Made again (`_mistake_again`: in a text, a debrief, the Playground or a cheat
+sheet's practice), it comes back as a word does, due now with its memory and its right answers in a row kept, so a right
+answer back takes it out again; one merged into another card brings that card back; one the card editor dropped stays
+dropped (no real mistake, it judged); one in Review is left as it is. Its face says "you made it again in your writing".
+A conversation's error dropped as misheard sends the card it brought back out again as it was, while not answered since.
 A card that left Review while a page held it is refused when graded (409, `gone`). Undo of a word's change that has
 reversed itself already is refused, and the list says *back in your reviews*, or *left Review again since* when a later
 change took it out once more (that change has the Undo).
@@ -444,7 +533,7 @@ folds are decided by the code alone. In order:
    nor a word back and not answered since).
 3. *Merge*, with no call to Claude: mistake cards in review, or phrase cards in review (a phrase is never merged with a
    mistake, which retires after three right answers and would take the phrase out with it), settled (no learning step,
-   no lapse not yet held three weeks again), that are one exercise by their German (`upkeep.same_exercise`: one German
+   no lapse not yet stable three weeks again), that are one exercise by their German (`upkeep.same_exercise`: one German
    sentence answers both, the same answer or a gap filled into the other's answer; two gap cards only with the same
    prompt, the gap in the same place, a space or a full stop more aside; cards of two tasks never, since they ask
    different things of one sentence: "Ich ___ der Frau." the verb, "Ich danke die Frau." the dative, and putting
@@ -464,7 +553,7 @@ folds are decided by the code alone. In order:
    gives it (not due today, no "back in Review"; counted in the day's `unfolded`). The merge's line keeps each such
    word as it was (`folds`), so the merge's Undo folds it back into the card it was in, while it is still as the merge
    left it.
-4. *Fold*: a verb, adjective or adverb held three weeks, never forgotten and not kept, whose own next review is within
+4. *Fold*: a verb, adjective or adverb known (stable three weeks), never forgotten and not kept, whose own next review is within
    30 days (`FOLD_DUE_DAYS`: a fold of a word not due for months saves nothing) and that is not a Test-out word nobody
    has answered since (`_seed_only`), is practised inside a phrase card
    (`suspended`, `folded_into`, `folded`; its memory frozen) when that card is a *say it in German* in review with no
@@ -498,11 +587,11 @@ an answer from Claude the code can't use is the day's error, like a failed call.
 with the card as it was: *Changed in the background* on *Your cards* lists it with Undo, under a line saying what the
 last day's tidy-up did (or that Claude failed, and it tries again tomorrow). A run that changed something writes an `upkeep` log line (Tandem's teacher reads it as the
 app's work), and `look_up review` tells the teacher the last day's changes. Review's tile *Words in review* leaves out
-the words known for good and those practised inside a phrase card; the line under the tiles names both counts, with
+the words known for good and those practised inside a phrase card (and those set aside or suspended); the line under the tiles names both counts, with
 the link to *Your cards*.
 
 **Words asked in sentences.** Cards grow with the learner's level (`sentences.py`, setting *Old words asked in
-sentences*, `evolve_cards`, on by default). A word card held three weeks (`MATURE_DAYS`, the app's "known"), a noun,
+sentences*, `evolve_cards`, on by default). A word card known (stable three weeks, `MATURE_DAYS`), a noun,
 verb, adjective or adverb in review, whose level is behind the learner's (`gate_level`), is asked in turn inside a German
 sentence of a later level: the English large (`sentences.prompt_en`: its notes in brackets kept, such as "to live
 (reside)" or "to go (on foot)", which tell it from another word with the same English, unless a note names the word's
@@ -577,35 +666,66 @@ Tasks come from the units, plus free writing and exam tasks (B1: e-mails; B2: fo
 discussion contribution plus a (semi-)formal e-mail). The
 feedback (structured, from Claude) gives:
 - Your text with each error marked, the correction and a one-line why.
-- Scores on the Goethe criteria: task, coherence, vocabulary, structures. Each is scored A/B/C/D/E and mapped to
-  points.
+- Scores on the Goethe criteria: task, coherence, vocabulary, structures. Each is scored 0 to 4 (4: fully meets the
+  task's level; `WRITE_SCHEMA`), shown as four dots; a Prüfung's or a practice test's Schreiben scores their sum over 16.
 - An estimated level.
 - A model version at one level above yours.
-- *Rewrite it*: you fix it yourself and get rechecked.
+- *Rewrite it*: you fix it yourself and get rechecked. A rewrite (`rewrite_of`) is feedback: it is no evidence of your
+  writing level (the corrections and the model answer were to hand), nor for the Learner Mind, it doesn't score or
+  replace Test out's text part (the page says so), and only corrections the text it rewrites didn't have (other wrong
+  words) count as mistakes and become cards. A unit's task still counts for its unit. A Prüfung's task keeps its draft
+  and its last marked text apart from the same task practised on the Write page, so its first marking is its own.
 
-Errors become mistake cards.
+Errors become mistake cards, one for each wrong span and its correction (`mistake_id`: a span is short, "der", so the
+same span put right another way is another mistake and another card; the first keeps the id of the span alone), from
+the first twelve errors of a text (`MISTAKE_CARDS`). The feedback says what became of them (the record's `cards`): how
+many became cards, came back into Review, already had a card, wait for a later level, were dropped by the card editor
+before, are a capital letter only, are punctuation only, or came past the twelve; with the setting *Only in the
+debrief*, that none did. A correction of capitals only makes no card on purpose: Review never marks capitals wrong (they
+pass with a warning), so the card could never be failed; it still counts as a mistake of the kind *capitalisation*. Nor
+does a correction of punctuation only, or of punctuation and capitals (`_review_key`), which Review doesn't mark wrong
+either. The same error twice in one text is one card, and told once.
 
 ## 7. Input: Hören & Lesen
 
 - **Graded readers on demand:** Claude writes a short story or article at your level (only words you know plus about
-  5% new), on a topic you choose. It has a glossary and audio, line by line, and three comprehension questions. Click
-  any word to add it to your cards with its example sentence.
-- **Listening practice:** a generated dialogue is read out without the text (the text is revealed afterwards), with
-  questions in the Goethe Hören format.
+  5% new: the words you know are the word cards you have met, those that left Review as known for good or inside a
+  phrase included, not one set aside or suspended; the generated practice and dialogues are given the same), on a
+  topic you choose. It has a glossary and audio, line by line, and four or five multiple-choice comprehension
+  questions. Click any word to add it to your cards with its example sentence. Every text stays listed
+  (the newest 20, the rest on Show all), and the writer is told the titles and topics of the last 30, so a topic
+  chosen again gets a new text. Before you get it, a second reader (the background model) checks the German, the
+  questions against the text and their keys, and the glossary, and its corrections are applied. A question or glossary
+  entry it found wrong and whose correction can't be used is dropped; a line it corrected unusably leaves the text
+  unchecked. A text it couldn't check is kept, says so in a small line, and its glossary isn't offered to Review all
+  at once.
+- **Listening practice:** a generated dialogue is read out without the text, in a voice for each speaker (Azure's
+  German voices; on the Mac's, those it has, at different pitches when they must share), and the text is revealed
+  afterwards, with the same four or five multiple-choice questions and as many plays as you like (practice, not the
+  exam's format: the Playground's listening card and the Prüfung's Hören limit the plays). Show text shows it sooner,
+  and the page says the answers then count as reading: only a text heard and kept hidden to its last answer is Hören
+  evidence (one never played and never shown is none). That it was shown is kept with the text (`peeked`, `POST
+  reader/<id>/peek`), so a reload doesn't make it unseen. Each question counts once: one disputed with *I think mine is
+  right too* and judged again takes its own result's place.
 - **The outside path:** a curated list per level (DW *Nicos Weg* A1-B1, Easy German, *Slow German*, *Deutsch – warum
-  nicht?*, *Langsam gesprochene Nachrichten*, *Tagesschau in 100 Sekunden*, ARD Mediathek…), each with **Log time**.
+  nicht?*, *Langsam gesprochene Nachrichten*, *Tagesschau in 100 Sekunden*, ARD Mediathek…), each with **Log time**:
+  at most 4 hours an entry, the same item a second time in a day only when you say to add more, and the latest entries
+  listed under it with Undo.
 - Logged minutes count toward the hour target and the projected date.
 
 ## 8. Progress and the road to C1
 
 - **Path map:** A1 → C1 with every unit's state (not started, in progress, mastered) and the level tests.
 - **Skills:** Hören, Lesen, Schreiben and Sprechen, plus Wortschatz (words known: word cards whose stability has
-  reached 3 weeks, those that left Review as known for good (§5) included, not every card reviewed once, against the level's ~650/1,300/2,400/4,000/8,000) and Grammatik
+  reached 3 weeks, those that left Review as known for good (§5) included, not one set aside or suspended, not every card reviewed once, against the level's ~650/1,300/2,400/4,000/8,000) and Grammatik
   (mastered points). Each is estimated from the evidence (checks, debriefs, writing scores), with the latest evidence
   linked.
 - **Hours:** study and input time per week, the total against the target, and the **projected dates** for the next
-  level's hours, B2 and C1 at your pace: the last 4 weeks, or the days since you started when that's sooner (a week's
-  work divided by 28 days would read as a quarter of your pace).
+  level's hours, B2 and C1 at your pace: over completed days (today's first minutes are not a day's pace), the last 4
+  weeks, or the days since you started when that's sooner (a week's work divided by 28 days would read as a quarter of
+  your pace). No date until three completed days have study time. A learner placed or tested past a level with fewer
+  hours logged than it takes starts the road at that level's end (placed at B1, at A2's ~350 h), not at zero; Find my
+  level's yes (`placed`) keeps it there if they go back to an earlier unit.
 - **Mistake patterns ("What trips you up"):** your mistakes are the syllabus, so every mistake is filed under a
   **point**: one of the course's grammar points (their ids in `language/content/units/<id>.json`) or one of a few kinds of mistake that
   aren't grammar (spelling, capital letters, punctuation, words and phrases, pronunciation, register and politeness,
@@ -616,7 +736,8 @@ Errors become mistake cards.
     (`topic`), "" for a grammar point that isn't listed. The server keeps it only when it is one of the ids it
     offered, not *other*, and not a grammar point when the label is surely about one it wasn't offered; otherwise the
     label decides. Exercises that know their point file under it themselves (a unit's grammar exercise, a rule's fresh
-    exercises, an explainer card's), and a mistake card keeps its point. `state.json` counts them per label as before,
+    exercises, an explainer card's, the Grammar refresh's, and each item of a Check or a mixed review, right answers too, so a point's "lately"
+    can mend there), and a mistake card keeps its point. `state.json` counts them per label as before,
     plus, on what is recorded from now on, `pts` (point → wrong answers), `pts_hits` (point → when) and the point on
     each try.
   - *Reading:* nothing is rewritten. One resolver (`_mistake_groups`) files each record's wrong answers under its
@@ -669,9 +790,24 @@ it remembers from earlier sessions.
 - **Memories.** When a session ends, the Learner Mind's background maintainer (`language/app/mind.py`) learns from it, with the
   teacher's proposals on the wrap-up card: only what helps teach German (recurring errors, strengths, what works and
   doesn't, how they want to be taught, language goals), never personal facts. Nothing waits for the learner; they may
-  edit, pin or forget anything in Memories. Every new session's teacher gets it.
+  edit, pin or forget anything in Memories. Every new session's teacher gets it. A gap the app's records show fixed
+  retires by itself as resolved (unless pinned): 5 or more right and none wrong in 14 days, or, for one no longer met,
+  no evidence for it and no mistake on its topic in 90 days (`GAP_QUIET`), none wrong in 14 and the records (right
+  answers, mistake cards mastered) more against it than for it, two right answers or a mastered card at least (one
+  right answer may be a guess). Its daily tidy-up (lint) asks Claude only about what it hasn't judged before as it
+  stands, so a finding it left alone is not a call every day.
+- **What a card books.** A graded card is evidence for its skill at its level: well done shows that level, a weak
+  result a bit below it, an easy card done well (three quarters right, its raw score) nothing. Otherwise only the part
+  of its score above what guessing gives counts (`playground.py _chance`: an item picked from two options is half right
+  by chance, so half right shows nothing; a typed item can't be guessed); an assessed card's band counts as it is. The topics a card books as missed (or got
+  right) are its items' own (a gap's, an exercise's, an error's; a grammar batch's or gap text's item without one
+  takes the card's first focus tag), never a hearing card's: a listening question, a dictation sentence or a pair of
+  words heard wrong is hearing, not a grammar weakness (a sentence written wrong still becomes a review card).
 - **Drills.** Any card can be saved (bookmark in its corner) and done again from Drills, filtered by skill and level;
-  each attempt is kept and counts as evidence.
+  each attempt is kept, but only a card's first try is evidence of their level (a skill estimate, the topics missed
+  or got right): one done again may be remembered. A card saved while still open has its session's result as its
+  first attempt once it's done there (or, tried from Saved first, that try is its first); one saved open before that
+  rule has no such attempt, but its session card is done, so its first try from Saved is a repeat too.
 
 ## 9c. Tandem
 
@@ -679,7 +815,8 @@ The sidebar's **Tandem** (`#/de/tandem`): one endless conversation (thread `ag:<
 `language/app/agentic.py`) with a teacher who leads the learner through the course. The chat is the page, and whatever
 the teacher opens (the router's page area) shows beside it, in the right part of the main area
 (`static/js/teacher-mode.js`). The teacher acts only through tools (open a page, give, change or repeat a card of its
-own, mark sections done, change its plan, remember something in the Learner Mind, search its cards), served by an MCP
+own, mark sections done, change its plan, remember something in the Learner Mind (what it adds or takes out at
+the learner's word shows on Memories with Undo: it retires a memory, never deletes one), search its cards), served by an MCP
 shim (`language/app/tandem_tools.py`) that calls back into the app with a per-start secret; each call is applied at
 once on the server and answered in the same turn. Its own cards live in a hidden Playground session per day
 (`ag-YYYYMMDD`), indexed in `agentic/cards.md`. It hears "[App]" reports of what the learner finished; closing a page
@@ -707,13 +844,13 @@ The app's earlier name, Language Hub, lives on in the same way: the data formats
 | Piece | Where |
 | --- | --- |
 | Curriculum (tracked) | `language/content/syllabus.json`, `language/content/units/<id>.json`, `language/content/resources.json`, `language/content/podcast.json` (the Coffee Break German lessons, each with the units it goes with; ticked off on Listen & read and in a unit's Real German, the ticks in the learner's `state.json` under `podcast`; `language/tools/check_podcast.py`), `language/content/mistakes.json` (the kinds of mistake beside the grammar points, §8), `language/content/sheets/` (the cheat sheets: `<level>.json` and `topics/<id>.json`, `language/tools/check_sheets.py`) |
-| Your progress (git-ignored) | `language/content/progress/`: `state.json` (units, settings, time log), `cards.json` (FSRS), `reviews.jsonl` (Review's answers), `editor.jsonl` (every change made to a card without the learner, with the card as it was: the card editor, a card retired, the daily tidy-up; *Changed in the background* and its Undo), `sessions/` (voice transcripts and debriefs), `speak-drills.json` (the Speak step's drills done, per unit), `writing/`, `generated/` (Claude's practice, and `sentences.json`: the sentences Claude wrote for words asked in sentences, and the ones turned off), `sheet-practice/` (each cheat-sheet block's exercises and answers, `<level or topic sheet id>-<block>.json`), `tests/` (attempts at the practice tests), `log.jsonl` |
+| Your progress (git-ignored) | `language/content/progress/`: `state.json` (units, settings, time log, `logged`: the time logged by hand on Listen & read, the newest 100, each with its Undo), `cards.json` (FSRS), `reviews.jsonl` (Review's answers), `editor.jsonl` (every change made to a card without the learner, with the card as it was: the card editor, a card retired, the daily tidy-up; *Changed in the background* and its Undo), `sessions/` (voice transcripts and debriefs), `speak-drills.json` (the Speak step's drills done, per unit), `writing/`, `generated/` (Claude's practice, and `sentences.json`: the sentences Claude wrote for words asked in sentences, and the ones turned off), `sheet-practice/` (each cheat-sheet block's exercises and answers, `<level or topic sheet id>-<block>.json`), `tests/` (attempts at the practice tests), `log.jsonl`, `backups/<day>/` (before the day's first save, a copy of the small files, `BACKUP_FILES`; the 14 newest days kept). *Settings → Export my progress* downloads the folder as one zip (`progress/export`, without `backups/`, nor, in the legacy layout where the first learner's folder is the base, `profiles/` and `profiles.json`, the other learners'; only in the app's own window, as Tandem's routes, AGENTIC.md §4). A file that doesn't parse is never replaced by an empty one unseen: `state.json`, `cards.json` and the like are read strictly (the request fails and says which file), and a small file read before it is saved again (`clock.json`, `explainers.json`, `generated/`'s practice) is first moved aside as `<name>.corrupt-<time>`. A save is a temporary file renamed over the old one; one that fails (a full disk) removes its temporary file |
 | Practice tests (outside the repository) | `$ESZETT_TESTS` or `~/.config/eszett/tests/<id>.json`, shared by the profiles (§3b); the format `language/docs/TESTS.md`, its check `language/app/testpacks.py`, the inventory and marking `language/app/testbank.py` (`/api/de/tests…`) |
 | API | `language/app/deutsch.py` under `/api/de/…` |
 | FSRS scheduler | `language/app/srs.py` |
 | One-shot Claude (structured JSON via `--json-schema`) | `language/app/claude_json.py`: grading, feedback, generated practice and texts, debriefs |
 | Voice | `language/app/voice.py` (session Claude processes, the STT worker), `language/app/stt_worker.py` (runs in `language/.voice/`) |
-| Pages | `language/static/js/*.js`: today, path, unit, review, vocab, grammar, explainers, speak, write, input, playground, drills, progress, mind, settings, exam (the course's sets), tests (practice tests) |
+| Pages | `language/static/js/*.js`: today, path, unit, review, vocab, grammar, explainers, speak, write, input, playground, drills, progress, mind, settings, exam (the course's sets), tests (practice tests), mix (a mixed review), refresh (the Grammar refresh) |
 | Styles | `language/static/deutsch.css` (the colour tokens of `static/theme.css` and the components of `static/app.css`, `static/learn.css`) |
 
 Unit file schema (abridged):
@@ -743,11 +880,25 @@ Unit file schema (abridged):
 | --- | --- | --- |
 | Reviews | 10-15 | FSRS due (up to the daily cap) + new cards within the day's budget (§5) |
 | Unit step | 15-20 | the next step of the current unit |
-| Speaking | 10-15 | the unit mission, or a free conversation / role-play |
+| Grammar refresh | 1-4 | up to six questions on earlier grammar, while points are due and today's set isn't done (§3) |
+| Speaking | 10-15 | a conversation with Claude, from the end of the first unit, until 10 minutes are spoken that day |
 | Input | 15 | a graded reader, listening, or the outside path (logged) |
 | Writing | 15, 2-3×/week | the unit task or a free one |
 
-Shorter budgets drop blocks in reverse order but always keep reviews and speaking.
+Shorter budgets drop blocks in reverse order but always keep reviews, the course's next step (the unit step, or the
+level's Prüfung once its units are clear: with many cards due, reviews alone would fill a 20-minute day) and speaking.
+A Prüfung or exam block of another level than the current unit's (an earlier level's part not passed while the learner
+is on the next, an exam above where they are) isn't that step: the unit step is, its room kept first, and the other
+level's block comes only when it fits beside it.
+Speaking joins the plan once the learner is past the first unit (a later unit is current, by its steps or placed
+there): before that, speech recognition still needs its download and they have little to say, and the unit's own Speak
+step has them saying its lines aloud.
+
+The learner's exam (Settings: exam, level, date, the parts to focus on) changes the plan in its last 6 weeks
+(`EXAM_WEEKS`): a block of one of its parts comes first, on the level's Prüfung page (a focus part first, the one with
+the lowest score), and is the step a short budget keeps while the current unit is on the exam's level. Under the countdown Today says in one line whether the hours
+forecast (§8) reaches the exam's level before the date or after it; once the date has passed the countdown says how many
+days ago, and the plan is as before. Tandem's planner is told the same (`PLAN_SYSTEM`).
 
 ## 12. Build order
 

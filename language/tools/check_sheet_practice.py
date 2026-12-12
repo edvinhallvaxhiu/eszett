@@ -4,14 +4,16 @@ never passes 100 (a request near the cap is trimmed to the room left, one at the
 its question's history (a judged answer replaces its result instead of adding one); Reset starts a new run and keeps the
 questions and their history; deleting questions deletes their history and their answers in the run; a wrong answer
 becomes one pending mistake card (labelled "sheet <level> <block>", the same mistake twice is one card) that a "that's
-right too" from Claude takes back (even once the card editor has it, until it's been reviewed); each profile keeps its own
+right too" from Claude takes back (even once the card editor has it, until it's been reviewed), with the slip it counted; each profile keeps its own
 file; the routes answer as the page uses them. And the job's failures: a Claude call that fails or answers nonsense on an
 empty bank is an error the page shows (the next try starts a new job); one that fails after a partial reply keeps what it
 had; a reply a little short isn't asked again. Repeats are told by what an exercise tests, not by an instruction many
 share; a copy of the block's own example with a word swapped is dropped. A question's counts go on past what its history
 keeps, and each answer counts once for the grammar point. A topic sheet's block with no grammar point (phrases) is
 practised from its own text (no point asked for or kept), in <sheet id>-<block>.json, a wrong answer a card and a
-mistake on the block's title; a topic block with points practises them like a level's block.
+mistake on the block's title; a topic block with points practises them like a level's block. The Questions and History
+lists never show an order question's key before it has been tried. What Claude writes (here, and a rule's More practice and
+its page's 20) is read once more against its keys before it's kept: corrected, dropped, or marked unchecked when that fails.
 
 Run: python3 language/tools/check_sheet_practice.py
 """
@@ -53,11 +55,23 @@ meanwhile = []  # what happens while "Claude" writes (a test's hook)
 script = []  # replies for the next calls, in order: a function (n, refs) -> reply, or an exception to raise
 gate = threading.Event()
 gate.set()  # (cleared: "Claude" takes until it's set again)
+verdicts = []  # replies for the next reads of what was written (DeutschAPI._checked_exercises): a function (shown) -> reply, or an exception
+shown = []  # what each read was shown
 
 
 def fake_ask(prompt, schema, system, **kw):
     """Claude, stubbed: as many gap exercises as asked for, numbered on from the last call, plus one repeat of an
-    earlier one and one that doesn't validate (both must be dropped). Or what the script says."""
+    earlier one and one that doesn't validate (both must be dropped). Or what the script says. Reading them once more
+    before they're saved: every one ok, or what `verdicts` says."""
+    if schema is deutsch.VERIFY_SCHEMA:
+        xs = json.loads(prompt[prompt.index("(JSON):\n") + 8:prompt.rindex("\n\nGive your verdict")])
+        shown.append(xs)
+        if verdicts:
+            step = verdicts.pop(0)
+            if isinstance(step, Exception):
+                raise step
+            return step(xs)
+        return {"items": [{"i": x["i"], "verdict": "ok"} for x in xs]}
     calls.append({"prompt": prompt, "schema": schema, "system": system})
     gate.wait(10)
     n = int(re.search(r"Write (\d+) new exercises", prompt).group(1))
@@ -300,8 +314,11 @@ def main():
         cards[ids[0]].update(curated=True, state="active")
         cards[ids[1]].update(curated=True, state="active", reps=1)
         de.save_cards(cards)
+        n3 = total(de.state())
         for q, wrong in zip(gq2, ("laufen", "rennen")):
             de.post(f"sheets/{L}/{B2}/practice/answer", {"q": q["id"], "ok": True, "answer": wrong, "judged": True, "run": run2})
+        check("'right too' takes back the slip each wrong answer counted (the key was too narrow, not the learner wrong)", total(de.state()) == n3 - 2
+              and not any(x.get("counted") for q in p.load("A1", B2)["questions"] if q["id"] in {y["id"] for y in gq2} for x in q["history"]), f"{n3} {total(de.state())}")
         check("'right too' takes back a card the editor already curated", ids[0] not in de.cards())
         check("…but not one they've reviewed", ids[1] in de.cards())
         # wrong choice answers whose prompt has no gap: a card each, with the question in it
@@ -398,6 +415,53 @@ def main():
               (de.state()["mistakes"].get(title) or {}).get("n", 0) == n1 + 1, str(de.state()["mistakes"].get(title))[:200])
         check("a job from before topic sheets (its 'level') still finds its sheet", p.write({"level": "A1", "block": B2, "n": 1})["added"] == 1)
 
+        # -- what Claude wrote is read once more against its key before it's kept (DeutschAPI._checked_exercises)
+        b3 = next(x for x in sheet["blocks"] if x["id"] not in (bid, B2, "negation") and p.points(x))
+        B3, ref3 = b3["id"], p.points(b3)[0][0]
+        pick = lambda opts, k: {"type": "choice", "prompt": f"Welcher Satz? {opts[0]}", "options": opts, "answer": k, "explain": "alt", "point": ref3}
+        script.append(lambda n, refs: {"exercises": [
+            {"type": "gap", "prompt": "Prüf 1: Ich ___ hier.", "answers": ["bin"], "point": ref3},
+            {"type": "gap", "prompt": "Prüf 2: Du ___ hier.", "answers": ["ist"], "point": ref3},
+            pick(["Er kommt.", "Er kommen."], 1), pick(["Sie geht.", "Sie gehst."], 0),
+            {"type": "gap", "prompt": "Prüf 3: Wir ___ hier.", "answers": ["sind"], "point": ref3},
+            {"type": "order", "words": ["Ich", "gehe", "nach", "Hause"], "answers": ["Ich gehe ins Kino."], "point": ref3}]})
+        verdicts.append(lambda xs: {"items": [{"i": 0, "verdict": "ok"}, {"i": 1, "verdict": "fix", "answers": ["bist"]},
+                                              {"i": 2, "verdict": "fix", "answer": 0, "explain": "Er kommt: 3rd person -t."},
+                                              {"i": 3, "verdict": "drop", "why": "two right"}, {"i": 4, "verdict": "fix", "answers": []}]})
+        out = p.write({"level": "A1", "block": B3, "n": 6})
+        qs = {q["ex"]["prompt"]: q["ex"] for q in p.load("A1", B3)["questions"]}
+        check("written exercises are read against their keys: one kept, a gap's key and a choice's answer (with its explanation) corrected",
+              out["added"] == 3 and qs["Prüf 1: Ich ___ hier."]["answers"] == ["bin"] and qs["Prüf 2: Du ___ hier."]["answers"] == ["bist"]
+              and qs["Welcher Satz? Er kommt."]["answer"] == 0 and qs["Welcher Satz? Er kommt."]["explain"] == "Er kommt: 3rd person -t."
+              and not any(q.get("unchecked") for q in qs.values()), str(out))
+        check("…a choice with two right options dropped, a correction that isn't well formed too, and an order item whose answer "
+              "doesn't use its words never shown", "Welcher Satz? Sie geht." not in qs and "Prüf 3: Wir ___ hier." not in qs
+              and len(shown[-1]) == 5 and not any(x["type"] == "order" for x in shown[-1]), str(shown[-1])[:300])
+        script.append(lambda n, refs: {"exercises": [{"type": "gap", "prompt": "Prüf 4: Ihr ___ hier.", "answers": ["seid"], "point": ref3}]})
+        verdicts.append(RuntimeError("Claude took too long to answer. Try again."))
+        out = p.write({"level": "A1", "block": B3, "n": 1})
+        q4 = next(q for q in p.load("A1", B3)["questions"] if q["ex"]["prompt"].startswith("Prüf 4"))
+        check("…a read that fails keeps them, each marked unchecked (the page says so)", out["added"] == 1 and q4["ex"].get("unchecked") is True, str(q4))
+        verdicts.append(lambda xs: {"items": []})
+        uid0 = de.order[0]
+        g0 = de.unit(uid0)["grammar"][0]
+        script.append(lambda n, refs: {"exercises": [{"type": "gap", "prompt": "Mehr 1: Ich ___ Anna.", "answers": ["heiße"]}]})
+        r = de._do_practice({"unit": uid0, "grammar": g0["id"]})
+        check("a rule's More practice is read the same way (one it said nothing of: unchecked)", r["added"] == 1 and r["exercises"][-1].get("unchecked") is True, str(r)[:300])
+        verdicts.append(lambda xs: {"items": [{"i": x["i"], "verdict": "drop" if x["i"] == 0 else "ok"} for x in xs]})
+        r = de._do_fresh({"unit": uid0, "grammar": g0["id"]})
+        check("…and its page's 20 (a dropped one left out)", len(shown[-1]) == deutsch.FRESH_SET and len(r["exercises"]) == deutsch.FRESH_SET - 1
+              and not any(e.get("unchecked") for e in r["exercises"]), str(len(r["exercises"])))
+        verdicts.append(lambda xs: {"items": [{"i": 0, "verdict": "fix", "answer": 1}, {"i": 1, "verdict": "fix", "answers": ["bin", "war"]},
+                                              {"i": 2, "verdict": "fix", "answers": ["bist"]}, {"i": 3, "verdict": "fix", "answer": True}]})
+        got = de._checked_exercises([pick(["Er kommen.", "Er kommt."], 0), {"type": "gap", "prompt": "Ich ___ hier.", "answers": ["bin"], "explain": "sein: ich bin"},
+                                     {"type": "gap", "prompt": "Du ___ hier.", "answers": ["ist"], "explain": "sein: du ist"}, pick(["Ja.", "Nein."], 0)], "A1")
+        check("…a corrected key's old note goes with it (a choice's answer, a gap's first answer), one only added to keeps it; a malformed index is dropped",
+              len(got) == 3 and got[0]["answer"] == 1 and "explain" not in got[0] and got[1]["explain"] == "sein: ich bin" and "explain" not in got[2], str(got))
+        cj = (ROOT / "static" / "js" / "common.js").read_text(encoding="utf-8")
+        check("a choice can be disputed like any other (common.js: the button under any wrong answer, the key's option and the options sent)",
+              "${!ok && !judged ? `<button" in cj and "answers: choice ? [right] : ex.answers" in cj and 'ex.unchecked ? "key not double-checked"' in cj)
+
         # -- each profile its own
         other = deutsch.DeutschAPI(ROOT / "content", Hub(), None, prog=Path(tmp) / "other", stt=None)
         check("another profile has its own (empty) bank", other.sheet_practice.payload(L, bid)["questions"] == [])
@@ -405,8 +469,30 @@ def main():
               and de._route_name(f"#/de/grammar/sheets/{L}/nope/practice") is None)
         raw = json.loads((Path(tmp) / "me" / "sheet-practice" / f"{L}-{bid}.json").read_text())
         check("the file keeps questions, run, runs, dropped", {"questions", "run", "runs", "dropped"} <= set(raw))
+    check_asked()
     print(f"\n{failed} problem{'s' if failed != 1 else ''}")
     return 1 if failed else 0
+
+
+def check_asked():
+    """The Questions and History lists say what a question asks (sheet-practice.js asked, run in node): an order question,
+    which has no prompt, its words, not its key, until it has been tried."""
+    import shutil
+    import subprocess
+    if not shutil.which("node"):
+        return print("skip  sheet-practice.js's asked needs node")
+    js = (ROOT / "static" / "js" / "sheet-practice.js").read_text(encoding="utf-8")
+    line = next((x for x in js.splitlines() if x.startswith("const asked = ")), "")
+    code = js[js.index(line):js.index(";\n", js.index(line)) + 2] if line else ""
+    order = {"type": "order", "words": ["Kino", "gehe", "ins", "Ich", "."], "answers": ["Ich gehe ins Kino."]}
+    test = code + "\nconsole.log(JSON.stringify([asked(%s), asked(%s), asked(%s)]));" % (
+        json.dumps({"ex": order, "tries": 0}), json.dumps({"ex": order, "tries": 1}), json.dumps({"ex": {"type": "gap", "prompt": "Ich ___ müde.", "answers": ["bin"]}, "tries": 0}))
+    try:
+        got = json.loads(subprocess.run(["node", "-e", test], capture_output=True, text=True, timeout=30).stdout)
+    except Exception as e:
+        got = repr(e)
+    check("an order question not tried yet is listed by its words, never its key; once tried, the sentence; a gap by its prompt",
+          got == [". / gehe / Ich / ins / Kino", "Ich gehe ins Kino.", "Ich ___ müde."], str(got))
 
 
 def _raises(fn, kind):

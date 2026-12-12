@@ -162,15 +162,27 @@ export async function ask(text, opts = {}) {
 const queued = [];
 // (a Tandem report: the app's message that says how far it reported, or what the learner's Submit covered)
 const isReport = (q) => q.origin === "app" && typeof q.text === "string" && (Number.isFinite(q.extra?.reported_upto) || Array.isArray(q.extra?.handed_in));
+// (a where line's unit, "- A1 unit 3 (a1-03)", or its "- Prüfung A1": what a later line about the same thing replaces)
+const whereKey = (l) => (l.match(/^- (Prüfung [^:]+|[^(:]*\([^)]*\))/) || [, l])[1];
+/** Two queued reports as one text: the earlier's lines, then the later's, then "Where it stands now:" with the earlier's
+    where lines the later doesn't repeat, then the later's. */
+function mergeReports(a, b) {
+  const split = (t) => { const i = t.indexOf("\nWhere it stands now:\n"); return i < 0 ? [t, []] : [t.slice(0, i), t.slice(i + 22).split("\n").filter(Boolean)]; };
+  const [ha, wa] = split(a), [hb, wb] = split(b.replace(/^\[App\]\s*/, "")), later = new Set(wb.map(whereKey));
+  const where = [...wa.filter((l) => !later.has(whereKey(l))), ...wb];
+  return ha + "\n" + hb + (where.length ? "\nWhere it stands now:\n" + where.join("\n") : "");
+}
 export function tell(text, key = shown, origin = "canvas", extra = null) {
   if (chat.busy) {
     // Two reports (or submissions) waiting for the same answer go as one: sent apart, the first would carry only its own
     // cursor, so the second's work would also go with it as since_last_time and be told twice. The earlier one's
-    // "where it stands" is left to the later one's, which is newer; their receipts stack in one group.
+    // "where it stands" lines stay, but a unit (or Prüfung) the later one names again goes by its newer line: the later
+    // report lists only what moved since the earlier (agentic.py report, _told), so dropping the rest would tell it
+    // nowhere. Their receipts stack in one group.
     return new Promise((done) => {
       const q = { text, key, origin, extra, done: [done] }, prev = isReport(q) && queued.findLast((x) => x.key === key && isReport(x));
       if (prev) {
-        prev.text = prev.text.replace(/\nWhere it stands now:[\s\S]*$/, "") + "\n" + text.replace(/^\[App\]\s*/, "");
+        prev.text = mergeReports(prev.text, text);
         const upto = [prev.extra.reported_upto, extra.reported_upto].filter(Number.isFinite);
         const handed = [...(prev.extra.handed_in || []), ...(extra.handed_in || [])];
         prev.extra = { ...prev.extra, ...extra, receipts: [...(prev.extra.receipts || []), ...(extra.receipts || [])],
@@ -305,7 +317,9 @@ async function send(text, origin = null, extra = null) {
   sentExtra = extra ? { text, extra } : null;
   try {
     askedIn = shown;
-    await api("/api/assistant/send", { text, page: payload, model: $("#model").value, thread: shown, session: chat.session, epoch: thread(shown).epoch ?? null, origin });
+    sending++;
+    await api("/api/assistant/send", { text, page: payload, model: $("#model").value, thread: shown, session: chat.session, epoch: thread(shown).epoch ?? null, origin })
+      .finally(() => sending--);
     if (chat.roleplay?.start) { chat.roleplay.start = false; persist(); }
     return true;
   } catch (e) {
@@ -320,6 +334,37 @@ async function send(text, origin = null, extra = null) {
   }
 }
 let sentExtra = null; // {text, extra}: what the message this window sent last carried (send)
+let sending = 0; // messages on their way (send): until the server has taken one, its status can't show it as answering
+
+/** The event stream came back after it dropped (events.js: a server restarted, the network): the events it missed are
+    never sent again, and a server started again never ends a reply its old process was giving (its watch, IDLE_LIMIT,
+    went with it). So, as initAssistant does at load, /api/status says where things stand: a reply this window still
+    waits for that the server no longer runs is over ("Interrupted"; Tandem's is filled in from the log, recoverReplies,
+    and the queue goes on); one still running is taken up again, its end bringing its whole text (settleResumed). */
+export async function resyncAssistant() {
+  if (!chat.busy || planHold || sending) return;
+  const status = await api("/api/status").catch(() => null);
+  if (!status?.assistant || !chat.busy || planHold || sending) return;
+  const a = status.assistant, key = busyThread || shown, t = thread(key), cur = t.current;
+  if (a.busy && (a.thread || "main") === key) { if (cur && !cur.compact) cur.resumed = true; return; }
+  if (cur?.compact && !cur.compact.done) t.entries = t.entries.filter((e) => e !== cur);
+  else if (cur) {
+    cur.pending = false;
+    delete cur.live;
+    delete cur.summarising;
+    if (isAg(key) || !cur.parts.length) cur.meta = "Interrupted"; // (as thread() does for a reply a reload cut off)
+    dirtyEntries.add(cur);
+  }
+  clearPending(key);
+  chat.sentHere = false;
+  t.current = null;
+  setBusy(false);
+  if (a.busy) { busyThread = a.thread; setBusy(true); } // (another conversation's reply is coming: its end frees the box)
+  persist(key);
+  if (key === shown) renderChat();
+  if (isAg(key)) await recoverReplies(key);
+  sendQueued();
+}
 
 /* ================= Tandem: the day's first message waits for the day's plan =================
    Once a local day: POST ag/enter (writing to the teacher is use, so a week away doesn't stop the plan; it starts the
