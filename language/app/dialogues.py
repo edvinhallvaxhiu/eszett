@@ -11,7 +11,7 @@ from pathlib import Path
 
 FORMAT = "language-hub/dialogue@1"
 HELP = ("task", "guide", "model")  # the least help first: the task only, then an English guide, then the German model
-BEATS = (4, 12)  # a dialogue's beats: fewest, most (a unit's 5-9 in practice; one written for a 15-minute session, 12)
+BEATS = (4, 12)  # a dialogue's beats: fewest, most (a unit's 6-10 in practice; one written for a 15-minute session, 12)
 TEXT = ("partner", "task", "guide", "model")
 WORDS = {"task": 14, "guide": 30, "model": 24}
 
