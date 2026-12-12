@@ -2009,7 +2009,8 @@ def _run_autonomy(tmp, fake):
     check(not [f for f in g9.findings() if ex in f[1] or today in f[1] or f[0] == "stale"], "lint's findings leave out what it may not touch")
     g9.set_exam("Goethe", "B1", (dt.date.today() - dt.timedelta(days=11)).isoformat())  # (kept 14 days past its date)
     code, head9 = de9.get("mind/head", {})
-    check(all("(11 days ago)" in t and "left" not in t for t in (g9.brief("talk"), g9.brief("teacher"), head9["exam"], g9._index_md(g9.data())))
+    exam_line = lambda t: next((l for l in t.splitlines() if "Goethe B1 on " in l), "")  # (the Exam line alone: an item may say "left")
+    check(all("(11 days ago)" in exam_line(t) and "left" not in exam_line(t) for t in (g9.brief("talk"), g9.brief("teacher"), head9["exam"], g9._index_md(g9.data())))
           and M._days_left(1) == " (1 day left)" and M._days_left(0) == " (today)", "an exam past its date: \"N days ago\" in every brief, never a negative \"left\"")
 
     # Tentative items are shown, labelled, not hidden.
