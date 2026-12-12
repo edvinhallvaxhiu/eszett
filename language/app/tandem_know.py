@@ -1138,7 +1138,7 @@ def cat_review(ag, id=None, **_):
         # (the words that have a sentence to be asked in, not the ones that could: a word with none is asked alone)
         n = sum(1 for c in cards.values() if sentences.evolved(c, ctx) and sentences.pool(de, c, ctx))
         if n:
-            lines.append(f"Asked inside a sentence ({n}): words held 3+ weeks of a level behind theirs ({ctx['gate']}) take turns with "
+            lines.append(f"Asked inside a sentence ({n}): words known (3+ weeks) of a level behind theirs ({ctx['gate']}) take turns with "
                          "being asked alone, in sentences of a later level (their setting, on #/de/settings).")
     if up and (any(up.get(k) for k in ("retired", "unfolded", "merged", "folded", "sentences")) or up.get("error")):
         from upkeep import summary

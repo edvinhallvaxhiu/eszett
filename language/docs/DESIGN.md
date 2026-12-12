@@ -290,7 +290,7 @@ One queue for every kind of card:
 | Card | Front | You answer |
 | --- | --- | --- |
 | Word | English + hint (noun: with der, die or das; verb…) | the German, typed, a noun with its article (its plural is shown after the answer, never asked) |
-| Word in a sentence (a word held 3+ weeks, of a level behind yours, in turn) | the English, and a German sentence of a later level with a gap | the word in the form the sentence needs |
+| Word in a sentence (a word known, 3+ weeks, of a level behind yours, in turn) | the English, and a German sentence of a later level with a gap | the word in the form the sentence needs |
 | Phrase | an English situation ("ask for the bill") | the German phrase |
 | Mistake, or a phrase the card editor rewrote | say it in German, fill the gap, or correct this sentence | the German, checked against every accepted answer |
 

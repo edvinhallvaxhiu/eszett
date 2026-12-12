@@ -82,7 +82,13 @@ def main():
         check("…and the vocabulary band counts the same", sk["words_known"] == 70 and sk["words_in_review"] == 80, str(sk))
         young = {k: {**c, "s": 2} for k, c in cards.items()}
         sk = de.skill_bands(st, young)
-        check("…none held yet: no estimate, but the words in review are said", sk["wortschatz"] == 0 and sk["words_known"] == 0 and sk["words_in_review"] == 80, str(sk))
+        check("…none known yet: no estimate, but the words in review are said", sk["wortschatz"] == 0 and sk["words_known"] == 0 and sk["words_in_review"] == 80, str(sk))
+        # (one word, one meaning: "known" is 3 weeks, "held" is a unit's measure, deutsch.word_held; Today said "held 3+ weeks")
+        app = ROOT / "app"
+        texts = {n: (ROOT / "static" / "js" / n).read_text(encoding="utf-8") for n in ("today.js", "progress.js")}
+        texts.update({n: (app / n).read_text(encoding="utf-8") for n in ("playground.py", "tandem_know.py")})
+        check("Today, Progress and the teacher say known for 3+ weeks, never held",
+              "words known (3+ weeks)" in texts["today.js"] and not any("held 3+ weeks" in t for t in texts.values()), str([n for n, t in texts.items() if "held 3+ weeks" in t]))
         check("the limit: 50 of 80 today", len(r["cards"]) == 50 and r["stats"]["due"] == 50 and r["stats"]["waiting"] == 30, str(r["stats"]))
         check("closest to being forgotten first", {c["id"] for c in r["cards"][:10]} == {f"w:{i}" for i in range(10)})
         code, m = de.get("review", {"limit": "200", "more": "1"})
