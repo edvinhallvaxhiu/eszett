@@ -61,7 +61,8 @@ export async function render(view, id, q = "") {
   };
   $$("[data-kind]", view).forEach((b) => b.onclick = async () => {
     $$("[data-kind]", view).forEach((x) => (x.disabled = true));
-    $("#gen-status", view).innerHTML = `<span class="spark spin">${ICONS.spark}</span> Claude is writing it, using the words you know…`;
+    // (two calls: the text, then a second reader's check of its German, questions and words)
+    $("#gen-status", view).innerHTML = `<span class="spark spin">${ICONS.spark}</span> Claude is writing it with the words you know, then a second reader checks it: a minute or two…`;
     try {
       const r = await job("reader", { kind: b.dataset.kind, topic: $("#topic", view).value.trim() || topic, level: lvl });
       location.hash = "#/de/input/" + r.id;
@@ -160,13 +161,15 @@ async function reader(view, id) {
   const listen = r.kind === "listen";
   // (peeked: a listening text shown before its last answer, so its answers are reading's, not listening's; heard: played)
   let playing = false, showEn = false, revealed = !listen, peeked = false, heard = false;
-  const gloss = r.glossary || [];
+  // (checked: false, the second reader couldn't check it: said under the title, and its words aren't added all at once)
+  const gloss = r.glossary || [], unchecked = r.checked === false;
   // The text on the left; questions and words in a panel beside it that stays in view, so answering never means
   // scrolling back up to find the line (stacked on a narrow window).
   view.innerHTML = `<div class="page read-fixed"><div class="page-inner read-page">
     <a class="back top" href="#/de/input">${ICONS.arrowLeft}Listen &amp; read</a>
     <div class="page-head"><div><h1 class="de-text">${esc(r.title)}</h1>
-      <p class="sub" id="read-sub">${r.level} · ${listen ? PEEK[0] : "Read it, listen to it, click any word you don't know."}</p></div></div>
+      <p class="sub" id="read-sub">${r.level} · ${listen ? PEEK[0] : "Read it, listen to it, click any word you don't know."}</p>
+      ${unchecked ? `<p class="muted small">Not checked: the second reading failed, so a mistake may have stayed in. Add its words one by one, by clicking them.</p>` : ""}</div></div>
     <div class="read-layout fixed">
       <section class="reader fade-top">
         <div class="reader-bar"><button class="btn" type="button" id="play">${ICONS.play}Play</button>
@@ -179,7 +182,7 @@ async function reader(view, id) {
         <div class="side-pane fade-top" data-pane="qs"><div id="qs"></div><div id="qs-done"></div></div>
         ${gloss.length ? `<div class="side-pane fade-top" data-pane="words" hidden>
           <div class="gloss-list">${gloss.map((g) => `<div class="gloss-row">${sayBtn(g.de)}<span class="de-text">${esc(g.de)}</span><span class="muted">${esc(g.en)}</span></div>`).join("")}</div>
-          <button class="btn small" id="add-all">${ICONS.plus}Add all ${gloss.length} to my review cards</button></div>` : ""}
+          ${unchecked ? "" : `<button class="btn small" id="add-all">${ICONS.plus}Add all ${gloss.length} to my review cards</button>`}</div>` : ""}
       </aside>
     </div>
   </div></div>`;

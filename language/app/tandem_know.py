@@ -1714,7 +1714,7 @@ def cat_readers(ag, level=None, **_):
     L = level or (de.level_label(st) or "A1")[:2]
     L = L if L in _LEVELS else "A1"
     lines = ["Listen & read (#/de/input), in the page's order:",
-             "1. A new text Claude writes for them (a short wait): a level (theirs by default), a topic (one of four ideas or their own), "
+             "1. A new text Claude writes for them (a short wait: written, then checked by a second reader): a level (theirs by default), a topic (one of four ideas or their own), "
              "a story to read or a dialogue to listen to (its text hidden until its questions are answered; shown sooner, it counts as reading). Each has a German voice (one per speaker), "
              "English, words to look up, 4-5 choice questions and a word list to add to their cards. "
              f"{input_href('listen', L, 'Im Café')} opens the form filled in (kind=read|listen, level, topic): they press its button.",
@@ -2342,7 +2342,8 @@ def res_reader(ag, key):
     looked, added = lookups(de, f"input:{key}")
     return "\n".join([f"reader:{key} · {_day(r.get('ts'))} · \"{_clean(r.get('title'), 60)}\", {r.get('level')} "
                       f"{'listening dialogue (hidden until its questions are answered)' if r.get('kind') == 'listen' else 'reading text'}"
-                      + (f" on \"{_clean(r.get('topic'), 50)}\"" if r.get("topic") else "") + f" · {_answered(rows, len(qs))} · #/de/input/{key}",
+                      + (f" on \"{_clean(r.get('topic'), 50)}\"" if r.get("topic") else "") + (" · not checked (the second reading failed)" if r.get("checked") is False else "")
+                      + f" · {_answered(rows, len(qs))} · #/de/input/{key}",
                       *q_lines([{"type": "choice", **q} for q in qs], rows)]
                      + ([looked_line(looked, added)[0].upper() + looked_line(looked, added)[1:]] if looked or added else []))
 

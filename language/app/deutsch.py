@@ -4537,8 +4537,22 @@ class DeutschAPI:
                    if level_num(level) <= level_num(self.learner_level(st)[0]) else "Pitch the vocabulary at the stated level.\n") +
                   ("\n" + self._brief("reader", (), "How they learn (fit the text to it)") if not req.get("topic") else ""))
         out = claude_json.ask(prompt, READER_SCHEMA, READER_SYSTEM, model=None)
+        # A second reader (the background model) checks the German, the questions against the text, their keys and the
+        # glossary, and its corrections are applied (one more call a text). One that couldn't be checked is kept, marked
+        # checked: False: its page says so, and its glossary isn't offered to Review all at once.
+        show = {"title": out.get("title"), **{k: [{"i": i, **x} for i, x in enumerate(out.get(k) or []) if isinstance(x, dict)]
+                                              for k in ("lines", "questions", "glossary")}}
+        try:
+            fix = claude_json.ask(f"Level: {level}\nKind: {'a dialogue to listen to' if kind == 'listen' else 'a story or article to read'}\n"
+                                  f"The text, each part with its index i:\n{json.dumps(show, ensure_ascii=False)}",
+                                  READER_CHECK_SCHEMA, READER_CHECK_SYSTEM, model=self.background_model())
+            out, n = reader_fixed(out, fix)
+            checked = {"checked": True, "fixes": n, **({"check_notes": [str(x)[:200] for x in fix["notes"][:12]]} if n and isinstance(fix.get("notes"), list) else {})}
+        except Exception:  # (Claude didn't answer, or answered nonsense: the text as written, said to be unchecked)
+            out, _ = reader_fixed(out, {})
+            checked = {"checked": False}
         rid = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-        record = {**out, "id": rid, "ts": _now(), "level": level, "kind": kind, "topic": req.get("topic")}
+        record = {**out, "id": rid, "ts": _now(), "level": level, "kind": kind, "topic": req.get("topic"), **checked}
         with self.lock:
             self._write(self.prog / "readers" / f"{rid}.json", record)
         self.log("reader", str(record.get("title") or "")[:80], id=rid, level=level, mode=kind)  # (Tandem: seen in passing)
@@ -5826,6 +5840,63 @@ READER_SCHEMA = {"type": "object", "required": ["title", "lines", "glossary", "q
         "de": {"type": "string", "description": "dictionary form, nouns with article"}, "en": {"type": "string"}}}},
     "questions": {"type": "array", "items": {"type": "object", "required": ["prompt", "options", "answer"], "properties": {
         "prompt": {"type": "string"}, "options": {"type": "array", "items": {"type": "string"}}, "answer": {"type": "integer"}}}}}}
+
+# The second reader of a text written for Listen & read (_do_reader): corrections by index, applied by reader_fixed.
+READER_CHECK_SYSTEM = ("You check a graded German text written for a learner, before they get it, as a careful native-speaking "
+                       "teacher. Read the German of each line (grammar, spelling, articles, idiom; natural at the stated level) and its "
+                       "English (faithful); each question against the text (answerable from it, exactly one option right, answer "
+                       "that option's index counted from 0); the glossary (each word in the text, the dictionary form with the "
+                       "article for nouns, the meaning it has here). Correct only what is wrong, keeping the level and the story: "
+                       "each correction by its i, a line's de and en whole, a question whole, a glossary entry whole; drop a "
+                       "question or entry that can't be fixed. notes: one short line per correction. Nothing wrong: empty lists.")
+_FIX = {"i": {"type": "integer"}, "drop": {"type": "boolean"}}
+READER_CHECK_SCHEMA = {"type": "object", "required": ["lines", "questions", "glossary", "notes"], "properties": {
+    "lines": {"type": "array", "items": {"type": "object", "required": ["i", "de", "en"], "properties": {
+        "i": {"type": "integer"}, "de": {"type": "string"}, "en": {"type": "string"}}}},
+    "questions": {"type": "array", "items": {"type": "object", "required": ["i"], "properties": {
+        **_FIX, "prompt": {"type": "string"}, "options": {"type": "array", "items": {"type": "string"}}, "answer": {"type": "integer"}}}},
+    "glossary": {"type": "array", "items": {"type": "object", "required": ["i"], "properties": {
+        **_FIX, "de": {"type": "string"}, "en": {"type": "string"}}}},
+    "notes": {"type": "array", "items": {"type": "string"}}}}
+
+
+def _choice_ok(q):
+    """A question the learner can answer right: a prompt, two or more options, the answer one of them."""
+    o = q.get("options") if isinstance(q, dict) else None
+    return (isinstance(q, dict) and isinstance(q.get("prompt"), str) and q["prompt"].strip() and isinstance(o, list) and len(o) >= 2
+            and all(isinstance(x, str) and x.strip() for x in o) and isinstance(q.get("answer"), int) and not isinstance(q["answer"], bool)
+            and 0 <= q["answer"] < len(o))
+
+
+def reader_fixed(text, fix):
+    """A generated text with its check's corrections applied (READER_CHECK_SCHEMA): a line's German and English, a question
+    or a glossary entry replaced or dropped, each by its index; a correction that doesn't fit (no such index, a question
+    that couldn't be answered) is left out. A question that still can't be answered right is dropped either way. ->
+    (the text, how many corrections were applied)."""
+    t, n = json.loads(json.dumps(text)), 0
+    at = lambda f, xs: f.get("i") if isinstance(f, dict) and isinstance(f.get("i"), int) and not isinstance(f["i"], bool) and 0 <= f["i"] < len(xs) else None
+    words = lambda f, k: isinstance(f.get(k), str) and f[k].strip()
+    lines = t.get("lines") if isinstance(t.get("lines"), list) else []
+    for f in fix.get("lines") or []:
+        if (i := at(f, lines)) is not None and words(f, "de") and words(f, "en"):
+            lines[i] = {**lines[i], "de": f["de"].strip(), "en": f["en"].strip()}
+            n += 1
+    for key, ok in (("questions", _choice_ok), ("glossary", lambda g: isinstance(g, dict) and words(g, "de") and words(g, "en"))):
+        xs, gone = t.get(key) if isinstance(t.get(key), list) else [], set()
+        for f in fix.get(key) or []:
+            if (i := at(f, xs)) is None:
+                continue
+            new = {**xs[i], **{k: v for k, v in f.items() if k not in ("i", "drop")}}
+            if f.get("drop"):
+                gone.add(i)
+            elif ok(new):
+                xs[i] = new
+            else:
+                continue
+            n += 1
+        t[key] = [x for i, x in enumerate(xs) if i not in gone and ok(x)]
+    return t, n
+
 
 WORD_SYSTEM = ("You explain one German word or phrase to an English-speaking learner, in the sense it has in the "
                "sentence. Give the dictionary form (nouns with article and plural, verbs with their key forms). Follow how "

@@ -7,7 +7,8 @@ only, with the ones heard; another learner's ticks are their own; and the shared
 The page's texts (node, common.js textSkill; input.js, unit.js read): a listening text shown before its last answer, or
 a unit's text seen with Listen only off, is Lesen evidence, Hören only when heard and hidden to the end; Listen only
 keeps the words from being looked up; a dialogue is read with a voice per speaker (common.js dialogueSpeakers). Its
-texts (deutsch.py readers, _do_reader, with Claude stubbed): all listed, and the writer told what it wrote before.
+texts (deutsch.py readers, _do_reader, with Claude stubbed): all listed, the writer told what it wrote before, and a
+second reader's corrections applied (reader_fixed), or the text kept as not checked.
 
 Run: python3 language/tools/check_podcast.py
 """
@@ -140,6 +141,38 @@ def check_readers(tmp):
         p = next(c["prompt"] for c in fake.calls if c["system"] == deutsch.READER_SYSTEM)
         check("the writer is told the texts before: titles and topics, the newest 30, not to repeat them",
               "Already written for them" in p and '"Text 104" (topic: Im Park)' in p and '"Text 75"' in p and '"Text 74"' not in p, p[-400:])
+
+        # A second reader checks each text before the learner gets it; its corrections are applied.
+        text = {"title": "Im Park", "speakers": [{"name": "Anna", "gender": "f"}, {"name": "Ben", "gender": "m"}],
+                "lines": [{"who": "Anna", "de": "Ich gehe in die Park.", "en": "I go to the park."}, {"who": "Ben", "de": "Ich auch.", "en": "Me too."}],
+                "glossary": [{"de": "Park", "en": "park"}, {"de": "Kino", "en": "cinema"}],
+                "questions": [{"prompt": "Wohin geht Anna?", "options": ["In den Park", "Ins Kino"], "answer": 4},
+                              {"prompt": "Wer geht auch?", "options": ["Ben", "Anna"], "answer": 0}, {"prompt": "Was?", "options": ["x"], "answer": 0}]}
+        fix = {"lines": [{"i": 0, "de": "Ich gehe in den Park.", "en": "I'm going to the park."}, {"i": 9, "de": "x", "en": "x"}],
+               "questions": [{"i": 0, "prompt": "Wohin geht Anna?", "options": ["In den Park", "Ins Kino"], "answer": 0}, {"i": 1, "answer": 7}],
+               "glossary": [{"i": 0, "de": "der Park", "en": "park"}, {"i": 1, "drop": True}],
+               "notes": ["in den Park (Akkusativ)", "Q1's key", "Kino isn't in the text"]}
+        fake.calls, fake.answer = [], lambda prompt, system: text if system == deutsch.READER_SYSTEM else fix
+        rec = de._do_reader({"kind": "listen", "level": "A1", "topic": "Im Park"})
+        second = fake.calls[-1]
+        check("the check is a second call, to the background model, with each part of the text by its index",
+              len(fake.calls) == 2 and second["system"] == deutsch.READER_CHECK_SYSTEM and second.get("model") == de.background_model() == "sonnet"
+              and '"i": 2, "prompt": "Was?"' in second["prompt"] and "Kind: a dialogue to listen to" in second["prompt"], str(second)[:300])
+        saved = json.loads((de.prog / "readers" / f"{rec['id']}.json").read_text())
+        check("…its corrections applied: a line, a key, a glossary entry corrected or dropped; one that doesn't fit left out",
+              saved["lines"][0] == {"who": "Anna", "de": "Ich gehe in den Park.", "en": "I'm going to the park."} and saved["lines"][1]["de"] == "Ich auch."
+              and [q["answer"] for q in saved["questions"]] == [0, 0] and saved["glossary"] == [{"de": "der Park", "en": "park"}]
+              and saved["speakers"] == text["speakers"], str(saved))
+        check("…kept as checked, with what was corrected", saved["checked"] is True and saved["fixes"] == 4 and saved["check_notes"][0] == "in den Park (Akkusativ)", str(saved))
+        fake.answer = lambda prompt, system: text if system == deutsch.READER_SYSTEM else RuntimeError("Claude took too long to answer.")
+        rec = de._do_reader({"kind": "read", "level": "A1"})
+        saved = json.loads((de.prog / "readers" / f"{rec['id']}.json").read_text())
+        check("a text that couldn't be checked: kept as written, marked not checked; a question that can't be answered right still dropped",
+              saved["checked"] is False and saved["lines"][0]["de"] == "Ich gehe in die Park." and len(saved["glossary"]) == 2
+              and [q["prompt"] for q in saved["questions"]] == ["Wer geht auch?"], str(saved))
+        check("…its page says so in a small line, and its words aren't offered to Review all at once; the wait says there are two readings",
+              'unchecked = r.checked === false' in inp and "Not checked: the second reading failed" in inp and '${unchecked ? "" : `<button class="btn small" id="add-all">' in inp
+              and "then a second reader checks it" in inp)
     finally:
         deutsch.claude_json.ask = real
         de.shutdown(stt=False)

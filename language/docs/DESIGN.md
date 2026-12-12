@@ -590,7 +590,10 @@ Errors become mistake cards.
 - **Graded readers on demand:** Claude writes a short story or article at your level (only words you know plus about
   5% new), on a topic you choose. It has a glossary and audio, line by line, and three comprehension questions. Click
   any word to add it to your cards with its example sentence. Every text stays listed (the newest 20, the rest on Show
-  all), and the writer is told the titles and topics of the last 30, so a topic chosen again gets a new text.
+  all), and the writer is told the titles and topics of the last 30, so a topic chosen again gets a new text. Before
+  you get it, a second reader (the background model) checks the German, the questions against the text and their keys,
+  and the glossary, and its corrections are applied. A text it couldn't check is kept, says so in a small line, and its
+  glossary isn't offered to Review all at once.
 - **Listening practice:** a generated dialogue is read out without the text, in a voice for each speaker (Azure's German
   voices; on the Mac's, those it has, at different pitches when they must share), and the text is revealed afterwards, with
   questions in the Goethe Hören format. Show text shows it sooner, and the page says the answers then count as reading:

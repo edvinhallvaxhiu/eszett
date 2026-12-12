@@ -1545,7 +1545,8 @@ def _run_readers(tmp, fake):
     check("small table" in fake.calls[-1]["prompt"], "explain-word: the preference is in the prompt")
     fake.answer = {"title": "x", "lines": [{"de": "x", "en": "x"}], "glossary": [], "questions": []}
     de._do_reader({"level": "A2"})
-    check("How they learn" in fake.calls[-1]["prompt"] and "divorce" not in fake.calls[-1]["prompt"], "reader: what it's told, private out")
+    told = next(c["prompt"] for c in reversed(fake.calls) if c["system"] == deutsch.READER_SYSTEM)  # (the writer's: a second call checks the text)
+    check("How they learn" in told and "divorce" not in told and "divorce" not in fake.calls[-1]["prompt"], "reader: what it's told, private out")
     uid = de.order[0]
     g = de.unit(uid)["grammar"][0]
     fake.answer = {"exercises": []}
