@@ -70,6 +70,7 @@ export async function render(view, id, q = "") {
   });
   // Time logged lately, newest first, each with Undo (its minutes off the day it was logged on).
   const paintLogged = (xs) => {
+    $("#logged", view).hidden = !xs?.length; // (none: no empty gap above the levels)
     $("#logged", view).innerHTML = (xs || []).map((x) => `<div class="res-row"><span><b>${esc(x.what)}</b></span><span class="muted small">${fmtDuration(x.minutes)} logged · ${fmtDate(x.ts * 1000)}</span>
       <button class="btn small ghost" data-undo="${esc(x.id)}" title="Take this time back">Undo</button></div>`).join("");
   };
