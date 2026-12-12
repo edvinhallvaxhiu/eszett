@@ -417,8 +417,8 @@ def kept_out(c):
     return bool(c) and c.get("kind") == "word" and bool(c.get("suspended")) and bool(c.get("retired") or c.get("folded_into"))
 
 
-# The errors of one text or conversation that become mistake cards, at most (the rest are told, not carded: write.js
-# cardsLine), so one long text doesn't fill the card editor's runs and the new cards' allowance for days.
+# The errors of one text or conversation that become mistake cards, at most (the rest are counted and told, write.js
+# cardsLine, not carded), so one long text doesn't fill the new mistakes' daily allowance for days.
 MISTAKE_CARDS = 12
 
 
@@ -447,9 +447,9 @@ def _retired_mistake(c):
 
 
 # Why a word that had left Review is back in it (`returned.why`, shown on the card's face; removed by its next answer):
-# missed (got wrong in a Check, a level test, Vocabulary or a Words session; a mistake card's: made again), check (looked up in a text, added again,
-# or named in writing feedback: worth asking again), asked (the learner brought it back: kept, never retired again by a
-# rule), host (the card it was practised inside was missed or left Review).
+# missed (got wrong in a Check, a level test, Vocabulary or a Words session; a mistake card: made again, _mistake_again),
+# check (looked up in a text, added again, or named in writing feedback: worth asking again), asked (the learner brought
+# it back: kept, never retired again by a rule), host (the card it was practised inside was missed or left Review).
 # How often a request touches <progress>/.active (DeutschAPI._seen): often enough for the tidy-up's 15 quiet minutes,
 # rarely enough to be no cost.
 SEEN_EVERY = 60
@@ -5023,8 +5023,8 @@ class DeutschAPI:
         in Review while the editor fails or waits. The first MISTAKE_CARDS errors only. A correction of capital letters
         only ("haus" → "Haus") makes no card, on purpose: Review never marks capitals wrong (common.js check: they pass
         with a warning), so such a card could never be failed; it still counts as a mistake (the kind "capitalisation",
-        _mistake) and the feedback says why it is no card. Returns the ids of the cards it
-        made (a mistake with a card already makes none: _mistake_again). tally: a dict that gets what became of each
+        _mistake) and the feedback says why it is no card. Returns the ids of the cards it made (a mistake with a card
+        already makes none: _mistake_again). tally: a dict that gets what became of each
         error, as the feedback says it (write.js cardsLine): new, later (waits for a later level, parked), back (known
         for good, back in Review), had (a card already), dropped (its card the editor dropped), caps (a capital letter
         only), over (past MISTAKE_CARDS, then max: that number); only the counts that aren't 0."""
@@ -5034,6 +5034,7 @@ class DeutschAPI:
 
         def count(k):
             n[k] = n.get(k, 0) + 1
+
         for e in errors[:MISTAKE_CARDS]:
             wrong, right = (e.get("you_said") or e.get("wrong") or "").strip(), (e.get("better") or e.get("right") or "").strip()
             if not wrong or not right or norm_key(wrong) == norm_key(right):

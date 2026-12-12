@@ -156,7 +156,7 @@ export function cardsLine(n) {
   if (!n) return "";
   if (n.off) return "Corrections don't become review cards (Settings: mistakes only in the debrief).";
   const one = (k, a, b) => n[k] ? `${n[k]} ${n[k] === 1 ? a : b}` : "";
-  const parts = [one("new", "became a review card", "became review cards"), one("back", "came back into Review (its card had left it as known)", "came back into Review (their cards had left it as known)"),
+  const parts = [one("new", "became a review card", "became review cards"), one("back", "came back into Review, made again after its card had left it as known", "came back into Review, made again after their cards had left it as known"),
     one("had", "already has a card", "already have a card"), one("later", "waits for a later level", "wait for a later level"),
     one("dropped", "was dropped by the card editor before as no real mistake", "were dropped by the card editor before as no real mistakes"),
     one("old", "was in the text this one rewrites: no new card", "were in the text this one rewrites: no new cards"),
