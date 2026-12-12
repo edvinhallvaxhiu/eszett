@@ -7626,7 +7626,7 @@ def repair_round(tmp, A, day):
     met = sum(1 for w in units[UID]["words"] if K.word_states(de, [w])["new"] == [])
     wu = call("get_unit", unit=UID, step="words")["text"]
     check(f"Vocabulary on the {met} words they have met" in wu and f"which=review&amount={met}" in wu and "which=all" not in wu
-          and K.vocab_part("a1-01", 60, 60)["href"].endswith("which=all&amount=60") and "review: already in Review" in K.catalog(ag, "vocabulary"),
+          and K.vocab_part("a1-01", 60, 60)["href"].endswith("which=all&amount=60") and "review: the words met that Review still asks" in K.catalog(ag, "vocabulary"),
           f"get_unit words: Vocabulary on the words met while some aren't, every word once all are; look_up vocabulary says what which= means ({met})")
 
     # The wordings the teacher reads, corrected in place (37, 6), and the say-it-again truth (11).
