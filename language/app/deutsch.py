@@ -442,7 +442,9 @@ SEEN_EVERY = 60
 # and the BACKUP_KEEP newest days are kept. The small files that would hurt to lose: the .jsonl logs are only ever
 # appended to, the Learner Mind keeps its own mind.json.bak (and a memory the learner forgets must not live on in a copy),
 # and agentic/ is Tandem's private plan, which a copy outside it would show to every other Claude process (deny_rules).
-BACKUP_FILES = ("state.json", "cards.json", "vocab.json", "speak-drills.json", "explainers.json", "clock.json", "generated/fresh.json")
+# (sentences.json: the sentences turned off, and Claude's that cost calls to write again; drills.json: the drills saved.)
+BACKUP_FILES = ("state.json", "cards.json", "vocab.json", "speak-drills.json", "explainers.json", "clock.json", "generated/fresh.json",
+                "generated/sentences.json", "playground/drills.json")
 BACKUP_KEEP = 14
 RETURN_WHY = ("missed", "check", "asked", "host")
 

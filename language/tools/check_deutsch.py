@@ -301,12 +301,14 @@ def check_progress_files():
             de.save(st)
             want(not (prog / "backups").exists(), "a learner with nothing saved yet gets no backup")
             de.save_cards({"w:a": {"id": "w:a", "kind": "word", "de": "a", "state": "review"}})
-            before = {f: (prog / f).read_bytes() for f in ("state.json", "cards.json")}
+            (prog / "playground").mkdir()
+            (prog / "playground" / "drills.json").write_text('{"items": []}')
+            before = {f: (prog / f).read_bytes() for f in ("state.json", "cards.json", "playground/drills.json")}
             deutsch._today = lambda: "2026-01-02"
             st["settings"]["daily_minutes"] = 20
             de.save(st)
             day = prog / "backups" / "2026-01-02"
-            want(all(read(day / f) == b for f, b in before.items()), "the day's first write backs up state.json and cards.json as they were before it")
+            want(all(read(day / f) == b for f, b in before.items()), "the day's first write backs up state.json, cards.json and the saved drills as they were before it")
             de.save_cards({})
             want(read(day / "cards.json") == before["cards.json"], "…a later write that day leaves the backup as it is")
             # The 14 newest days kept; a copy a crash left half made is cleared.
