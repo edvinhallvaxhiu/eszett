@@ -719,12 +719,21 @@ def check_review_again(de, fake):
     t = de.talks[de.talk_start({"mode": "mission", "unit": uid2})["session"]]
     t.turns += [{"who": "you", "text": x, "ts": 0} for x in lines]
     fake.during, fake.answer = quit_, good
+    write = de._write
+
+    def marked(path, data, *a, **k):  # (when the cut-off mark goes on disk: is the review already known to be running?)
+        if isinstance(data, dict) and data.get("debrief_error") == deutsch.DEBRIEF_CUT:
+            seen["busy_at_mark"] = t.id in de.__dict__.get("_reviewing", ())
+        return write(path, data, *a, **k)
+    de._write = marked
     try:
         de._do_debrief({"session": t.id})
     except Quit:
         pass
     finally:
         fake.during = None
+        del de._write
+    check(seen.get("busy_at_mark") is True, "the review is known to be running before its cut-off mark is on disk, so Get feedback again can't slip in between")
     on_disk = json.loads((de.prog / "sessions" / f"{t.id}.json").read_text(encoding="utf-8"))
     check(on_disk["debrief"] is None and on_disk.get("debrief_error") == deutsch.DEBRIEF_CUT == seen["meanwhile"],
           f"a review cut off by the app closing leaves the conversation kept as cut off, so Get feedback again is offered ({on_disk.get('debrief_error')})")

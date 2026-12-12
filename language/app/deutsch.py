@@ -5461,11 +5461,12 @@ class DeutschAPI:
             record["mostly_typed"] = True
         # Saved before Claude is asked, so a failed debrief never loses the conversation. One long enough for a review
         # is saved as interrupted until its review is written: if the app ends meanwhile, Get feedback again writes it.
+        busy = self.__dict__.setdefault("_reviewing", set())
         with self.lock:
+            # (busy before the mark is on disk: Get feedback again meanwhile is refused, never a second review)
+            busy.add(sid)
             self._write(self.prog / "sessions" / f"{sid}.json", {**record, "debrief": None, **({"debrief_error": DEBRIEF_CUT} if _reviewable(mine) else {})})
         record["debrief"] = None
-        busy = self.__dict__.setdefault("_reviewing", set())
-        busy.add(sid)  # (Get feedback again meanwhile: refused, never a second review)
         try:
             return self._review_talk(record, minutes)
         finally:
