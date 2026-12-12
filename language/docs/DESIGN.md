@@ -334,7 +334,8 @@ marks it `"ahead": true`, and Today counts it as a review card answered, once.
   at 0 (the server takes 0 to 100) new words are off, and Today and the unit say it's the learner's setting.
 - *How a word is learnt.* In a unit's Words step, a word bank pack and the teacher's words card alike (`common.js
   wordRounds`): up to 15 words (the setting `word_group`, "New words at a time": 5 at least; a longer batch goes in even groups) are met one at a time (heard, with an example), then each is typed from its English in
-  shuffled rounds until it has been right 3 times. A miss takes one right answer back and never resets the count; the
+  shuffled rounds until it has been right 3 times. A miss takes one right answer back, never resets the count and is
+  typed once correctly before going on (only the first answer to an asking counts); the
   same word never comes twice running, and when one word is left a learnt one is asked in between, so its last answer
   is recalled and not copied. A word is saved once it gets there. Its first answer sets its first review: missed is
   Again; right, quick and never missed after is Easy; else Good.

@@ -7241,7 +7241,7 @@ def playground_cards_area(tmp, A, day):
     sp = ag.coach().system_prompt()
     check(all(x in sp for x in ('not on exercises, dialogue, lesson or words cards', '"Write it instead"', "takes typed turns",
                                 '"help": "task|guide|model"', "Task only, English guide", '"prep_seconds": 30-180', "Fix your",
-                                "Show the answers", "type each from its English until each was right 3 times (a miss takes one back), then tick which go into their review cards", "Wikimedia Commons", "(photo)")),
+                                "Show the answers", "type each from its English until each was right 3 times (a miss takes one back and is typed again correctly), then tick which go into their review cards", "Wikimedia Commons", "(photo)")),
           "the catalog in the day's prompt says the clock, typed turns and Write it instead, the dialogue's help, prep_seconds, Fix your mistakes, the photo")
     check("the session's new words" not in sp, "…a words card isn't the session's")
 
