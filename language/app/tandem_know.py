@@ -1676,8 +1676,8 @@ def cat_texts(ag, level=None, offset=None, **_):
              "Get feedback; only a unit's own task counts for its write section.",
              "- Free writing, anything they want to say (20 words asked): #/de/write?free=1",
              f"- Exam-style tasks at their level ({mine}), as practice: #/de/write?exam=<n>",
-             f"- A level's Prüfung Schreiben ({ex['minutes'].get(L, '?')} min in the exam): its tasks' criteria count for that level's Schreiben part "
-             "(best kept, 60% passes): #/de/write?level=<A1…C1>[&task=<n>]; open it as the exam, not as practice",
+             f"- A level's Prüfung Schreiben ({ex['minutes'].get(L, '?')} min in the exam): a task's first marking counts for that level's Schreiben part "
+             "(best kept, 60% passes; Check again is feedback only): #/de/write?level=<A1…C1>[&task=<n>]; open it as the exam, not as practice",
              "- A practice test's Schreiben: the test at its part, #/de/tests/<id>?part=<part id> (they press Start: its tasks are timed; its first marking counts)",
              f"- Their texts: #/de/write/<id> to read (read-only); ?rewrite=1 opens its task with that text and its feedback, to write it again. {FEEDBACK_SEEN}",
              f"The exam's writing tasks at {L} (n: as ?exam= at their level, or ?level={L}&task=):"]

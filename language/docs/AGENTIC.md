@@ -829,8 +829,8 @@ id and the address that writes it again. `get_unit testout`: its three parts (th
 text) with how each went and their bars; the text's own address, `?part=write` (`POINTABLE["testout"]`: unit.js opens it,
 the box ready). `look_up texts`: the Write page's tasks with their addresses, the exam's writing tasks at a level, their
 texts with what each was for. Addresses (`Agentic._write_label`, write.js `render`): `#/de/write?free=1`, `?exam=<n>` (the
-n-th exam-style task at their level, practice), `?level=<L>[&task=<n>]` (the Prüfung's Schreiben: its criteria count for
-the level's part, best kept), each the Write
+n-th exam-style task at their level, practice), `?level=<L>[&task=<n>]` (the Prüfung's Schreiben: a task's first marking
+counts for the level's part, best kept; Check again is feedback only), each the Write
 page's one card; a practice test's Schreiben, `?test=<id>&part=<id>[&task=<n>]`, becomes the test at that part,
 `#/de/tests/<id>?part=<part id>`, its Start theirs (write.js counts a test task down from the moment it opens); `?unit=<id>` becomes the unit's Write step (its card sleeps and keeps the text; write.js opens the task from
 the unit itself, not from a row, for a unit not started too); `#/de/write/<id>` a past text to read, `?rewrite=1` its task

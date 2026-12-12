@@ -112,7 +112,8 @@ reset, with every answer kept in the question's history and mistakes going to Re
 Each level ends in its **Prüfung** (`#/de/level/<L>`): a written test of 40 typed items (75% passes), the course's own
 Lesen and Hören sets (`language/content/exams/<L>.json`, telc's Sprachbausteine as an extra), the speaking exam with
 Claude as examiner and partner, and the exam's writing tasks. Each part keeps its best score (60% passes it, as at
-Goethe); the level's exam is passed when all five are.
+Goethe); the level's exam is passed when all five are. A writing task counts at its first marking each time it is opened,
+as in the exam: *Check again* after the feedback and the model answer is feedback only (`write.js` `firstMarking`).
 
 **Practice tests** are real mock exams the learner adds: a telc Deutsch B1 Übungstest from a book, a Goethe Modellsatz,
 typed up as one JSON file in the format of `language/docs/TESTS.md` (checked by `language/app/testpacks.py`, which the

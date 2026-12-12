@@ -201,7 +201,7 @@ export async function render(view, id, q) {
   const open = async (t) => { writeTask(host, t); if (mayFocus()) { host.scrollIntoView({ block: "start" }); $(".write-box", host).focus(); } };
   // (kind: what the text is written for, kept with it, deutsch.py WRITE_KINDS; a unit's task is its unit's)
   const openUnit = async (uid) => { const d = await de("unit/" + uid); return open({ unit: d.unit.id, level: d.unit.level, ...d.unit.write, onDone: () => de(`unit/${d.unit.id}/step`, { step: "write", end: true }) }); };
-  const openExam = (i) => open({ level: lvl, kind: exam ? "pruefung" : "exam", ...(FREE[lvl] || FREE.A1)[i], onDone: exam ? (rec) => reportPart(host, exam, rec) : undefined });
+  const openExam = (i) => { const once = firstMarking(); return open({ level: lvl, kind: exam ? "pruefung" : "exam", ...(FREE[lvl] || FREE.A1)[i], onDone: exam ? (rec) => reportPart(host, exam, rec, once) : undefined }); };
   const openFree = () => open({ level: lvl, kind: "free", task_en: "Write about anything: your day, an opinion, a story.", task_de: "Freies Schreiben", points: [], min_words: 20 });
   $$(".task-row, .lb-suggest [data-free]", view).forEach((b) => b.onclick = async () => {
     if (b.dataset.unit) return openUnit(b.dataset.unit);
@@ -215,26 +215,37 @@ export async function render(view, id, q) {
   if (params.get("unit")) openUnit(params.get("unit")).catch((e) => toast(e.message));
   else if (params.get("free") === "1" && !exam) openFree();
   else if (nth >= 0 && (FREE[lvl] || FREE.A1)[nth]) openExam(nth);
-  // A Prüfung's Schreiben: each text's criteria count for that level's Schreiben part (best kept), so until Claude has
-  // marked it, the tutor treats it as the exam it is.
+  // A Prüfung's Schreiben: each opening's first marking counts for that level's Schreiben part (the best kept), so until
+  // Claude has marked it, the tutor treats it as the exam it is.
   pageContext.set(() => ({ label: "Deutsch · Write", thread: deThread(), ...(exam ? { examMode: !!$(".write-box") && !writing?.rec } : {}),
-    context: { page: exam ? `Deutsch hub: Write, the Schreiben of the ${exam} Prüfung (a text's criteria count for that level's Schreiben part, the best kept; 60% passes it)` : "Deutsch hub: Write",
+    context: { page: exam ? `Deutsch hub: Write, the Schreiben of the ${exam} Prüfung (a task's first marking counts for that level's Schreiben part, the best kept; 60% passes it; Check again is feedback only)` : "Deutsch hub: Write",
       draft: "(no task open)", ...writingContext() },
     suggestions: exam ? [] : ["How do I structure a forum post?", "Give me useful phrases for giving my opinion.", "Check my sentence before I submit."] }));
 }
 
-/** A task opened from a Prüfung: its score counts for the level's Schreiben part (criteria 0-4 each), and a way back. */
-function reportPart(host, L, rec) {
-  const marks = Object.values(rec.feedback?.scores || {});
-  if (marks.length) de(`level/${L}/part`, { part: "schreiben", score: marks.reduce((a, b) => a + b, 0) / (marks.length * 4) }).catch((e) => toast(e.message));
-  $(".fb-host", host).insertAdjacentHTML("beforeend", `<div class="row-gap"><a class="btn primary" href="#/de/level/${L}">${ICONS.arrowLeft}Prüfung ${L}</a></div>`);
+/** One opening of a Prüfung's or a practice test's task (openExam, renderTest): only its first marking counts, as in the
+    exam. Check again after it (a rewrite, with the corrections and the model answer to hand) and a text drawn again with
+    its feedback (Tandem: the rewrite goes on, rewrite_of) are feedback only. first(rec): whether this marking counts;
+    missed(): it wasn't recorded after all, so the next one counts instead. */
+function firstMarking() {
+  let counted = false;
+  return { first: (rec) => !counted && !rec?.rewrite_of && (counted = true), missed: () => { counted = false; } };
+}
+
+/** A task opened from a Prüfung: its first marking counts for the level's Schreiben part (criteria 0-4 each, the best
+    of its openings kept: level_part), and a way back. */
+function reportPart(host, L, rec, once) {
+  const marks = Object.values(rec.feedback?.scores || {}), fb = $(".fb-host", host);
+  if (!once.first(rec)) fb.insertAdjacentHTML("beforeend", `<p class="muted small">Feedback only: the first marking of this task is the one that counted for the Prüfung.</p>`);
+  else if (!marks.length) once.missed();
+  else de(`level/${L}/part`, { part: "schreiben", score: marks.reduce((a, b) => a + b, 0) / (marks.length * 4) }).catch((e) => { once.missed(); toast(e.message); });
+  fb.insertAdjacentHTML("beforeend", `<div class="row-gap"><a class="btn primary" href="#/de/level/${L}">${ICONS.arrowLeft}Prüfung ${L}</a></div>`);
 }
 
 /** #/de/write?test=<id>&part=<part>[&task=<n>]: a practice test's Schreiben (tests.js), its tasks timed and marked like
     the exam's (&task=: the n-th task opened). The score (as reportPart counts it) goes to the test, which counts it for the
-    level's Prüfung too. Only a task's
-    first marking counts, as in the exam: Check again after it (a rewrite with the corrections and the model answer to
-    hand) is feedback only. A part of several tasks is scored on all of them (testbank.py). */
+    level's Prüfung too. Only a task's first marking counts, as in the exam (firstMarking). A part of several tasks is
+    scored on all of them (testbank.py). */
 async function renderTest(view, tid, pid, nth) {
   const t = (await de(`tests/${tid}`)).test;
   const p = t.parts.find((x) => x.id === pid && x.part === "schreiben");
@@ -242,13 +253,13 @@ async function renderTest(view, tid, pid, nth) {
   const each = Math.max(1, Math.round(p.minutes / p.tasks.length)); // (the format gives the part's time, not each task's)
   const task = (i) => {
     const x = p.tasks[i];
-    let counted = false; // (this opening of the task: its first marking is the attempt)
+    const once = firstMarking(); // (this opening of the task: its first marking is the attempt)
     return { level: t.level, test: t.id, kind: "test", label: x.title, title: `${t.title}: ${x.title}`, task_de: x.instructions, text: x.text, after: x.after,
       task_en: x.task_en, points: x.points, min_words: x.min_words, minutes: each,
       onDone: (rec) => {
         const fb = $(".fb-host", host);
-        if (counted) fb.insertAdjacentHTML("beforeend", `<p class="muted small">Feedback only: the first marking of this task is the one that counted for the test.</p>`);
-        else { counted = true; reportTest(host, t, p, i, rec, () => { counted = false; }); } // (one that wasn't recorded: the next check counts instead)
+        if (!once.first(rec)) fb.insertAdjacentHTML("beforeend", `<p class="muted small">Feedback only: the first marking of this task is the one that counted for the test.</p>`);
+        else reportTest(host, t, p, i, rec, once.missed); // (one that wasn't recorded: the next check counts instead)
         fb.insertAdjacentHTML("beforeend", `<div class="row-gap"><a class="btn primary" href="#/de/tests/${t.id}">${ICONS.arrowLeft}${esc(t.title)}</a></div>`);
       } };
   };
