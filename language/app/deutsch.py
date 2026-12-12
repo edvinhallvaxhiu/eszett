@@ -4945,7 +4945,7 @@ class DeutschAPI:
                       (f"The picture shows: {picture.get('description', '')}\n" if picture else "") +
                       "\n" + self.point_menu() + "Transcript (learner turns are speech recognition of what they said"
                       + ("; one marked [typed] was written, not said, and one marked [said, then corrected by typing] was changed in "
-                         "writing before it was sent" if any(_how_mark(x) for x in mine) else "") + f"):\n{transcript}")
+                         "writing before it was sent" if any(_how_mark(x, False) for x in mine) else "") + f"):\n{transcript}")
             try:
                 out = claude_json.ask(prompt, GUIDED_SCHEMA if guided else THEMA_SCHEMA if thema else PICTURE_SCHEMA if picture else DEBRIEF_SCHEMA,
                                       DEBRIEF_SYSTEM.format(lang=explain_language(self)) + (GUIDED_REVIEW if guided else THEMA_REVIEW if thema
@@ -5866,7 +5866,9 @@ DEBRIEF_SYSTEM = ("You are a German teacher reviewing a learner's spoken convers
                   "ending they got wrong (einen, -n, -en): don't count a correct ending in the transcript as a strength. A turn marked "
                   "[typed] was written, not said: correct its mistakes like any other, but it shows nothing about their speaking, so "
                   "the band comes from the turns they said, and the summary says so when much of the conversation was typed. In a turn "
-                  "marked [said, then corrected by typing] what is right may be the correction, not what they said. upgrades: 3-5 words or "
+                  "marked [said, then corrected by typing] what is right may be the correction, not what they said. One marked [English shown] "
+                  "or [hint taken] came after that help on the partner's line: a goal met by reading out the hint's phrase is met, but "
+                  "the summary says so. upgrades: 3-5 words or "
                   "phrases that would have made them sound more advanced, with an example from this conversation. band: "
                   "the CEFR level their speaking showed, as a number (1 = A1, 2 = A2, 3 = B1, 4 = B2, 5 = C1, decimals allowed). "
                   "goals_met: the numbers of the goals they achieved (if goals were given). Judge the band and the goals against the "
@@ -5966,9 +5968,13 @@ def _how(how):
     return out
 
 
-def _how_mark(turn):
-    """A turn that wasn't simply said, marked for the review's transcript."""
-    return {"typed": " [typed]", "edited": " [said, then corrected by typing]"}.get((turn.get("how") or {}).get("mode"), "")
+def _how_mark(turn, help_=True):
+    """A turn that wasn't simply said, marked for the review's transcript: typed or corrected by typing, and (help_)
+    answered with the partner's line in English or a hint shown (DEBRIEF_SYSTEM says what those mean)."""
+    how = turn.get("how") or {}
+    used = how.get("help") if help_ and isinstance(how.get("help"), dict) else {}
+    return ({"typed": " [typed]", "edited": " [said, then corrected by typing]"}.get(how.get("mode"), "") +
+            " [English shown]" * bool(used.get("en")) + " [hint taken]" * bool(used.get("hint")))
 
 
 def _aid_line(aid, beats):

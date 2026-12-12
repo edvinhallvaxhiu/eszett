@@ -231,7 +231,8 @@ mic ─▶ Web Audio (16 kHz mono, echo cancellation) ─▶ voice activity dete
   go on from where it stopped, at least 1 s, and the bar shows the time really left.
 - **Help with a line:** Under the partner's latest line: *Again*, *Slower* (0.65×), *English* (the translation) and
   *Hint* (what counts for the open goal, with a phrase for it from the mission's lines). They are the page's own: the
-  partner hears nothing of them and they count against nothing.
+  partner hears nothing of them and they count against nothing. The review's writer sees a turn answered after the
+  English or a Hint marked (`_how_mark`): a goal met by reading out the hint's phrase is met, and its summary says so.
 - **Typed turns:** A turn can be typed instead of said (the box under the microphone), and must be where speech
   recognition isn't set up. Where it is, a conversation counts as speaking (the unit's Speak step and score, a Test
   out's speaking part, the speaking evidence) only when at most a third of the learner's turns were typed

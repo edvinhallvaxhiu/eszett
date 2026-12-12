@@ -326,9 +326,13 @@ def check_how(de, fake):
     fake.answer = {"summary": "s", "errors": [], "upgrades": [], "strengths": [], "band": 1.5, "band_why": "b", "next_focus": "n", "goals_met": [], "english_words": 0}
     rec = de._do_debrief({"session": t.id, "speech_secs": [6, 4], "last": "Das war sehr schön", "last_how": {"mode": "edited", "secs": 4, "wait": 30, "help": {"slower": 2}}})
     prompt = fake.calls[-1]["prompt"]
-    check("LEARNER [typed]: Danach" in prompt and "LEARNER [said, then corrected by typing]: Das war" in prompt and "LEARNER: Ich gehe" in prompt,
-          "the review's transcript marks a typed turn and one corrected by typing, and no other")
+    check("LEARNER [typed] [English shown]: Danach" in prompt and "LEARNER [said, then corrected by typing]: Das war" in prompt and "LEARNER: Ich gehe" in prompt,
+          "the review's transcript marks a typed turn, one corrected by typing and the English shown (not Slower), and no other")
     check("[typed]" in fake.calls[-1]["system"], "its writer is told what the marks mean for the band")
+    check(deutsch._how_mark({"how": {"mode": "said", "help": {"hint": 1, "again": 2}}}) == " [hint taken]" and deutsch._how_mark({"how": {"mode": "typed", "help": {"en": 1}}}, False) == " [typed]",
+          "a hint taken is marked too; the line on typed marks is about typed and corrected turns only")
+    check("[hint taken] came after that help" in fake.calls[-1]["system"] and "a goal met by reading out the hint's phrase is met, but the summary says so" in fake.calls[-1]["system"],
+          "its writer is told a goal met from a hint is met, and the summary says so")
     mine = [x for x in rec["turns"] if x["who"] == "you"]
     check(mine[-1].get("how") == {"mode": "edited", "secs": 4.0, "wait": 30.0, "help": {"slower": 2}}, "the turn still in view at the end keeps its how")
     check(rec["stats"].get("typed") == 1 and rec["stats"].get("edited") == 1, "the record counts the turns typed and corrected")
