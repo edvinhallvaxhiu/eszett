@@ -215,6 +215,11 @@ Your progress stays on your Mac, in local files that are git-ignored or outside 
 | The dictionary (a download, not your data: safe to delete and fetch again) | `language/.dict/` |
 | Practice tests you uploaded (every profile's; your attempts are in your progress, `tests/`) | `~/.config/eszett/tests/`, or `$ESZETT_TESTS` |
 
+Before the first save of each day, the small files of a learner's progress (`state.json`, `cards.json`, `vocab.json`
+and the like) are copied to `backups/<date>/` in their progress folder; the last 14 days are kept. *Settings → Export my
+progress* downloads the whole folder as one zip. The folders above are git-ignored (`git clean -x` deletes them): keep a
+copy of `language/content/progress/` and `language/content/profiles/` with your own backups.
+
 `DEUTSCH_PROGRESS=/some/dir` points the server elsewhere, to try things without touching your progress
 (`ESZETT_TESTS=/some/dir` does the same for the practice tests).
 

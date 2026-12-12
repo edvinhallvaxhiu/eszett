@@ -19,6 +19,7 @@ Progress (personal, git-ignored) in language/content/progress/:
   answers.jsonl   every graded exercise of a unit or a rule: when, where, right or not (Tandem's progress: log_answer)
   mind/           what every role knows about the learner (mind.py)
   agentic/        Teacher mode's private plan and its conversation's log (agentic.py)
+  backups/<day>/  a copy of the small files (BACKUP_FILES) as they were before the day's first write, the last 14 days
 
 What needs judgement (a free answer, writing feedback, new practice, readers, debriefs) goes to Claude through
 claude_json.ask; speaking sessions run in voice.Talk processes with the partner prompt written here.
@@ -33,6 +34,7 @@ import math
 import os
 import random
 import re
+import shutil
 import tempfile
 import threading
 import time
@@ -423,6 +425,12 @@ def kept_out(c):
 # How often a request touches <progress>/.active (DeutschAPI._seen): often enough for the tidy-up's 15 quiet minutes,
 # rarely enough to be no cost.
 SEEN_EVERY = 60
+# The daily backup (DeutschAPI._backup): before the day's first write, these files as they stand go to backups/<day>/,
+# and the BACKUP_KEEP newest days are kept. The small files that would hurt to lose: the .jsonl logs are only ever
+# appended to, the Learner Mind keeps its own mind.json.bak (and a memory the learner forgets must not live on in a copy),
+# and agentic/ is Tandem's private plan, which a copy outside it would show to every other Claude process (deny_rules).
+BACKUP_FILES = ("state.json", "cards.json", "vocab.json", "speak-drills.json", "explainers.json", "clock.json", "generated/fresh.json")
+BACKUP_KEEP = 14
 RETURN_WHY = ("missed", "check", "asked", "host")
 
 
@@ -534,6 +542,7 @@ class DeutschAPI:
         self.prog = Path(prog or os.environ.get("DEUTSCH_PROGRESS") or self.root / "progress")
         self.profile = profile or {"id": "me", "name": "Me"}
         self.closed = False  # set when the profile is removed: no more writes
+        self._backup_day, self._backup_lock = None, threading.Lock()  # the day this process last saw to the backup (_backup)
         self.hub = hub
         self.lock = threading.RLock()
         self.syllabus = _read_json(self.root / "syllabus.json", {"levels": [], "units": []})
@@ -699,7 +708,38 @@ class DeutschAPI:
         request still running then can't recreate the folder that moved to the trash."""
         if self.closed:
             raise RuntimeError("This profile was removed; nothing was saved.")
+        if self._backup_day != _today():
+            self._backup()
         _write_json(path, data)
+
+    def _backup(self):
+        """Once a day, before the day's first write: BACKUP_FILES as they stand, copied to backups/<day>/ (made whole in a
+        folder of its own, then renamed: the other server, the Mac app beside ./run.sh, may make the same day's at once),
+        and only the BACKUP_KEEP newest days kept. A copy that fails never stops the write it came before."""
+        day = _today()
+        with self._backup_lock:
+            if self._backup_day == day:
+                return
+            self._backup_day = day
+            folder = self.prog / "backups"
+            try:
+                have = [f for f in BACKUP_FILES if (self.prog / f).is_file()]
+                if have and not (folder / day).exists():  # (a profile with nothing saved yet has nothing to keep)
+                    folder.mkdir(parents=True, exist_ok=True)
+                    tmp = Path(tempfile.mkdtemp(dir=folder, prefix=f".{day}-"))
+                    for f in have:
+                        (tmp / f).parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(self.prog / f, tmp / f)
+                    try:
+                        os.rename(tmp, folder / day)
+                    except OSError:  # (the other server made today's first)
+                        shutil.rmtree(tmp, ignore_errors=True)
+                if folder.is_dir():
+                    days = sorted(p for p in folder.iterdir() if p.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.name))
+                    for p in days[:-BACKUP_KEEP] + [p for p in folder.glob(".*") if p.is_dir() and not p.name.startswith(f".{day}-")]:
+                        shutil.rmtree(p, ignore_errors=True)  # (and a copy a crash left half made)
+            except OSError as e:
+                print(f"backup of {self.prog} failed ({e}); saving goes on")
 
     def save(self, st):
         self._write(self.prog / "state.json", st)
@@ -2575,6 +2615,24 @@ class DeutschAPI:
                 "polishing": sum(1 for c in cards.values() if c.get("kind") in EDITED and not c.get("curated")),
                 "ahead": sum(1 for c in cards.values() if self._ahead_ok(c, now)), "ahead_batch": AHEAD_BATCH}
 
+    def export_progress(self):
+        """Settings → Export my progress: this learner's folder as one zip, served as Memories' export serves its own
+        ({name, zip_b64}). Not backups/ (copies of what is in it), nor a dot file (a save's temporary file, .active), nor
+        profiles/ (in the legacy layout the first learner's folder holds the other learners' folders and the trash)."""
+        import base64
+        import io
+        import zipfile
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            for top, dirs, files in os.walk(self.prog):
+                rel = Path(top).relative_to(self.prog)
+                dirs[:] = sorted(d for d in dirs if not d.startswith(".") and not (rel == Path(".") and d in ("backups", "profiles")))
+                for f in sorted(files):
+                    if not f.startswith("."):
+                        with contextlib.suppress(FileNotFoundError):  # (gone since the folder was listed)
+                            z.write(Path(top) / f, (Path("progress") / rel / f).as_posix())
+        return {"name": f"eszett-progress-{self.profile.get('id')}-{_today()}.zip", "zip_b64": base64.b64encode(buf.getvalue()).decode()}
+
     # -- requests ------------------------------------------------------------
 
     def _seen(self):
@@ -2603,6 +2661,8 @@ class DeutschAPI:
             return self.mind.handle("GET", path, query)
         if path == "tests" or path.startswith("tests/"):
             return self.tests.handle("GET", path, query)
+        if path == "progress/export":  # (before state.json is read: a file that can't be read may be why they export)
+            return 200, self.export_progress()
         with self.lock:
             st = self.state()
             self._migrate_clear(st, save=False)  # (the units passed before Unit clear keep their standing: written by a POST)

@@ -1,14 +1,20 @@
-"""Check the German curriculum: every unit file in language/content/units/ against the schema the app reads.
+"""Check the German curriculum: every unit file in language/content/units/ against the schema the app reads. With no
+units named, also how a learner's progress files are kept (language/app/deutsch.py, against a throwaway folder): the
+daily backup before the day's first write (the 14 newest days kept, a half-made copy cleared) and Export my progress.
 
-  python3 language/tools/check_deutsch.py            # all units
+  python3 language/tools/check_deutsch.py            # all units, and the progress files
   python3 language/tools/check_deutsch.py a1-01 a1-02
 
-Prints each problem as `unit: where: what`, and exits 1 if there were any.
+Prints each problem as `unit: where: what` (`progress: what`), and exits 1 if there were any.
 """
 
+import io
 import json
+import os
 import re
 import sys
+import tempfile
+import zipfile
 from collections import Counter
 from pathlib import Path
 
@@ -263,6 +269,71 @@ def check_wordbank(syllabus, levels):
     return out, " · ".join(sizes)
 
 
+def check_progress_files():
+    """The progress folder's safety: what goes wrong is listed (the checks in order)."""
+    sys.path.insert(0, str(ROOT.parent / "app"))
+    os.environ.setdefault("DEUTSCH_MIND_WORKER", "0")  # (no Learner Mind worker on a throwaway folder: it calls Claude)
+    import base64
+    import deutsch
+    out, n = [], 0
+
+    def want(ok, what):
+        nonlocal n
+        n += 1
+        if not ok:
+            out.append(what)
+
+    class Hub:
+        def publish(self, *a, **k):
+            pass
+    real_today = deutsch._today
+    read = lambda p: p.read_bytes() if p.is_file() else None  # noqa: E731
+    with tempfile.TemporaryDirectory() as tmp:
+        prog = Path(tmp) / "progress"
+        try:
+            de = deutsch.DeutschAPI(ROOT, Hub(), None, prog=prog, stt=None)
+            # The daily backup: before the day's first write, the small files as they stood; nothing for a new learner.
+            deutsch._today = lambda: "2026-01-01"
+            st = de.state()
+            de.save(st)
+            want(not (prog / "backups").exists(), "a learner with nothing saved yet gets no backup")
+            de.save_cards({"w:a": {"id": "w:a", "kind": "word", "de": "a", "state": "review"}})
+            before = {f: (prog / f).read_bytes() for f in ("state.json", "cards.json")}
+            deutsch._today = lambda: "2026-01-02"
+            st["settings"]["daily_minutes"] = 20
+            de.save(st)
+            day = prog / "backups" / "2026-01-02"
+            want(all(read(day / f) == b for f, b in before.items()), "the day's first write backs up state.json and cards.json as they were before it")
+            de.save_cards({})
+            want(read(day / "cards.json") == before["cards.json"], "…a later write that day leaves the backup as it is")
+            # The 14 newest days kept; a copy a crash left half made is cleared.
+            for d in range(3, 20):
+                deutsch._today = lambda d=d: f"2026-01-{d:02d}"
+                de.save(st)
+            (prog / "backups" / ".2026-01-05-crash").mkdir(parents=True)
+            deutsch._today = lambda: "2026-01-20"
+            de.save(st)
+            kept = sorted(p.name for p in (prog / "backups").iterdir())
+            want(kept == [f"2026-01-{d:02d}" for d in range(7, 21)], f"the 14 newest days are kept, a half-made copy cleared ({kept})")
+            # Export my progress: the folder as one zip, without the backups, a dot file or another learner's folder.
+            (prog / ".active").touch()
+            (prog / "profiles" / "p-2").mkdir(parents=True)
+            (prog / "profiles" / "p-2" / "state.json").write_text("{}")
+            (prog / "writing").mkdir(exist_ok=True)
+            (prog / "writing" / "w1.json").write_text("{}")
+            code, r = de.get("progress/export", {})
+            names = set(zipfile.ZipFile(io.BytesIO(base64.b64decode(r["zip_b64"]))).namelist())
+            want(code == 200 and r["name"].endswith(".zip") and {"progress/state.json", "progress/cards.json", "progress/writing/w1.json"} <= names
+                 and not any("backups" in x or "/." in x or "profiles" in x for x in names), f"Export my progress: the folder as a zip, only the learner's own ({sorted(names)})")
+            (prog / "state.json").write_text("{not json")
+            code, r = de.get("progress/export", {})
+            want(code == 200 and "progress/state.json" in zipfile.ZipFile(io.BytesIO(base64.b64decode(r["zip_b64"]))).namelist(),
+                 "…also when state.json can't be read")
+        finally:
+            deutsch._today = real_today
+    return out, n
+
+
 def main(ids):
     full = json.loads((ROOT / "syllabus.json").read_text(encoding="utf-8"))
     syllabus = {u["id"]: u for u in full["units"]}
@@ -282,6 +353,11 @@ def main(ids):
             print(f"wordbank: {problem}")
             bad += 1
         print(f"Words, cumulative: {sizes}")
+        problems, n = check_progress_files()
+        for problem in problems:
+            print(f"progress: {problem}")
+            bad += 1
+        print(f"Progress files: {n - len(problems)} of {n} checks hold")
     print(f"{len(paths)} unit(s), {bad} problem(s)")
     return 1 if bad else 0
 
