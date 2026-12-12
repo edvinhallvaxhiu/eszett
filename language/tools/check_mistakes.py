@@ -2,7 +2,8 @@
 read-time resolver that files every mistake record under a point (a grammar point's id or a kind), and what reads it
 (Today, Progress and Grammar rank the same points; "Practise this" and "See it explained" go where they should), against
 a throwaway progress folder. Also: what Claude is offered and how its "point" is checked (an id it wasn't offered falls
-back to the topic), the exercises that know their own point, and that reading old records never rewrites them.
+back to the topic), the exercises that know their own point, and that reading old records never rewrites them. And the
+mistake cards a text makes: a mistake made again whose card is known for good comes back into Review.
 
   python3 language/tools/check_mistakes.py
 """
@@ -11,6 +12,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -353,6 +355,69 @@ def check_claude_paths(de, prog):
           "a Playground card files its errors under the points its assessment named, when they're valid")
 
 
+def mistake_card(cid, wrong, right, **kw):
+    """A mistake card as the editor and Review leave it: kept, in review, with a memory."""
+    return {"id": cid, "kind": "mistake", "front": wrong, "back": right, "topic": "Dativ", "curated": True, "task": "fix", "prompt": wrong,
+            "answers": [right], "state": "review", "due": time.time() + 86400 * 30, "last": time.time() - 86400 * 9, "s": 30.0, "d": 5.0,
+            "reps": 5, "lapses": 0, "streak": 3, **kw}
+
+
+def check_again(de):
+    """A mistake made again that has a card (_mistake_again): known for good, it is back in Review due now with its memory
+    kept; merged, the card it was merged into comes back; dropped by the editor, nothing; in Review, nothing."""
+    cards = de.cards()
+    for k in [k for k in cards if k.startswith("m:")]:
+        del cards[k]
+    now = time.time()
+    cards["m:mit der zug"] = mistake_card("m:mit der zug", "mit der Zug", "mit dem Zug")
+    change = de._editor_log(cards["m:mit der zug"], "retired", "right three times in a row, the last after a week or more")
+    cards["m:mit der zug"].update(suspended=True, retired=now - 86400)
+    cards["m:mit die bahn"] = mistake_card("m:mit die bahn", "mit die Bahn", "mit der Bahn")
+    cards["m:mit der bahn"] = mistake_card("m:mit der bahn", "mit der Bahn", "mit der Bahn!", curated=True, suspended=True, merged_into="m:mit die bahn")
+    cards["m:mit die bahn"].update(suspended=True, retired=now - 86400)
+    cards["m:ich bin gegangen"] = mistake_card("m:ich bin gegangen", "ich bin gegangen", "ich ging", suspended=True, dropped="not a real mistake")
+    cards["m:in die schule"] = mistake_card("m:in die schule", "in die Schule", "in der Schule")
+    due = cards["m:in die schule"]["due"]
+    de.save_cards(cards)
+    curate = D.DeutschAPI.curate_async
+    D.DeutschAPI.curate_async = lambda self: None
+    try:
+        made = de._mistake_cards([{"wrong": "mit der Zug", "right": "mit dem Zug", "topic": "Dativ"},
+                                  {"wrong": "mit der Bahn", "right": "mit der Bahn!", "topic": "Dativ"},
+                                  {"wrong": "ich bin gegangen", "right": "ich ging", "topic": "Präteritum"},
+                                  {"wrong": "in die Schule", "right": "in der Schule", "topic": "Dativ"}], "writing 20261212-100000")
+    finally:
+        D.DeutschAPI.curate_async = curate
+    cards = de.cards()
+    c = cards["m:mit der zug"]
+    check(made == [] and not c.get("suspended") and not c.get("retired") and c["due"] <= time.time() and c["s"] == 30.0 and c["reps"] == 5
+          and c["streak"] == 3 and c["returned"].get("was") == "retired" and c["returned"].get("where") == "writing",
+          "a mistake known for good, made again: back in Review due now, its memory and its right answers in a row kept, its face saying where")
+    m = cards["m:mit die bahn"]
+    check(not m.get("suspended") and m["due"] <= time.time() and cards["m:mit der bahn"].get("merged_into") == "m:mit die bahn",
+          "…one merged into another card: that card comes back, the merged one stays merged")
+    check(cards["m:ich bin gegangen"].get("suspended") and cards["m:ich bin gegangen"].get("dropped") and "returned" not in cards["m:ich bin gegangen"],
+          "…one the card editor dropped: the drop stands")
+    check(cards["m:in die schule"]["due"] == due and "returned" not in cards["m:in die schule"], "…one in Review: left as it is")
+    row = next((r for r in de.editor_status()["recent"] if r["change"] == change), {})
+    check(row.get("back") is True, f"…and the change that retired it says it is back in the reviews, with no Undo ({row.get('back')})")
+    try:
+        de.editor_undo(change)
+        refused = False
+    except ValueError:
+        refused = True
+    check(refused, "…and its Undo is refused")
+    node = shutil.which("node")
+    if node:  # (review.js returnedText: what the card's face says)
+        js = (HERE.parent / "static" / "js" / "review.js").read_text(encoding="utf-8")
+        code = js[js.index("const RETURNED_WHERE"):js.index("\n", js.index("const returnedText"))]
+        code = code + js[js.index("\n", js.index("const returnedText")):].split(";\n", 1)[0] + ";\n"
+        done = subprocess.run([node, "-e", code + 'console.log(JSON.stringify([returnedText({why: "missed", where: "writing"}, {kind: "mistake"}), '
+                               'returnedText({why: "missed", where: "writing"}, {kind: "word"})]))'], capture_output=True, text=True)
+        out = json.loads(done.stdout) if done.returncode == 0 else None
+        check(out == ["you made it again in your writing", "your writing feedback named it"], f"…its face: \"Back in Review: you made it again in your writing\" ({out or done.stderr[:200]})")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="check-mistakes-"))
     try:
@@ -364,6 +429,7 @@ def main():
         check_resolver(de, de.state())
         check_records(de, prog)
         check_claude_paths(de, prog)
+        check_again(de)
         de.shutdown(stt=False)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

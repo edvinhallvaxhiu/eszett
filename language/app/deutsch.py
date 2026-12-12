@@ -416,8 +416,13 @@ def kept_out(c):
     return bool(c) and c.get("kind") == "word" and bool(c.get("suspended")) and bool(c.get("retired") or c.get("folded_into"))
 
 
+def _retired_mistake(c):
+    """A mistake card out of Review as known (`retired`: right three times in a row, the last after a week or more)."""
+    return bool(c) and c.get("kind") == "mistake" and bool(c.get("suspended")) and bool(c.get("retired"))
+
+
 # Why a word that had left Review is back in it (`returned.why`, shown on the card's face; removed by its next answer):
-# missed (got wrong in a Check, a level test, Vocabulary or a Words session), check (looked up in a text, added again,
+# missed (got wrong in a Check, a level test, Vocabulary or a Words session; a mistake card's: made again), check (looked up in a text, added again,
 # or named in writing feedback: worth asking again), asked (the learner brought it back: kept, never retired again by a
 # rule), host (the card it was practised inside was missed or left Review).
 # How often a request touches <progress>/.active (DeutschAPI._seen): often enough for the tidy-up's 15 quiet minutes,
@@ -4981,7 +4986,7 @@ class DeutschAPI:
         the card editor has turned them into clear exercises, merged them or dropped them (curate_async). One of a later
         level than the learner's is parked at once (from "pending": the editor still polishes it), so it never shows
         in Review while the editor fails or waits. Returns the ids of the cards it made (a mistake with a card already
-        makes none)."""
+        makes none: _mistake_again)."""
         cards, res, st = self.cards(), self._level_resolvers(), self.state()
         gate = self.gate_level(st)
         made = []
@@ -4991,6 +4996,7 @@ class DeutschAPI:
                 continue
             cid = "m:" + norm_key(wrong)[:120]
             if cid in cards:
+                self._mistake_again(cards, cid, src)
                 continue
             cards[cid] = {"id": cid, "kind": "mistake", "front": wrong, "back": right, "why": e.get("why"),
                           "topic": e.get("topic"), **({"point": e["point"]} if e.get("point") else {}), "src": src, "context": context_for(wrong) if context_for else None,
@@ -5003,6 +5009,27 @@ class DeutschAPI:
         self.save_cards(cards)
         self.curate_async()
         return made
+
+    def _mistake_again(self, cards, cid, src):
+        """A mistake made again that has a card already (cid): a card known for good (retired, right three times in a
+        row) is back in Review due now with its memory kept, as a word known for good comes back (_return, "missed": its
+        face says where); one merged into another card brings that card back so (it practises the mistake now); one the
+        card editor dropped stays dropped (it judged it no real mistake); one in Review, waiting for the editor, parked or
+        set aside stays as it is. Changes `cards` (the caller saves). -> the card that came back, or None."""
+        card, seen = cards.get(cid), set()
+        while card and card.get("suspended") and card.get("merged_into") and card["id"] not in seen:
+            seen.add(card["id"])
+            card = cards.get(card["merged_into"])
+        if not _retired_mistake(card) or any(card.get(k) for k in ("dropped", "merged_into", "leech")):
+            return None
+        now, where = _now(), str(src or "").split(" ")[0]
+        where = where if where in ("writing", "speaking") else ""
+        for k in ("suspended", "retired"):
+            card.pop(k, None)
+        card["due"] = now  # (state stays "review"; its streak too, so a right answer back retires it again, as a word's does)
+        card["returned"] = {"ts": now, "why": "missed", "was": "retired", **({"where": where} if where else {})}
+        self._cards_log("came back", [_card_name(card)], why="missed", via=where)
+        return card
 
     # -- the card editor ----------------------------------------------------------
 
@@ -5150,6 +5177,11 @@ class DeutschAPI:
         return (entry.get("before") or {}).get("kind") == "word" and entry.get("action") in ("retired", "fold")
 
     @staticmethod
+    def _mistake_out(entry):
+        """Whether an editor.jsonl entry retired a mistake card (right three times in a row)."""
+        return (entry.get("before") or {}).get("kind") == "mistake" and entry.get("action") == "retired"
+
+    @staticmethod
     def _merge_real(entry, live):
         """Whether a merge line's change reached cards.json and still stands: the daily tidy-up's (it names `into`) only
         while the card carries that line's change id (upkeep._merge: `merge_change`), the card editor's while the card is
@@ -5192,6 +5224,8 @@ class DeutschAPI:
                 row["back"] = "again"
             elif self._word_out(e) and not kept_out(cards.get(e["id"])):
                 row["back"] = True
+            elif self._mistake_out(e) and (e["id"] in newer or not _retired_mistake(cards.get(e["id"]))):  # (made again since: _mistake_again)
+                row["back"] = "again" if e["id"] in newer else True
             newer.add(e["id"])
             if len(recent) < 200:
                 recent.append(row)
@@ -5282,6 +5316,8 @@ class DeutschAPI:
                 return {"ok": True, "editor": self.editor_status()}
             if entry["action"] == "merge" and not self._merge_real(entry, live):
                 raise ValueError("That merge was never made, or is undone already.")
+            if self._mistake_out(entry) and not _retired_mistake(live):
+                raise ValueError("That card is already back in your reviews.")
             # Back as it was, but seen (the editor doesn't take it up again), keeping the reviews done since: its
             # memory is the live card's. A card it never kept shows as "fix this" (or, a phrase, "say it in German").
             restored = {**entry["before"], "curated": True, "suspended": False,
