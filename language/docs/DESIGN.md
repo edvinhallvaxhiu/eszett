@@ -93,7 +93,8 @@ practice only adds to what's done and right. Units whose Check was passed before
 **Test out.** On a unit not yet clear: the Check, a short conversation (5-8 turns, the mission's first four goals) and a
 short text (half the task's words), each scored as above; the talk needs at least five turns from the learner (one
 whose feedback couldn't be written isn't a try: it is scored once *Get feedback again* writes it, unless a later
-Test out talk was scored meanwhile), and a
+Test out talk was scored meanwhile), the text's Check again is feedback only (§6: a rewrite doesn't score the part, so
+each opening of the text starts afresh, also in Tandem), and a
 Check passed the usual way counts for the Check part. All three passed mark the unit clear (`tested_out`, with the
 scores) and put its words into Review as known: a review state with a stability of 21-35 days, due on days spread
 around that, never one of the day's new cards ("seeded"), nor a review sitting in Done today or a word known until its

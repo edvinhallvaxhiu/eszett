@@ -6599,9 +6599,10 @@ def _write_area(tmp, A, day):
     check(all(x in wj for x in ("params.get(\"free\") === \"1\"", "params.get(\"exam\")", "params.get(\"task\")", "openUnit(params.get(\"unit\"))",
                                 "renderOne(view, id, params.get(\"rewrite\") === \"1\")", "else if (nth >= 1 && nth <= p.tasks.length) writeTask(host, task(nth - 1))"))
           and ".task-row[data-unit=" not in wj, "…the Write page opens each: a unit's task without its row, free writing, the n-th task, a past text to write again")
-    check(all(x in wj for x in ("store.set(keptKey, { id: rec.id", "inTandem() && Date.now() - (kept.at || 0) < KEEP_MS", "else store.set(draftKey, \"\")",
-                                "rewrite_of: before", "if (box.value === kept.text) box.value = \"\"")),
-          "…in Tandem the Write page draws its last text with its feedback again when it comes back on stage; the manual course starts afresh (79)")
+    check(all(x in wj for x in ("if (keepsMarked(t)) store.set(keptKey, { id: rec.id", "keepsMarked(t) && Date.now() - (kept.at || 0) < KEEP_MS", "else store.set(draftKey, \"\")",
+                                "const keepsMarked = (t) => inTandem() && !t.testout;", "rewrite_of: before", "if (box.value === kept.text) box.value = \"\"")),
+          "…in Tandem the Write page draws its last text with its feedback again when it comes back on stage (Test out's text never: check_tests); "
+          "the manual course starts afresh (79)")
     check(wj.count("examMode: !!$(\".write-box\") && !writing?.rec") == 2 and "the Schreiben of the ${exam} Prüfung" in wj,
           "…a Prüfung's Schreiben says so in its page context, and is the exam until marked (82)")
     check("marked: markedLine(rec)" in wj and wj.count("${e.topic ? ` (${e.topic})` : \"\"}") == 2 and "summary: f.summary" in wj,

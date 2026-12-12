@@ -42,6 +42,10 @@ const taskText = (t) => `${[t.task_de, t.text, t.after].filter(Boolean).join("\n
     task practised on the Write page, so a practice text drawn again never makes its first marking a rewrite (feedback
     only, firstMarking) that counted for nothing; the other kinds keep the names they always had. */
 const draftName = (t) => `draft.${t.test ? `test.${t.test}` : t.unit || "free"}${t.testout ? ".testout" : ""}${t.kind === "pruefung" ? ".pruefung" : ""}.${(t.task_en || "").slice(0, 40)}`;
+/** Whether the text last marked on this task is kept to come back with its feedback (Tandem, KEEP_MS). Not Test out's:
+    a rewrite doesn't score the part, so a kept text would make every try at it feedback only for 12 hours. Each opening
+    of it starts afresh, as in the manual course. */
+const keepsMarked = (t) => inTandem() && !t.testout;
 
 /** t: the task ({task_de, task_en, points, min_words, unit?, level, kind?, label?, title?, testout?, minutes?, onDone?});
     t.rec: a past text of it to write again (its text in the box, its feedback under it: ?rewrite=1). */
@@ -80,7 +84,7 @@ export function writeTask(host, t) {
   if (t.rec) {
     if (!(kept?.id === t.rec.id && box.value)) box.value = t.rec.text || "";
     marked(t.rec);
-  } else if (kept?.id && inTandem() && Date.now() - (kept.at || 0) < KEEP_MS) {
+  } else if (kept?.id && keepsMarked(t) && Date.now() - (kept.at || 0) < KEEP_MS) {
     de("writing/" + kept.id).then(marked).catch(() => {});
   } else if (kept) {
     store.set(keptKey, null);
@@ -110,7 +114,7 @@ export function writeTask(host, t) {
       from = activeSecs();
       showFeedback($(".fb-host", host), rec, box);
       writing = { t, rec, host, fresh: true };
-      if (inTandem()) store.set(keptKey, { id: rec.id, at: Date.now(), text: box.value });
+      if (keepsMarked(t)) store.set(keptKey, { id: rec.id, at: Date.now(), text: box.value });
       else store.set(draftKey, "");
       t.onDone?.(rec);
       refreshBadges();

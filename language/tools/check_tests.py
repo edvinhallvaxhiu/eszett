@@ -226,6 +226,15 @@ console.log(JSON.stringify([draftName({...x, kind: "exam"}), draftName({...x, ki
         check(out == ["draft.free.Write an e-mail to a friend about your h", "draft.free.pruefung.Write an e-mail to a friend about your h",
                       "draft.a1-01.Hallo", "draft.test.t1.Hallo"] and "ownKey(draftName(t))" in wjs and "`${draftKey}.fb`" in wjs,
               f"…a Prüfung's task keeps its draft and last marked text apart from the same task practised, whose draft stays where it was ({out})")
+        # Test out's text is never kept to come back marked (Tandem): a rewrite doesn't score the part, so a kept text
+        # would make every try at it feedback only for 12 hours.
+        code = wjs[wjs.index("const keepsMarked = "):wjs.index("\n", wjs.index("const keepsMarked = ")) + 1] if "const keepsMarked = " in wjs else ""
+        done = subprocess.run([node, "-e", "let tandem = true; const inTandem = () => tandem;\n" + code + """const u = {unit: "a1-01", task_en: "Hallo"};
+const r = [keepsMarked(u), keepsMarked({...u, testout: true}), keepsMarked({kind: "pruefung", task_en: "x"})]; tandem = false; r.push(keepsMarked(u));
+console.log(JSON.stringify(r));"""], capture_output=True, text=True)
+        out = json.loads(done.stdout) if done.returncode == 0 else done.stderr[:200]
+        check(out == [True, False, True, False] and wjs.count("keepsMarked(t)") == 2 and "inTandem() && Date.now() - (kept.at" not in wjs,
+              f"…Test out's text isn't kept to come back marked, so a fresh try at it scores; other tasks' are, in Tandem only ({out})")
 
 
 def main():
