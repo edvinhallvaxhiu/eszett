@@ -6,7 +6,7 @@ podcast.json (the Coffee Break German lessons, each with the units it goes with;
 
 Progress (personal, git-ignored) in language/content/progress/:
   state.json      settings, each unit's steps and check, minutes per day, levels passed, skill evidence, mistakes,
-                  podcast lessons heard
+                  podcast lessons heard, the Grammar refresh's schedule per point and today's set (refresh)
   clock.json      the last two weeks' engaged stretches, the union every window's clock reports into (studytime.py)
   reviews.jsonl   every review answer: when, the card, the grade, how long it took, typed or spoken
   cards.json      the review queue: every card and its FSRS memory (srs.py)
@@ -68,12 +68,17 @@ LEVEL_PARTS = ("written", "lesen", "hoeren", "sprechen", "schreiben")
 EXAM_PARTS = (*LEVEL_PARTS, "sprachbausteine")  # (telc's extra part: kept, but a Goethe-shaped pass doesn't need it)
 CORE_EXERCISES = 10  # a grammar point's exercises in its step (common.js too)
 MIX_SET = 12
+# The Grammar refresh (#/de/refresh, refresh_set): a day's few questions on earlier grammar, one per point due. A point
+# answered right comes back after the next gap of the ladder, one missed starts the ladder again (state.json refresh.pts).
+REFRESH_SET = 6
+REFRESH_LADDER = (1, 3, 7, 16, 35, 90)  # days
+REFRESH_SEEN_DAYS = 7  # an exercise answered anywhere this recently is "just seen": another of the point's is picked where there is one
 EXAM_TRIES = 5  # a Prüfung set's tries kept with the answers picked (state.json levels.<L>.sets.<id>), for Tandem's teacher
 # What a tutor's ```action block may offer (DeutschAPI._action).
 ACTION_MINUTES = (20, 40, 60, 90)  # the daily time
 SESSION_MINUTES = (10, 20, 30, 45, 60)  # a Playground session (Playground.new)
 ACTION_PAGES = {"": "Today", "path": "Course", "review": "Review", "review/cards": "Review", "vocab": "Vocabulary", "grammar": "Grammar", "grammar/cards": "Explainers", "grammar/sheets": "Cheat sheets", "tests": "Practice tests",
-                "speak": "Speak", "input": "Listen & read", "write": "Write", "playground": "Playground", "drills": "Saved",
+                "refresh": "Grammar refresh", "speak": "Speak", "input": "Listen & read", "write": "Write", "playground": "Playground", "drills": "Saved",
                 "progress": "Progress", "mind": "Memories", "mind/wiki": "Memories", "settings": "Settings"}
 SETTINGS = {
     "daily_minutes": 60,     # the Today plan's budget
@@ -742,9 +747,10 @@ class DeutschAPI:
     def log_answer(self, where, ok, req=None, key=None):
         """One graded exercise in answers.jsonl ({ts, where, ok, key?, topic?, item?, answer?, expected?, point?, judged?}): no log
         line, so the course's own activity list stays as it was. where: "unit:<id>" (a unit's grammar), "read:<unit>" (its
-        text's questions), "grammar:<unit>/<point>", "sheet:<sheet>/<block>", "mix:<unit>", "explainer:<card>" or
-        "input:<text>" (a Listen & read text's questions). Tandem counts them as progress (Agentic.ACTIVITY "answer"):
-        submitted with its page's work, or told with the learner's next message. key: the exercise on its page; with
+        text's questions), "grammar:<unit>/<point>", "sheet:<sheet>/<block>", "mix:<unit>", "explainer:<card>",
+        "input:<text>" (a Listen & read text's questions) or "refresh" (the Grammar refresh, with its point). Tandem
+        counts them as progress (Agentic.ACTIVITY "answer"): submitted with its page's work, or told with the learner's
+        next message. key: the exercise on its page; with
         the page's request (req) the rest: its topic, what it asked, what the learner answered and the key (common.js
         exercise: the submission tells the teacher what was missed), and judged, Claude's word on an answer given a moment
         ago ("I think mine is right too"), which Tandem reads as that answer's verdict, not one more answer."""
@@ -754,7 +760,7 @@ class DeutschAPI:
         clip = lambda v, n: " ".join(str(v).split())[:n] if isinstance(v, (str, int, float)) and not isinstance(v, bool) and str(v).strip() else None
         more = {"key": clip(key, 60), "topic": clip(req.get("topic"), 80), "item": clip(req.get("item"), 160),
                 "answer": clip(req.get("answer"), 120), "expected": clip(req.get("expected"), 120),
-                # (the grammar rule it was on, "<unit>/<id>", where the page knows it: a mixed review's item)
+                # (the grammar rule it was on, "<unit>/<id>", where the page knows it: a mixed review's item, the Grammar refresh's)
                 "point": req["point"] if isinstance(req.get("point"), str) and re.fullmatch(r"[a-z0-9-]{1,30}/[a-z0-9-]{1,60}", req["point"]) else None}
         row = {"ts": _now(), "where": where, "ok": bool(ok), **{k: v for k, v in more.items() if v},  # (ts not rounded: Tandem's cursors compare it with log lines' times)
                **({"judged": True} if req.get("judged") is True else {})}
@@ -3314,7 +3320,7 @@ class DeutschAPI:
                 label = {"review": "Review", "vocab": "Vocabulary", "exercises": title or "Exercises"}[what]
                 self.log("sitting", f"{label} · {n} answered · {min(wrong, n)} wrong", what=what, n=n, wrong=min(wrong, n),
                          **({"secs": secs} if secs else {}), **({"title": title} if title else {}),
-                         **({"where": where} if re.fullmatch(r"(unit|grammar|sheet|explainer|input):[\w/.-]{1,80}", where) else {}),
+                         **({"where": where} if re.fullmatch(r"(unit|grammar|sheet|explainer|input):[\w/.-]{1,80}|refresh", where) else {}),
                          **({"href": href} if re.fullmatch(r"#/de/[\w/?=&.:-]{0,160}", href) else {}))
                 return 200, {"ok": True}
             if m := re.fullmatch(rf"level/({LEVEL_RX})/part", path):
@@ -3344,6 +3350,15 @@ class DeutschAPI:
                 self.level_part(st, lvl, part, score, f"{lvl} exam set", **extra)
                 self.save(st)
                 return 200, {"parts": self.level_parts(st, lvl)}
+            if path == "refresh":
+                # Today's Grammar refresh: made the first time it is opened today and kept, so it stays the same all day.
+                had = (st.get("refresh") or {}).get("today")
+                out = self.refresh_set(st)
+                if st["refresh"].get("today") is not had:
+                    self.save(st)
+                return 200, out
+            if path == "refresh/answer":
+                return 200, self.refresh_answer(st, req or {})
             if m := re.fullmatch(r"mix/([a-z0-9-]+)", path):
                 # A mixed review of the last units, done: the score, and what it got wrong as mistakes.
                 score = float(req.get("score") or 0)
@@ -4238,6 +4253,113 @@ class DeutschAPI:
         rec = (st.get("mix") or {}).get(uid, {})
         return {"items": items, "units": units, "best": rec.get("best"), "tries": rec.get("tries") or []}
 
+    # -- the Grammar refresh: earlier grammar back at spaced intervals (DESIGN §2.2) ----------------------------------------
+
+    def refresh_due(self, st):
+        """The grammar points due in the Grammar refresh today, as [(unit, its grammar point)] in course order: every
+        point of a unit whose Check is passed (or tested out of), and those of the current unit whose step's exercises
+        are all answered, that has an exercise to ask with and whose day (state.json refresh.pts "<unit>/<id>": {step,
+        due, last}) has come. A point never asked here is due (no entry)."""
+        sched, today, cur, out = (st.get("refresh") or {}).get("pts") or {}, _today(), self.current_unit(st), []
+        for uid in self.order:
+            passed = self._mastered(st, uid)
+            u = self.unit(uid) if passed or uid == cur else None
+            ex = (st["units"].get(uid) or {}).get("ex") or {}
+            for g in (u or {}).get("grammar") or []:
+                core = range(min(CORE_EXERCISES, len(g["exercises"])))
+                if g["exercises"] and (passed or all(f"{g['id']}:{i}" in ex for i in core)) and str((sched.get(f"{uid}/{g['id']}") or {}).get("due") or "") <= today:
+                    out.append((uid, g))
+        return out
+
+    def _seen_items(self, days=REFRESH_SEEN_DAYS):
+        """What was asked lately anywhere (answers.jsonl's `item`, from its end): {item text: when last answered}."""
+        out, since = {}, _now() - days * 86400
+        try:
+            with open(self.prog / "answers.jsonl", "rb") as f:
+                f.seek(0, 2)
+                size = f.tell()
+                f.seek(max(0, size - 400_000))
+                lines = f.read().decode("utf-8", "replace").splitlines()[1 if size > 400_000 else 0:]  # (the first may be cut)
+        except OSError:
+            return out
+        for line in lines:
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(r, dict) and r.get("item") and float(r.get("ts") or 0) >= since:
+                out[r["item"]] = max(out.get(r["item"], 0), float(r["ts"]))
+        return out
+
+    def refresh_set(self, st):
+        """Today's Grammar refresh (POST refresh): {day, items: [{point "<unit>/<id>", unit, unit_title, topic, ex}],
+        answered: {i: ok}, due: points due beyond it}. Made once a day and kept in state.json (refresh.today), so it
+        stays the same while it is answered and the schedule moves; the caller saves. No model call: one exercise for
+        each of up to REFRESH_SET points due (refresh_due), those the mistakes mark as weak first (top_mistakes), then the
+        longest overdue, then those never asked here; the exercise from the unit's own (every one, not only the step's)
+        and the rule's fresh set, one not answered anywhere in the last REFRESH_SEEN_DAYS days where the point has one."""
+        rec, today = st.setdefault("refresh", {}), _today()
+        cur = rec.get("today") if isinstance(rec.get("today"), dict) else None
+        due = self.refresh_due(st)
+        if cur and cur.get("day") == today:
+            mine = {x["point"] for x in cur["items"]}
+            return {**cur, "due": sum(1 for uid, g in due if f"{uid}/{g['id']}" not in mine)}
+        weak = [f"{m['unit']}/{m['point']}" for m in self.top_mistakes(st, 40, gate=self.gate_level(st)) if m.get("kind") == "grammar"]
+        sched = rec.get("pts") or {}
+        last = lambda uid, gid: ((st["units"].get(uid) or {}).get("ex_ts") or {}).get(gid) or 0
+        # (after the weak: a point on the ladder whose day has come, the longest overdue first, so the backlog of points
+        # never asked doesn't hold the spacing up; then those, the one practised longest ago first)
+        on = lambda x: str((sched.get(f"{x[0]}/{x[1]['id']}") or {}).get("due") or "")
+        due.sort(key=lambda x: (weak.index(f"{x[0]}/{x[1]['id']}") if f"{x[0]}/{x[1]['id']}" in weak else len(weak),
+                                not on(x), on(x), last(x[0], x[1]["id"])))
+        fresh, seen, items = _read_json(self.prog / "generated" / "fresh.json", {}), self._seen_items(), []
+        said = lambda e: " ".join(str(e.get("prompt") or " / ".join(map(str, e.get("words") or []))).split())[:160]  # (log_answer's item)
+        for uid, g in due:
+            key = f"{uid}/{g['id']}"
+            pool = [e for e in [*g["exercises"], *((fresh.get(key) or {}).get("exercises") or [])]
+                    if isinstance(e, dict) and e.get("type") != "free" and _valid_exercise(e)]  # (a free answer is Claude's to mark)
+            if not pool:
+                continue
+            random.Random(f"{key}:{today}").shuffle(pool)
+            items.append({"point": key, "unit": uid, "unit_title": self.meta[uid].get("title") or uid, "topic": g["title"],
+                          "ex": min(pool, key=lambda e: seen.get(said(e), 0))})  # (the first not seen lately, else the longest ago)
+            if len(items) >= REFRESH_SET:
+                break
+        made = {"day": today, "items": items, "answered": {}}
+        if items:  # (none due: nothing kept, so a unit passed later today brings its points in)
+            rec["today"] = made
+        return {**made, "due": max(0, len(due) - len(items))}
+
+    def refresh_answer(self, st, req):
+        """One answer in today's Grammar refresh (POST refresh/answer {i, ok, item, answer, expected, judged?}): the
+        point's schedule moves (right: the next gap of REFRESH_LADDER; wrong: back to its start, due tomorrow), and it is
+        recorded as the unit's exercises are, under its point: the mistakes (_mistake) and answers.jsonl (where
+        "refresh", with the point). An answer is counted once; Claude's word that a wrong one is right after all
+        ("judged") makes it right."""
+        cur = (st.get("refresh") or {}).get("today")
+        i = req.get("i")
+        if not isinstance(cur, dict) or cur.get("day") != _today():
+            raise LookupError("Today's Grammar refresh is a new one: open it again.")
+        if not (isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(cur["items"])):
+            raise ValueError('"i" is the question\'s number.')
+        it, ok, was = cur["items"][i], bool(req.get("ok")), cur["answered"].get(str(i))
+        if was is not None and not (req.get("judged") is True and ok and was is False):
+            return {"ok": True, "answered": cur["answered"]}  # (counted already)
+        pts = st["refresh"].setdefault("pts", {})
+        if was is None:
+            it["was"] = pts.get(it["point"])  # (the point as it stood before this set: a judged answer redoes the move from it)
+        step = int((it.get("was") or {}).get("step") or 0) if ok else 0
+        gap = REFRESH_LADDER[min(step, len(REFRESH_LADDER) - 1)] if ok else 1
+        pts[it["point"]] = {"step": step + 1 if ok else 0, "due": (dt.date.today() + dt.timedelta(days=gap)).isoformat(), "last": int(_now())}
+        cur["answered"][str(i)] = ok
+        uid, gid = it["point"].split("/")
+        if uid in self.meta:
+            self._unit_prog(st, uid).setdefault("ex_ts", {})[gid] = int(_now())  # (the point's "last practised")
+        self._mistake(st, it["topic"], ok=ok, src=f"refresh:{uid}", key=f"refresh:{cur['day']}:{i}:{'ok' if ok else 'x'}", point=gid)
+        self.save(st)
+        self.log_answer("refresh", ok, {**req, "topic": it["topic"], "point": it["point"]}, key=f"{cur['day']}:{i}")
+        return {"ok": True, "answered": cur["answered"]}
+
     def plan(self, st, cs, cur, cards=None, nb=None):
         """Today's blocks for the daily budget, most important first. cards, nb: the overview's (not read again).
         New words (the unit's, then the word bank's) only as far as today's new-card budget goes (new_budget)."""
@@ -4286,6 +4408,12 @@ class DeutschAPI:
             lvl = cleared[-1] if cleared and not self.level_parts(st, cleared[-1])["complete"] else None
             if lvl:
                 blocks.insert(1 if blocks and blocks[0]["kind"] == "review" else 0, {"kind": "test", "title": f"Prüfung {lvl}", "sub": "you've cleared the level's units", "minutes": 30, "href": f"#/de/level/{lvl}"})
+        # Earlier grammar back at spaced intervals (refresh_set): one line while points are due and today's set isn't done.
+        rf = (st.get("refresh") or {}).get("today")
+        rn = len(rf["items"]) - len(rf.get("answered") or {}) if isinstance(rf, dict) and rf.get("day") == _today() else min(REFRESH_SET, len(self.refresh_due(st)))
+        if rn > 0:  # (about 40 seconds a question: six are about 4 min)
+            blocks.append({"kind": "refresh", "title": f"Grammar refresh: {rn} question{'s' if rn != 1 else ''}", "sub": "earlier units' grammar, back when it's due",
+                           "minutes": max(1, round(rn * 2 / 3)), "href": "#/de/refresh"})
         spoke = today.get("speak", 0)
         # (Speaking needs a download, and something to say: from the end of the first unit.)
         if spoke < 10 and any(self.unit_status(st, u)["done"] for u in self.order[:1]) and (cur or {}).get("id") != self.order[0]:
@@ -6034,7 +6162,8 @@ Cheat sheets #/de/grammar/sheets/<level> (a level's grammar on one printable pag
 (only with a block id <app-context> gives: the cheat sheet page lists them in brackets, a block's practice page has its \
 own), Speak #/de/speak, \
 Listen & read #/de/input, Write #/de/write, Playground #/de/playground, Saved #/de/drills, Progress #/de/progress, \
-Memories #/de/mind, Settings #/de/settings, Prüfung #/de/level/<L>, mixed review #/de/mix/<unit>, Practice tests \
+Memories #/de/mind, Settings #/de/settings, Prüfung #/de/level/<L>, mixed review #/de/mix/<unit>, Grammar refresh \
+#/de/refresh (today's questions on earlier grammar), Practice tests \
 #/de/tests (mock exams the learner uploaded, e.g. a telc Übungstest; one test #/de/tests/<id>, with an id <app-context> gives).
 - Offer an action, as a fenced block on its own, tagged `action`, holding one JSON object:
 ```action

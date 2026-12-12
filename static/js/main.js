@@ -39,6 +39,8 @@ route(/^\/de\/tests$/, (v) => import("/language/js/tests.js").then((m) => m.rend
 route(/^\/de\/tests\/([a-z0-9-]+)(?:\?part=([a-z0-9-]+))?$/, (v, id, part) => import("/language/js/tests.js").then((m) => m.renderTest(v, id, part)));
 route(/^\/de\/tests\/([a-z0-9-]+)\/([a-z0-9-]+)(?:\?(.*))?$/, (v, id, part, q) => import("/language/js/tests.js").then((m) => m.renderPart(v, id, part, q)));
 route(/^\/de\/mix\/([a-z0-9-]+)(?:\?try=(\d+))?$/, (v, id, at) => import("/language/js/mix.js").then((m) => m.render(v, id, at)));
+// (today's questions on earlier grammar, each point back at spaced intervals: deutsch.py refresh_set)
+route(/^\/de\/refresh$/, (v) => import("/language/js/refresh.js").then((m) => m.render(v)));
 route(/^\/de\/progress$/, (v) => import("/language/js/progress.js").then((m) => m.render(v)));
 route(/^\/de\/mind$/, (v) => import("/language/js/mind.js").then((m) => m.render(v)));
 route(/^\/de\/mind\/wiki(?:\/(.+))?$/, (v, path) => import("/language/js/mindwiki.js").then((m) => m.render(v, path)));
