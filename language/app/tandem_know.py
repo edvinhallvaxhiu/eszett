@@ -316,11 +316,12 @@ def words_today(words, cards, nb):
 
 
 def word_states(de, words, st=None):
-    """A list of words by where each stands, by the unit's words measure (deutsch.unit_skills): held (in Review, a
-    stability of CLEAR_WORD_S days or more, no Again in its last CLEAR_WORD_LAST answers, not set aside; a word known
-    for good or practised inside another card is held too: deutsch.kept_out), met but not
-    held yet, set aside by Review, not met. -> {held, met, aside, new}: lists of the words' German."""
-    from deutsch import norm_key, _known, CLEAR_WORD_S, kept_out
+    """A list of words by where each stands, by the unit's words measure (deutsch.unit_skills, word_held): held (in
+    Review, a stability of CLEAR_WORD_S days or more, no Again in its last CLEAR_WORD_LAST answers, not set aside, and
+    answered in Review on a later day than it was learnt; a word Test out seeded, known for good or practised inside
+    another card is held too), met but not held yet, set aside by Review, not met. -> {held, met, aside, new}: lists of
+    the words' German."""
+    from deutsch import norm_key, _known, word_held
     data = de._clear_data(st or de.state())
     cards = data["cards"]
     out = {"held": [], "met": [], "aside": [], "new": []}
@@ -330,7 +331,7 @@ def word_states(de, words, st=None):
             out["new"].append(w["de"])
         elif c.get("suspended") and c.get("leech"):
             out["aside"].append(w["de"])
-        elif (not c.get("suspended") or kept_out(c)) and c.get("state") == "review" and (c.get("s") or 0) >= CLEAR_WORD_S and 1 not in (data["last"].get(c["id"]) or []):
+        elif word_held(c, data["last"].get(c["id"])):
             out["held"].append(w["de"])
         else:
             out["met"].append(w["de"])
@@ -366,8 +367,8 @@ def step_words(k):
             "head": [f"Learn: up to {k.st['settings'].get('word_group') or 15} words (their setting) met one at a time (heard, with its example), then each typed from the English in rounds until it "
                      f"was right 3 times (a noun with its article; a miss takes one back and is typed again correctly). At most their "
                      f"new-words limit a day{lim}, the rest wait for the next days; saved every 5.",
-                     "Each word then comes back in Review; the section counts the words held there (stable 3+ days, no Again in the last "
-                     "3, not set aside): days, not one sitting. Submit sends the batches with the words missed the first time "
+                     "Each word then comes back in Review; the section counts the words held there (answered on a later day than it was "
+                     "learnt, stable 3+ days, no Again in the last 3, not set aside): never the day it is learnt. Submit sends the batches with the words missed the first time "
                      "(get_result handin:… lists them all)."],
             "parts": [_part("learn", "Learn a batch", _today_line(batch, unseen, nb), k.done_mark("words") or "", part_href(k.uid, "words")),
                       _part("list", f"All {len(words)} words (the page's list)", "; ".join(f"{name} ({len(ws[key])}): {_names(ws[key])}" for key, name in
@@ -1127,7 +1128,7 @@ def cat_review(ag, id=None, **_):
              "correct the sentence; one from a conversation is answered aloud) and phrases. Typed, or said (Say it); a word and a "
              "rewritten mistake are marked by their answer, the rest they grade (Again, Hard, Good, Easy). A sitting takes 60 at most.",
              f"Now: {now}",
-             f"Cards: {cs['total']}; {cs['known']} words known (stable 3+ weeks; a unit's words count as held from 3 days); "
+             f"Cards: {cs['total']}; {cs['known']} words known (stable 3+ weeks; a unit's words count as held from 3 days and an answer on a later day); "
              f"{cs['mistakes']} mistake cards."]
     if cs.get("retired"):
         lines.append(f"Known for good ({cs['retired']}): never forgotten and next review 100 days or more away, so out of Review; still "
@@ -1143,7 +1144,7 @@ def cat_review(ag, id=None, **_):
         # (the words that have a sentence to be asked in, not the ones that could: a word with none is asked alone)
         n = sum(1 for c in cards.values() if sentences.evolved(c, ctx) and sentences.pool(de, c, ctx))
         if n:
-            lines.append(f"Asked inside a sentence ({n}): words held 3+ weeks of a level behind theirs ({ctx['gate']}) take turns with "
+            lines.append(f"Asked inside a sentence ({n}): words known (3+ weeks) of a level behind theirs ({ctx['gate']}) take turns with "
                          "being asked alone, in sentences of a later level (their setting, on #/de/settings).")
     if up and (any(up.get(k) for k in ("retired", "unfolded", "merged", "folded", "sentences")) or up.get("error")):
         from upkeep import summary
@@ -2136,6 +2137,9 @@ def res_handin(ag, key):
     missed = [w for r in rows if r.get("type") == "words" for w in (r.get("missed") or []) if isinstance(w, str)]
     if missed:
         out.append("Words missed the first time: " + ", ".join(dict.fromkeys(missed)))
+    slipped = [w for r in rows if r.get("type") == "words" for w in (r.get("slipped") or []) if isinstance(w, str)]
+    if slipped:  # (right the first time, then missed in a later round: the words that took long)
+        out.append("Right the first time, then missed in a later round: " + ", ".join(dict.fromkeys(slipped)))
     out += [x[0].upper() + x[1:] for x in ag._cards_lines([r for r in rows if r.get("type") in ("leech", "cards")])]
     # (the Speak step's drills: each run's sentences said, the ones missed are its drill's result; Say it again after a
     # conversation; what they say they did outside, each item's latest line; the words looked up in a text)

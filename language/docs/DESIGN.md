@@ -71,7 +71,7 @@ unit's title, each linking to its step:
 
 | Skill | Score (0-1) | Bar |
 | --- | --- | --- |
-| Words | the share of the unit's words held: a card in review, stability ≥ 3 days, no Again in its last 3 answers (a word known for good, §5, is held) | 75% |
+| Words | the share of the unit's words held: a card in review, stability ≥ 3 days, no Again in its last 3 answers, and answered in Review on a later day than it was learnt (so never on the day of its Words session; read from the card's answers and dates, `deutsch.word_held`). A word known for good (§5) or put in by Test out is held without that later answer | 75% |
 | Grammar | the share right of the unit's exercises (the step's and the fresh ones), over at least 60% of them | 75% |
 | Read & listen | the step done (it's marked once every question is answered; the score is kept from now on) | done |
 | Speak | the best conversation on the unit: the goals met (the mission's pass rule, §4: 4 of 5, 6 of 8), less its mistakes on the unit's grammar per turn (one dropped as misheard isn't counted; one mostly typed, §4, scores 0) | 0.7 (≤ 3 in 10 turns) |
@@ -319,7 +319,7 @@ One queue for every kind of card:
 | Card | Front | You answer |
 | --- | --- | --- |
 | Word | English + hint (noun: with der, die or das; verb…) | the German, typed, a noun with its article (its plural is shown after the answer, never asked) |
-| Word in a sentence (a word held 3+ weeks, of a level behind yours, in turn) | the English, and a German sentence of a later level with a gap | the word in the form the sentence needs |
+| Word in a sentence (a word known, 3+ weeks, of a level behind yours, in turn) | the English, and a German sentence of a later level with a gap | the word in the form the sentence needs |
 | Phrase | an English situation ("ask for the bill") | the German phrase |
 | Mistake, or a phrase the card editor rewrote | say it in German, fill the gap, or correct this sentence | the German, checked against every accepted answer |
 
@@ -364,12 +364,16 @@ marks it `"ahead": true`, and Today counts it as a review card answered, once.
   push them over the cap. With no review limit there's no room to keep: the budget is `daily_new`. With `daily_new`
   at 0 (the server takes 0 to 100) new words are off, and Today and the unit say it's the learner's setting.
 - *How a word is learnt.* In a unit's Words step, a word bank pack and the teacher's words card alike (`common.js
-  wordRounds`): up to 15 words (the setting `word_group`, "New words at a time": 5 at least; a longer batch goes in even groups) are met one at a time (heard, with an example), then each is typed from its English in
+  wordRounds`): a group of words, 15 by default (the setting `word_group`, "New words at a time": Settings offers 5 to 30,
+  the server takes 5 to 100; a longer batch goes in even groups of that many at most), is met one at a time (heard, with an example), then each is typed from its English in
   shuffled rounds until it has been right 3 times. A miss takes one right answer back, never resets the count and is
   typed once correctly before going on (only the first answer to an asking counts); the
   same word never comes twice running, and when one word is left a learnt one is asked in between, so its last answer
-  is recalled and not copied. A word is saved once it gets there. Its first answer sets its first review: missed is
-  Again; right, quick and never missed after is Easy; else Good.
+  is recalled and not copied. A word is saved once it gets there (in a unit or a pack: every 5 words, at the batch's
+  end and as the page closes, so a reload loses none, and the server takes a word once; a batch under way is kept in
+  the browser for that page and learner, and started again the same day it goes on where it was, no word met again).
+  Its first answer sets its first review: missed is Again, right is Good. Never Easy: a word typed minutes after it was
+  shown says little about whether it will last, and Easy would put its first review 16 days out (Good: 3).
 - *What counts.* New vocabulary: a unit's Words step, a word bank pack, and words and phrases the learner adds (the word
   popup, a reader's glossary, a Playground words card, a debrief's phrase upgrades, the tutor's *Add to Review*). The
   learner's own mistakes (from a debrief or a text, once the card editor keeps them) don't use the words' budget, which
@@ -483,7 +487,7 @@ folds are decided by the code alone. In order:
    nor a word back and not answered since).
 3. *Merge*, with no call to Claude: mistake cards in review, or phrase cards in review (a phrase is never merged with a
    mistake, which retires after three right answers and would take the phrase out with it), settled (no learning step,
-   no lapse not yet held three weeks again), that are one exercise by their German (`upkeep.same_exercise`: one German
+   no lapse not yet stable three weeks again), that are one exercise by their German (`upkeep.same_exercise`: one German
    sentence answers both, the same answer or a gap filled into the other's answer; two gap cards only with the same
    prompt, the gap in the same place, a space or a full stop more aside; cards of two tasks never, since they ask
    different things of one sentence: "Ich ___ der Frau." the verb, "Ich danke die Frau." the dative, and putting
@@ -503,7 +507,7 @@ folds are decided by the code alone. In order:
    gives it (not due today, no "back in Review"; counted in the day's `unfolded`). The merge's line keeps each such
    word as it was (`folds`), so the merge's Undo folds it back into the card it was in, while it is still as the merge
    left it.
-4. *Fold*: a verb, adjective or adverb held three weeks, never forgotten and not kept, whose own next review is within
+4. *Fold*: a verb, adjective or adverb known (stable three weeks), never forgotten and not kept, whose own next review is within
    30 days (`FOLD_DUE_DAYS`: a fold of a word not due for months saves nothing) and that is not a Test-out word nobody
    has answered since (`_seed_only`), is practised inside a phrase card
    (`suspended`, `folded_into`, `folded`; its memory frozen) when that card is a *say it in German* in review with no
@@ -541,7 +545,7 @@ the words known for good and those practised inside a phrase card (and those set
 the link to *Your cards*.
 
 **Words asked in sentences.** Cards grow with the learner's level (`sentences.py`, setting *Old words asked in
-sentences*, `evolve_cards`, on by default). A word card held three weeks (`MATURE_DAYS`, the app's "known"), a noun,
+sentences*, `evolve_cards`, on by default). A word card known (stable three weeks, `MATURE_DAYS`), a noun,
 verb, adjective or adverb in review, whose level is behind the learner's (`gate_level`), is asked in turn inside a German
 sentence of a later level: the English large (`sentences.prompt_en`: its notes in brackets kept, such as "to live
 (reside)" or "to go (on foot)", which tell it from another word with the same English, unless a note names the word's

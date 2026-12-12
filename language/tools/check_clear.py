@@ -1,5 +1,6 @@
 """Check Unit clear (language/app/deutsch.py unit_skills, CLEAR_BARS, DESIGN §3) against a throwaway progress folder: each
-skill's score against its bar (words held: in review, stability CLEAR_WORD_S days or more, no Again in the last answers;
+skill's score against its bar (words held: in review, stability CLEAR_WORD_S days or more, no Again in the last answers,
+answered in Review on a later day than learnt unless Test out seeded it or it left Review as known;
 grammar: right over at least CLEAR_GRAMMAR_COVER of the exercises; read: the step done, its score kept; speak and
 write: the best conversation or text on the unit, its goals or length, less its mistakes on the unit's grammar per turn
 or sentence; check: passed), a step marked done before scores were kept counting; unit_status's "clear" next to
@@ -63,11 +64,11 @@ class Fake:
 
 
 def word_cards(de, uid, n, s=10.0, state="review"):
-    """The first n words of the unit as cards in `state`, with stability s."""
+    """The first n words of the unit as cards in `state`, with stability s: learnt ten days ago, last answered yesterday."""
     cards = de.cards()
     for w in de.unit(uid)["words"][:n]:
         c = de.word_card(w, uid)
-        c.update(state=state, s=s, d=5.0, due=time.time() + 5 * DAY, last=time.time() - DAY, reps=3, lapses=0)
+        c.update(state=state, s=s, d=5.0, due=time.time() + 5 * DAY, last=time.time() - DAY, reps=3, lapses=0, added=time.time() - 10 * DAY)
         cards[c["id"]] = c
     de.save_cards(cards)
 
@@ -153,6 +154,29 @@ def run(prog, fake):
         for _ in range(deutsch.CLEAR_WORD_LAST):
             f.write(json.dumps({"ts": time.time(), "id": w0["id"], "grade": 3, "was": "review"}) + "\n")
     check("held again once the Again is older than the last answers", de.unit_skills(de.state(), uid)["words"]["ok"])
+    # …and only once answered in Review on a later day than it was learnt: a Words session alone, however it went, isn't
+    # (deutsch.word_held, recalled_later: read from the card's reps, last, intro or added, so old cards count as they are)
+    held = lambda: de.unit_skills(de.state(), uid)["words"]["held"]
+    base, now = held(), time.time()
+    for k, (what, fields, ok) in enumerate((
+            ("learnt today in a Words session, Good, stable 3 days: not held yet", dict(reps=1, last=now - 60, added=now - 60, s=3.17), False),
+            ("…learnt today, Easy before that was capped: not held yet", dict(reps=1, last=now - 60, added=now - 60, s=15.69), False),
+            ("…answered again the same day: not held yet", dict(reps=2, last=now - 30, added=now - 60, s=4.46), False),
+            ("…answered in Review on a later day: held", dict(reps=2, last=now - 60, added=now - 4 * DAY, s=8.0), True),
+            ("…started from the queue (intro) the day of its Words session, answered the same day: not held", dict(reps=2, last=now - 30, added=now - 9 * DAY, intro=now - 60, s=4.46), False),
+            ("an old card with no intro or added and two answers: held (its answers alone)", dict(reps=2, last=now - DAY, added=None, s=8.0), True),
+            ("a word Test out seeded, never answered since: held, as before", dict(reps=1, last=now - 60, added=now - 60, s=25.0, seeded="testout", seeded_at=now - 60), True),
+            ("a word known for good: held, as before", dict(reps=1, last=now - 60, added=now - 60, s=120.0, suspended=True, retired=now), True))):
+        cards = de.cards()
+        c = cards["w:" + deutsch.norm_key(u["words"][0]["de"])]
+        keep = dict(c)
+        c.update(fields)
+        de.save_cards(cards)
+        check(what, held() == base - (not ok), f"{held()} of a base of {base}")
+        cards[c["id"]] = keep
+        de.save_cards(cards)
+    check("the Words step's own save makes no word held the day it is learnt (a unit's words learnt today)",
+          not any(deutsch.word_held(c, []) for c in [deutsch.srs.review({"state": "new", "added": now}, g, now=now) for g in (3, 4)]))
 
     # -- grammar: right over at least CLEAR_GRAMMAR_COVER of the exercises
     st = de.state()

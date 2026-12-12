@@ -1562,7 +1562,7 @@ class Playground:
             f"Name: {de.profile.get('name')}. Today: {dt.date.today().isoformat()}.",
             f"Level: {ov['level_label']}. Current unit: " + (f"{cur['level']} unit {cur['n']}, {cur['title']} ({cur['title_en']})" if cur else "none"),
             "Skill estimates (from their work): " + ", ".join(f"{names[k]} {band_name(sk.get(k) or 0)}" for k in names) +
-            f"; {sk.get('words_known', 0)} words known (their cards held 3+ weeks in review).",
+            f"; {sk.get('words_known', 0)} words known (their cards stable 3+ weeks in review).",
             "",
             *self._coverage(st),
             "",

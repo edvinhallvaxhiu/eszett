@@ -1,5 +1,5 @@
 // Deutsch · a unit: its steps as tabs (Words, Grammar, Read & listen, Sounds, Speak, Write, Check).
-import { $, $$, esc, ICONS, renderMarkdown, pageContext, toast, setupFade, refreshBadges, go, store, confirmDialog, mayFocus, inFront } from "/js/core.js";
+import { $, $$, esc, ICONS, renderMarkdown, pageContext, toast, setupFade, refreshBadges, go, store, confirmDialog, mayFocus, inFront, apiHeaders } from "/js/core.js";
 import { de, job, exercise, check, sayBtn, speak, prefetch, stopSpeaking, STEP, studyKind, pageSecs, diffWords, norm, wordLine, clickableWords, linesHtml, answersFor, deThread, bandName, foldText, levelBand, textSkill, castVoices, dialogueSpeakers, CORE_EXERCISES, fold, ownKey, exerciseContext, fmtDate, fmtDuration, podRow, podTick, podCatchUp, handInSpot, answerOf, pastResult, inTandem, wordRounds, evenGroups, wordGroupSize, WORD_RIGHT } from "./common.js";
 import { exerciseRunner } from "./grammar-practice.js";
 import { videoRow, wireVideo } from "./video.js";
@@ -161,7 +161,7 @@ function words(body, ctx) {
       <span class="w-ok">${known.has(w.de) ? ICONS.check : ""}</span></div>`).join("")}</div>`;
   body.innerHTML = `<section class="card words-intro">
       <div class="card-head"><h3>The words of this unit</h3><span class="muted small">${known.size}/${u.words.length} learned${d.status.skills?.words ? ` · ${d.status.skills.words.held} held` : ""}</span></div>
-      <p class="muted small">Meet a few words, then type each until you get it right ${WORD_RIGHT} times. Saved as you go; then it comes back in <a href="#/de/review">Review</a>.</p>
+      <p class="muted small">Meet a few words, then type each until you get it right ${WORD_RIGHT} times. Saved as you go; then it comes back in <a href="#/de/review">Review</a>, and counts as held once you get it right there on a later day.</p>
       <div class="row-gap">${unseen.length ? learnBtns(today, today.batch.length === u.words.length) : `<span class="chip ok">${ICONS.check}All learned</span><span class="spacer"></span>${nextStepBtn(ctx, "words")}`}</div>${afterBatch(`unit:${ctx.id}`) ? handInSpot({ below: true }) : ""}
       ${today.note ? `<p class="muted small">${today.note}</p>` : ""}
     </section>
@@ -172,9 +172,8 @@ function words(body, ctx) {
       ${paintList()}<p class="muted small" id="word-none" hidden>No word matches.</p>`, { open: !unseen.length, cls: "word-list-card" })}`;
   let off = null, learning = ""; // (learning: where a batch under way stands, for the teacher and the tutor)
   $("#learn")?.addEventListener("click", (e) => { off = learnSession($("#learn-host"), {
-    intro: $(".words-intro", body),
+    intro: $(".words-intro", body), key: `unit:${ctx.id}`, path: `unit/${ctx.id}/words`,
     onState: (line) => { learning = line; pageContext.changed(); },
-    post: (results, extra) => de(`unit/${ctx.id}/words`, { results, ...extra }),
     done: async (r) => {
       if (r.status?.done.includes("words")) await ctx.markDone("words", { end: true });
       batchEnded(`unit:${ctx.id}`);
@@ -222,39 +221,74 @@ export const afterBatch = (key) => { const was = justEnded === key; justEnded = 
 /** Learn a batch of words. A group of them (their setting at most, wordGroupSize; a longer batch goes group by group) is met one word at a
     time (hear it, see it in use); then each is produced from its English, in rounds, until it has been right WORD_RIGHT
     times (common.js wordRounds: a miss takes one back, and is typed once correctly before going on). A word is learned,
-    and saved, when it gets there; its first answer sets its first review (missed: Again; right and quick, and never
-    missed after: Easy; else Good).
-    how: {intro (hidden meanwhile), post(results, extra) → promise of the server's answer, done(the last answer)}. The
-    last save says the batch ended (extra: end, the batch's count, its active seconds), so Tandem's Submit can say the
-    batch finished and how long it took (agentic.py ACTIVITY "words"); the teacher hears of it when the learner hands
-    the page's work in. */
+    and saved, when it gets there; its first answer sets its first review: missed, Again; right, Good (never Easy: a
+    word typed minutes after it was shown isn't yet a sign it will last, and Easy would put its first review 16 days out).
+    how: {intro (hidden meanwhile), key (the page's: unit:<id>, pack:<id>), path (its save: unit/<id>/words,
+    wordbank/<id>/words), done(the last answer)}. The last save says the batch ended (end, the batch's count, its active
+    seconds), so Tandem's Submit can say the batch finished and how long it took (agentic.py ACTIVITY "words"); the
+    teacher hears of it when the learner hands the page's work in.
+    Nothing learnt is lost on a reload or a closed tab: the batch's progress is kept in the browser under the page's key
+    for this learner (keptRounds), and the words not saved yet go as the page closes. Started again the same day, the
+    batch goes on: words met or tried are not met again, each word's counts and first answer stand, and so does its time. Its end
+    drops it. */
 export function learnSession(host, how, batch) {
   if (how.intro) how.intro.hidden = true;
-  const results = [], first = new Map(); // first: a word -> its first answer's grade
+  const key = ownKey(`learn.${how.key}`), today = new Date().toDateString();
+  const kept = keptRounds(store.get(key, null), today);
+  // (each by a word's German: counts, wordRounds' {right, missed, tries}; first, its first answer's grade; met, the
+  // words shown; saved, the words the server has taken)
+  const counts = { right: kept.right, missed: kept.missed, tries: kept.tries };
+  const first = new Map(Object.entries(kept.first)), met = new Set(kept.met), saved = new Set(kept.saved), flying = new Set();
+  let ended = false; // (the batch's end saved: nothing kept after it)
+  const keep = () => ended || store.set(key, { day: today, ...counts, first: Object.fromEntries(first), met: [...met], saved: [...saved], secs: secs() });
+  const byDe = new Map(batch.map((w) => [w.de, w]));
+  const learnt = (d) => (counts.right[d] || 0) >= WORD_RIGHT;
+  // (missed: how often it was missed in its rounds, so a word right the first time that took long is told apart)
+  const result = (d) => ({ de: d, grade: first.get(d) === 1 ? 1 : 3, ...(counts.missed[d] ? { missed: counts.missed[d] } : {}) });
+  // (results: the batch's words learnt, those from before a reload first; outside: words learnt on this page before a
+  // reload that are no longer in the batch and weren't saved, sent with the next save)
+  const results = batch.filter((w) => learnt(w.de)).map((w) => result(w.de));
+  const outside = Object.keys(counts.right).filter((d) => !byDe.has(d) && learnt(d) && !saved.has(d)).map(result);
   let groups = [batch], gone = false; // (groups: cut once their setting is read, below)
-  let g = 0, rounds = null, phase = "meet", sent = 0, unsent = [];
+  let g = 0, meeting = [], rounds = null, phase = "meet";
   // (how.onState: the line the page's context carries while the batch runs, never the answer before it's typed)
-  const state = (now) => { const miss = [...first].filter(([, gr]) => gr === 1).map(([w]) => w.de);
+  const state = (now) => { const miss = [...first].filter(([d, gr]) => gr === 1 && byDe.has(d)).map(([d]) => d);
     how.onState?.(now && `${now}. So far ${results.length} of ${batch.length} learned (each typed right ${WORD_RIGHT} times)` + (miss.length ? `, ${miss.length} missed the first time (${miss.join(", ")})` : "")); };
   const from = pageSecs(host); // (the batch's active time: from its start, as the study clock counts it, not in another of Tandem's cards)
-  // Saved every few words, so stopping halfway (or leaving the page) keeps what was learnt. A batch whose save failed
-  // (the server restarting, say) goes again with the next one, so no word is lost on the way. extra: the batch's end,
-  // which goes even with no word left to save.
+  const secs = () => kept.secs + Math.round(pageSecs(host) - from); // (and what it had before a reload)
+  // Saved every few words, so stopping halfway keeps what was learnt. A word whose save failed (the server restarting,
+  // say) goes again with the next one, so no word is lost on the way. extra: the batch's end, which goes even with no
+  // word left to save, and takes every word not heard back about (the server takes a word once: deutsch.py _words_met).
+  const unsaved = (all) => [...outside, ...results].filter((r) => !saved.has(r.de) && (all || !flying.has(r.de)));
   const save = (extra) => {
-    const part = [...unsent, ...results.slice(sent)];
-    unsent = [];
-    sent = results.length;
-    return part.length || extra ? how.post(part, extra).catch((e) => { unsent = [...part, ...unsent]; throw e; }) : null;
+    const part = unsaved(!!extra);
+    if (!part.length && !extra) return null;
+    part.forEach((r) => flying.add(r.de));
+    return de(how.path, { results: part, ...extra }).then((r) => { part.forEach((x) => saved.add(x.de)); keep(); return r; })
+      .finally(() => part.forEach((x) => flying.delete(x.de)));
+  };
+  // Closing the tab or reloading: a request that outlives the page carries the words not saved yet (kept here too,
+  // so the batch started again sends them once more if this one didn't arrive).
+  const onHide = () => {
+    const part = unsaved(true);
+    if (part.length) fetch(`/api/de/${how.path}`, { method: "POST", keepalive: true, headers: { ...apiHeaders, "Content-Type": "application/json" }, body: JSON.stringify({ results: part }) }).catch(() => {});
   };
   const total = batch.length * WORD_RIGHT;
-  // (right answers so far: the groups done, whole; this one, as its rounds stand)
-  const got = () => groups.slice(0, g).reduce((n, grp) => n + grp.length * WORD_RIGHT, 0) + (rounds ? groups[g].reduce((n, w) => n + Math.min(rounds.right(w), WORD_RIGHT), 0) : 0);
-  const dots = (w) => Array.from({ length: WORD_RIGHT }, (_, n) => `<i class="${rounds && n < rounds.right(w) ? "on" : ""}"></i>`).join("");
+  const got = () => batch.reduce((n, w) => n + Math.min(counts.right[w.de] || 0, WORD_RIGHT), 0); // (right answers so far)
+  const dots = (w) => Array.from({ length: WORD_RIGHT }, (_, n) => `<i class="${n < (counts.right[w.de] || 0) ? "on" : ""}"></i>`).join("");
 
-  /* --- a group's words, one at a time --- */
+  /* --- the next group with a word to learn: its words not met yet, one at a time, then its rounds --- */
+  const group = () => {
+    while (g < groups.length && groups[g].every((w) => learnt(w.de))) g++;
+    if (g >= groups.length) return finish();
+    meeting = groups[g].filter((w) => !met.has(w.de) && !counts.tries[w.de]);
+    return meeting.length ? meet(0) : practise();
+  };
+  const practise = () => { rounds = wordRounds(groups[g].map((w) => w.de), WORD_RIGHT, counts); recall(); };
   const meet = (k) => {
     phase = "meet";
-    const w = groups[g][k], n = batch.indexOf(w) + 1, lastOne = k === groups[g].length - 1;
+    const w = meeting[k], n = batch.indexOf(w) + 1, lastOne = k === meeting.length - 1;
+    met.add(w.de); keep();
     host.innerHTML = `<section class="card learn-card">
       <div class="learn-top"><span class="eyebrow">New word ${n} of ${batch.length}</span><span class="muted small">${esc(w.pos)}</span></div>
       <div class="learn-de">${sayBtn(w.de)}<span class="de-text">${esc(w.de)}</span></div>
@@ -266,7 +300,7 @@ export function learnSession(host, how, batch) {
         lastOne ? `Practise ${groups[g].length === 1 ? "it" : `these ${groups[g].length}`}` : "Got it"} ${ICONS.arrowRight}</button></div></section>`;
     speak(w.de);
     state(`word ${n} of ${batch.length}: meeting "${w.de} = ${w.en}"`);
-    $("#go", host).onclick = () => { if (!lastOne) return meet(k + 1); rounds = wordRounds(groups[g], WORD_RIGHT); recall(); };
+    $("#go", host).onclick = () => (lastOne ? practise() : meet(k + 1));
     if (k) $("#back", host).onclick = () => meet(k - 1);
   };
 
@@ -274,11 +308,11 @@ export function learnSession(host, how, batch) {
   const recall = () => {
     phase = "recall";
     const ask = rounds.next();
-    if (!ask) { g++; rounds = null; return g < groups.length ? meet(0) : finish(); }
-    const w = ask.id, t0 = Date.now();
+    if (!ask) { g++; rounds = null; return group(); }
+    const w = byDe.get(ask.id);
     let counted = false;
     host.innerHTML = `<section class="card learn-card">
-      <div class="learn-top"><span class="eyebrow">Say it in German · ${got()} of ${total} right</span><span class="wr-dots" title="Right ${rounds.right(w)} of ${WORD_RIGHT} times">${dots(w)}</span></div>
+      <div class="learn-top"><span class="eyebrow">Say it in German · ${got()} of ${total} right</span><span class="wr-dots" title="Right ${rounds.right(w.de)} of ${WORD_RIGHT} times">${dots(w)}</span></div>
       <div class="wr-bar"><i style="width:${Math.round((got() / total) * 100)}%"></i></div>
       <div class="learn-en big">${esc(w.en)}</div>
       ${w.pos === "noun" ? `<div class="muted small">with the article: der, die or das</div>` : ""}
@@ -294,11 +328,14 @@ export function learnSession(host, how, batch) {
       const fb = $("#fb", host);
       if (!counted) { // (the first answer to this asking counts; after a miss, typing it correctly only moves on)
         counted = true;
-        if (ask.counts && !first.has(w)) first.set(w, r.ok ? (Date.now() - t0 < 5000 ? 4 : 3) : 1);
-        if (rounds.answer(w, r.ok, ask.counts)) { // right WORD_RIGHT times: learned
-          results.push({ de: w.de, grade: first.get(w) === 1 ? 1 : rounds.missed(w) ? 3 : first.get(w) });
-          if (results.length - sent >= 5) save()?.catch((err) => toast(err.message));
+        if (ask.counts && !first.has(w.de)) first.set(w.de, r.ok ? 3 : 1);
+        const done = rounds.answer(w.de, r.ok, ask.counts);
+        for (const k of ["right", "missed", "tries"]) counts[k][w.de] = rounds[k](w.de);
+        if (done) { // right WORD_RIGHT times: learned
+          results.push(result(w.de));
+          if (unsaved().length >= 5) save()?.catch((err) => toast(err.message));
         }
+        keep();
         $(".wr-dots", host).innerHTML = dots(w);
         $(".learn-top .eyebrow", host).textContent = `Say it in German · ${got()} of ${total} right`;
         $(".wr-bar i", host).style.width = `${Math.round((got() / total) * 100)}%`;
@@ -323,23 +360,40 @@ export function learnSession(host, how, batch) {
     host.innerHTML = `<section class="card"><p>Saving…</p></section>`;
     state("");
     let r;
-    try { r = await save({ end: true, batch: results.length, secs: Math.round(pageSecs(host) - from) }); }
+    try { r = await save({ end: true, batch: results.length, secs: secs() }); }
     catch (e) { // nothing is lost: what wasn't saved goes again with the retry
       host.innerHTML = `<section class="card"><p>Couldn't save your words: ${esc(e.message)}</p><div class="row-gap"><button class="btn primary" id="save-again">Try again</button></div></section>`;
       $("#save-again", host).onclick = finish;
       return;
     }
+    ended = true;
+    try { localStorage.removeItem(key); } catch {} // (the batch ended: nothing to go on from)
     const right = results.filter((x) => x.grade > 1).length;
     toast(`${results.length} words learned · ${right} right first time`);
     refreshBadges();
     await how.done(r);
   };
-  // (not Enter meant for something else: the assistant's message box, any field, or a key another handler took)
+  // (not Enter meant for something else: the assistant's message box, any field, or a key another handler took; a
+  // focused link or button takes its own Enter, so Enter on Back goes back, as speak-drills.js does)
   // (nor while the page sleeps behind another of Tandem's cards: inert, its Enter is the card on stage's)
-  const onKey = (e) => { if (e.key === "Enter" && phase === "meet" && $("#go", host) && !host.closest("[inert]") && !e.defaultPrevented && !e.target.closest?.("input, textarea, select, [contenteditable]")) { e.preventDefault(); $("#go", host).click(); } };
+  const onKey = (e) => { if (e.key === "Enter" && phase === "meet" && $("#go", host) && !host.closest("[inert]") && !e.defaultPrevented && !e.target.closest?.("input, textarea, select, [contenteditable], a, button, summary")) { e.preventDefault(); $("#go", host).click(); } };
   document.addEventListener("keydown", onKey);
-  wordGroupSize().then((n) => { if (gone) return; groups = evenGroups(batch, n); meet(0); });
-  return () => { gone = true; document.removeEventListener("keydown", onKey); save()?.catch(() => {}); };
+  window.addEventListener("pagehide", onHide);
+  if (unsaved().length) save()?.catch(() => {}); // (learnt before a reload and not saved: sent now)
+  wordGroupSize().then((n) => { if (gone) return; groups = evenGroups(batch, n); group(); });
+  return () => { gone = true; document.removeEventListener("keydown", onKey); window.removeEventListener("pagehide", onHide); save()?.catch(() => {}); };
+}
+/** A batch under way as the browser kept it (learnSession; null when there is none): {day, right, missed, tries, first,
+    met, saved}, each by a word's German, and secs, its active time so far. Kept on another day, only the words learnt
+    and not saved yet count (they are sent): the rest is met and practised again. -> the record to go on from, for `today`. */
+export function keptRounds(was, today) {
+  const w = was && typeof was === "object" ? was : {}, obj = (o) => (o && typeof o === "object" && !Array.isArray(o) ? o : {});
+  const right = obj(w.right), saved = Array.isArray(w.saved) ? w.saved : [], fresh = w.day === today;
+  const owed = new Set(Object.keys(right).filter((d) => right[d] >= WORD_RIGHT && !saved.includes(d)));
+  const pick = (o) => Object.fromEntries(Object.entries(obj(o)).filter(([d]) => fresh || owed.has(d)));
+  return { right: pick(w.right), missed: pick(w.missed), tries: pick(w.tries), first: pick(w.first),
+    met: (Array.isArray(w.met) ? w.met : []).filter((d) => fresh || owed.has(d)), saved: fresh ? saved : [],
+    secs: fresh && w.secs > 0 && w.secs < 6 * 3600 ? Math.round(w.secs) : 0 };
 }
 
 /* ======================= Grammar ======================= */

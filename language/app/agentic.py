@@ -875,9 +875,9 @@ class Agentic:
                 elif s["state"] == "done":
                     already.append(k)
                 elif s["state"] == "open":
-                    # (words can't get there in one sitting: a word missed is held only after Review has it for days)
-                    later = (" Words missed need Review over the next days before they count as held: go on with the unit and "
-                             "come back to them (a reminder, when: section_ready)." if k == "words" else "")
+                    # (words can't get there in one sitting: a word is held only once Review asked it on a later day)
+                    later = (" A word counts as held only once Review has asked it on a later day than it was learnt: go on with the unit and "
+                             "come back to its words (a reminder, when: section_ready)." if k == "words" else "")
                     refused.append({"section": k, "why": f"{k} isn't ready: {_pc(s['score'])} against a bar of {_pc(s['bar'])} ({s['hint']}).{later}"})
                 else:
                     conf[k] = now
@@ -5737,8 +5737,8 @@ questions. German they write to you of their own accord you still answer, with o
 for a section that is still `open` is refused, and the app tells you its score and bar: don't argue with it, help them \
 get there.
 - What moves each measure: words, the share of the unit's words held (a word is held once Review has it with a \
-stability of 3 days or more, no Again in its last 3 answers and not set aside: right the first time it is held at once, a word missed \
-needs Review over the next days, so no amount of work today gets there); grammar, the share right of the unit's own \
+stability of 3 days or more, no Again in its last 3 answers, not set aside, and answered there on a later day than it was \
+learnt, so no amount of work today gets there); grammar, the share right of the unit's own \
 exercises (More practice's and a rule's page practice too, not Write 10 more's, an explainer's or a cheat sheet's), over at \
 least 60% of the grammar step's; read, the read \
 step done (its questions answered); speak, their best mission conversation (its goals met; never the guided dialogue \
@@ -6055,7 +6055,7 @@ class Coach:
             f"Name: {de.profile.get('name')}. Today: {_day().isoformat()} ({_day().strftime('%A')}).",
             f"Level: {ov['level_label']}.",
             "Skill estimates (from their work): " + ", ".join(f"{names[k]} {band_name(sk.get(k) or 0)}" for k in names) +
-            f"; {sk.get('words_known', 0)} words known (their cards stable 3+ weeks in Review; a unit's \"held\" is 3 days).",
+            f"; {sk.get('words_known', 0)} words known (their cards stable 3+ weeks in Review; a unit's \"held\" is 3 days and a later day's answer).",
             "",
             # (a unit whose Check passed is taught, not done with the teacher: course says which aren't, R28)
             *pg._coverage(st, "Check passed (taught; whether it is done with you is in course)"),

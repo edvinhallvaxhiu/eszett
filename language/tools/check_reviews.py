@@ -20,6 +20,7 @@ Run: python3 language/tools/check_reviews.py
 """
 
 import datetime as dt
+import json
 import os
 import sys
 import tempfile
@@ -82,7 +83,13 @@ def main():
         check("…and the vocabulary band counts the same", sk["words_known"] == 70 and sk["words_in_review"] == 80, str(sk))
         young = {k: {**c, "s": 2} for k, c in cards.items()}
         sk = de.skill_bands(st, young)
-        check("…none held yet: no estimate, but the words in review are said", sk["wortschatz"] == 0 and sk["words_known"] == 0 and sk["words_in_review"] == 80, str(sk))
+        check("…none known yet: no estimate, but the words in review are said", sk["wortschatz"] == 0 and sk["words_known"] == 0 and sk["words_in_review"] == 80, str(sk))
+        # (one word, one meaning: "known" is 3 weeks, "held" is a unit's measure, deutsch.word_held; Today said "held 3+ weeks")
+        app = ROOT / "app"
+        texts = {n: (ROOT / "static" / "js" / n).read_text(encoding="utf-8") for n in ("today.js", "progress.js")}
+        texts.update({n: (app / n).read_text(encoding="utf-8") for n in ("playground.py", "tandem_know.py")})
+        check("Today, Progress and the teacher say known for 3+ weeks, never held",
+              "words known (3+ weeks)" in texts["today.js"] and not any("held 3+ weeks" in t for t in texts.values()), str([n for n, t in texts.items() if "held 3+ weeks" in t]))
         check("the limit: 50 of 80 today", len(r["cards"]) == 50 and r["stats"]["due"] == 50 and r["stats"]["waiting"] == 30, str(r["stats"]))
         check("closest to being forgotten first", {c["id"] for c in r["cards"][:10]} == {f"w:{i}" for i in range(10)})
         code, m = de.get("review", {"limit": "200", "more": "1"})
@@ -172,6 +179,32 @@ def main():
         de.post("unit/a1-01/words", {"results": [{"de": w["de"], "grade": 3} for w in u["words"][:15]]})
         code, r = de.get("unit/a1-01", {})
         check("15 words learnt: none left today", r["new_words"]["left"] == 0 and r["new_words"]["words"] == 15, str(r["new_words"]))
+        # A save sent again (as the page closed, then when the batch goes on after a reload): a word learnt already is
+        # taken once, its card and the log as they were (unit.js learnSession, deutsch.py _words_met).
+        was, lines = de.cards()["w:" + deutsch.norm_key(u["words"][0]["de"])], (Path(tmp) / "log.jsonl").read_text().count('"words"')
+        de.mind._queue(lambda q: q.update(jobs=[]))  # (the batch's own ingest gone: a resend must queue none)
+        de.post("unit/a1-01/words", {"results": [{"de": u["words"][0]["de"], "grade": 1}]})
+        check("a word's save sent again changes nothing: one answer, no second log line, nothing for the Learner Mind",
+              de.cards()["w:" + deutsch.norm_key(u["words"][0]["de"])] == was and was["reps"] == 1
+              and (Path(tmp) / "log.jsonl").read_text().count('"words"') == lines and not de.mind.jobs(),
+              str([de.cards()["w:" + deutsch.norm_key(u["words"][0]["de"])], de.mind.jobs()]))
+        code, r = de.post("unit/a1-01/words", {"results": [{"de": u["words"][1]["de"], "grade": 3}], "end": True, "batch": 15})
+        last = [json.loads(x) for x in (Path(tmp) / "log.jsonl").read_text().splitlines() if '"words"' in x][-1]
+        check("…with the batch's end: the end is logged, its words not counted again", last.get("end") is True and last["detail"].endswith(": 0 words")
+              and not last.get("learnt"), str(last))
+        de.post("unit/a1-01/words", {"results": [{"de": u["words"][15]["de"], "grade": 4}]})
+        c = de.cards()["w:" + deutsch.norm_key(u["words"][15]["de"])]
+        check("a Words session's grade is Good at most (an old page's Easy too): its first review in 3 days, not 16",
+              c["s"] == round(srs.W[2], 4) and c["due"] - c["last"] < 5 * srs.DAY, str(c))
+        cards = de.cards()  # (a word put in Review meanwhile, from a text say, and not answered yet: not a save sent again)
+        c = cards[c["id"]] = {**de.word_card(u["words"][16], "a1-01"), "id": "w:" + deutsch.norm_key(u["words"][16]["de"]), "state": "learning", "due": time.time(), "intro": time.time()}
+        de.save_cards(cards)
+        de.post("unit/a1-01/words", {"results": [{"de": u["words"][16]["de"], "grade": 1}]})
+        c = de.cards()[c["id"]]
+        check("…a word in Review but never answered yet is still learnt by its Words save (missed: Again)", c.get("reps") == 1 and c["state"] == "learning", str(c))
+        cards = de.cards()
+        cards.pop(c["id"])  # (out again: what follows counts today's new words)
+        de.save_cards(cards)
         check("…and the plan goes on with the unit's next step", any(b["kind"] == "unit" and not b["href"].endswith("/words") and "go on tomorrow" in b["sub"]
                                                                      for b in de.overview(de.state())["plan"]["blocks"]), str(de.overview(de.state())["plan"]["blocks"]))
         code, a = de.post("cards/add", {"cards": [{"kind": "word", "de": "der Leuchtturm", "en": "lighthouse"}, {"kind": "word", "de": "die Möwe", "en": "seagull"}]})

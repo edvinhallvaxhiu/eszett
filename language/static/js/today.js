@@ -69,7 +69,7 @@ export async function render(view) {
       done_today: done.rows.map((r) => `${r.start != null ? clock(r.start) : "(no time)"} ${r.title}${r.detail ? ` · ${r.detail}` : ""}${r.minutes != null ? ` (${r.about ? "about " : ""}${fmtDuration(r.minutes)})` : ""}`).join("\n") || "nothing yet",
       plan: plan.blocks.map((b, k) => `${k + 1}. ${b.title} (${fmtDuration(b.minutes)})`).join("\n") + (plan.goal_met ? "\n(the day's goal is already reached: these are extra)" : ""),
       new_cards: s.new_cards ? `${s.new_cards.words} of today's ${s.new_cards.budget} new words learnt (up to ${s.new_cards.want} a day, fewer when the next days' reviews are full); reviews due over the next 14 days: ${s.new_cards.forecast.join(", ")} (limit ${s.new_cards.cap || "none"} a day)` : "",
-      progress: `${s.units_clear}/${s.units_total} units clear (${s.units_mastered} with the Check passed)${s.unclear ? `, ${s.unclear.n} started and not clear: ${s.unclear.units.join(", ")}` : ""}, ${fmtDuration(h.total * 60, { hours: true })} studied, ${s.skills.words_known} words known (held 3+ weeks), ${s.cards.due} cards due, streak ${h.streak}`,
+      progress: `${s.units_clear}/${s.units_total} units clear (${s.units_mastered} with the Check passed)${s.unclear ? `, ${s.unclear.n} started and not clear: ${s.unclear.units.join(", ")}` : ""}, ${fmtDuration(h.total * 60, { hours: true })} studied, ${s.skills.words_known} words known (stable 3+ weeks), ${s.cards.due} cards due, streak ${h.streak}`,
       mistakes: s.mistakes.map((m) => `${m.topic}: ${m.n}×`).join(", ") || "none yet",
       exam: s.exam ? `${s.exam.exam} ${s.exam.level} on ${s.exam.date}${daysLeft(s.exam.days_left)}${s.exam.reach ? `; ${s.exam.level}'s hours by ${s.exam.reach} at this pace` : ""}` : "none set" },
     suggestions: ["What should I focus on today?", "Teach me 5 useful phrases for today.", "Wie sagt man „I'm learning German“?"],
@@ -205,7 +205,7 @@ function roadFold(s, h) {
   const body = `<div class="road-track" style="grid-template-columns: repeat(${LEVELS.length}, 1fr)">${LEVELS.map((L, i) => `<div class="road-seg ${i < Math.floor(levelPos) ? "full" : ""}">
       <i style="width:${Math.round(Math.max(0, Math.min(1, levelPos - i)) * 100)}%"></i><span>${L}</span></div>`).join("")}</div>
     ${goalsLine(h) ? `<p class="muted small road-goals">At about ${fmtDuration(h.per_day, { approx: true })} a day: ${goalsLine(h)}</p>` : ""}
-    <p class="muted small road-goals"><b>${s.units_clear}</b> of ${s.units_total} units clear · <b>${s.skills.words_known}</b> words held 3+ weeks · <a href="#/de/progress">All progress ›</a></p>`;
+    <p class="muted small road-goals"><b>${s.units_clear}</b> of ${s.units_total} units clear · <b>${s.skills.words_known}</b> words known (3+ weeks) · <a href="#/de/progress">All progress ›</a></p>`;
   return fold("Road to C1", body, { open: remembered("road", false), meta: esc(meta), cls: "road" }).replace("<details", `<details data-fold="road"`);
 }
 

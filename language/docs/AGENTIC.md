@@ -729,7 +729,7 @@ words_today`, checked in node; none today and why, and that "Learn 5 anyway" is 
 by where it stands (held by the unit's own measure, met but not held, set aside by Review, not met: `word_states`), and a
 Vocabulary exercise on the words they have met while some aren't (`which=review`, Already in Review: `all` would quiz words
 never learnt), on all of them once every word is met (`vocab_part`); `look_up vocabulary` says what each `which=` means. `look_up review`: due now, the daily limit, what waits past it (`?more`), what can be done
-ahead (`?ahead`), still learning, the next 24 hours, words known (stable 3+ weeks; a unit's "held" is 3 days), the words
+ahead (`?ahead`), still learning, the next 24 hours, words known (stable 3+ weeks; a unit's "held" is 3 days and an answer on a later day), the words
 known for good (never forgotten, next review 100 days or more away: out of Review, still held and known), the words
 practised inside a phrase card, how many words are asked inside a sentence, the last daily tidy-up, the cards
 set aside with their lapses, waiting to start and parked per level, all undone on `#/de/review/cards`. `look_up
@@ -994,7 +994,7 @@ as `their_work`, in silence (R11).
 | Kind | Class | Why |
 |---|---|---|
 | `step` | progress without `end`; with `end`, done for `write`, `speak` and `check` (`SUBMIT_STEPS`), else handin | A writing task's feedback, a speaking mission's conversation and the Check are submissions (the step goes with the text, conversation or check it was part of). Words, grammar, read and Sounds' "Mark as done" end practice. The grammar step's 80% mark and Sounds' half tried are milestones on the way (`STEP_MARKS`) |
-| `words` | handin with `end`, else progress | Saved every 5 words; the batch's last save says `end`, with `batch` (its count) and `secs`; each save keeps the words it took (`learnt`) and those missed the first time (`missed`), at most 20 each. Learning words has no submit. A word bank pack's is named by its title |
+| `words` | handin with `end`, else progress | Saved every 5 words; the batch's last save says `end`, with `batch` (its count) and `secs`; each save keeps the words it took (`learnt`), those missed the first time (`missed`) and those right the first time but missed in a later round (`slipped`, from each result's `missed` count: the words that took long, named by `get_result`), at most 20 each. Learning words has no submit. A word bank pack's is named by its title |
 | `sitting` | handin | In Tandem only, a page whose sitting reached its end says so (`POST sitting {what, n, wrong, secs, title?, where?, href?}`, common.js `sittingDone`): Review's queue empty, Vocabulary's exercise finished, an exercise set's end reached after answering (a unit's points and More practice, a rule's fresh set, cheat-sheet practice). Reaching the end isn't submitting: the learner may go on |
 | `check` | done; handin for a mixed review | A unit's Check and Test out's are submissions; a mixed review is practice, logged as a check when it ends ("mixed review after <unit>"). Its line keeps the points it missed (`missed`) and its try (`at`); a Check's also `right`, `n`, `secs` and Test out's `testout`. The try in state.json keeps its wrong answers (`wrong`, on the last `TRIES_WRONG`) |
 | `testout` | done | Part of the check, text or conversation that settled it |

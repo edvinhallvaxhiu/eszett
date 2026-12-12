@@ -108,7 +108,8 @@ WORDS_TARGET = {"A1": 650, "A2": 1300, "B1": 2400, "B2": 4000, "C1": 8000}
 MATURE_DAYS = 21
 # Unit clear (unit_skills, DESIGN §3): one measure per skill, each 0..1 against its bar; a unit is clear when every skill
 # the unit has reaches its bar, or when the learner tested out of it. Words: the share of the unit's words held (a card
-# in review with stability of CLEAR_WORD_S days or more and no Again in its last CLEAR_WORD_LAST answers). Grammar: the
+# in review with stability of CLEAR_WORD_S days or more, no Again in its last CLEAR_WORD_LAST answers, and answered in
+# Review on a later day than it was learnt, so a Words session alone never makes it held: word_held). Grammar: the
 # share right of the unit's exercises (step and fresh), counted over at least CLEAR_GRAMMAR_COVER of them (the rest count
 # as not yet right). Read: the read step done (marked once every question is answered). Speak: the best conversation on
 # the unit: its goals met (as the mission's pass rule counts them), less its rate of mistakes on the unit's grammar per
@@ -464,6 +465,24 @@ def _retired_mistake(c):
     return bool(c) and c.get("kind") == "mistake" and bool(c.get("suspended")) and bool(c.get("retired"))
 
 
+def recalled_later(c):
+    """Whether a card was answered on a later day than it was learnt: two answers or more (`reps`; a Words session's is
+    its first, and every one after it is Review's) and the last one (`last`) on a later local day than the card started
+    (`intro`, else `added`). Read from the card's own fields, so old cards count as they are; one with neither date is
+    taken by its answers alone (answers on one day never take a word to CLEAR_WORD_S: Good after Again is under a day)."""
+    return bool(c) and (c.get("reps") or 0) >= 2 and srs._day(c.get("last") or 0) > srs._day(c.get("intro") or c.get("added") or 0)
+
+
+def word_held(c, last):
+    """A word card held for its unit's Words measure (unit_skills, DESIGN §3): in review, a stability of CLEAR_WORD_S days
+    or more, no Again in its last CLEAR_WORD_LAST answers (`last`: its grades in reviews.jsonl), not set aside, and
+    answered in Review on a later day than it was learnt (recalled_later): what it typed minutes after meeting it isn't
+    yet a sign it will last. A word Test out seeded, or one that left Review as known (kept_out), needs no later answer:
+    both count as they did before that rule."""
+    return (bool(c) and (not c.get("suspended") or kept_out(c)) and c.get("state") == "review" and (c.get("s") or 0) >= CLEAR_WORD_S
+            and 1 not in (last or []) and (kept_out(c) or bool(c.get("seeded")) or recalled_later(c)))
+
+
 # Why a word that had left Review is back in it (`returned.why`, shown on the card's face; removed by its next answer):
 # missed (got wrong in a Check, a level test, Vocabulary or a Words session; a mistake card: made again, _mistake_again),
 # check (looked up in a text, added again, or named in writing feedback: worth asking again), asked (the learner brought
@@ -484,9 +503,13 @@ RETURN_WHY = ("missed", "check", "asked", "host")
 
 def _missed_words(req, known):
     """A Words save's words the learner missed the first time (grade 1), the log line's `missed`: Tandem's submission tells
-    the teacher which. Only words of the batch's own list (known), at most 20."""
-    out = [str(r.get("de"))[:60] for r in req.get("results") or [] if isinstance(r, dict) and r.get("grade") == 1 and r.get("de") in known]
-    return {"missed": out[:20]} if out else {}
+    the teacher which; and those right the first time but missed in a later round (a result's optional `missed`, how
+    often), `slipped`: the words that took long, which get_result handin:… names. Only words of the batch's own list
+    (known), at most 20 each."""
+    rs = [r for r in req.get("results") or [] if isinstance(r, dict) and r.get("de") in known]
+    out = [str(r["de"])[:60] for r in rs if r.get("grade") == 1]
+    slipped = [str(r["de"])[:60] for r in rs if r.get("grade") != 1 and isinstance(r.get("missed"), int) and r["missed"] > 0]
+    return {**({"missed": out[:20]} if out else {}), **({"slipped": slipped[:20]} if slipped else {})}
 
 
 def _learnt_words(req, known):
@@ -1061,8 +1084,7 @@ class DeutschAPI:
         words = u.get("words") or []
         if words and "words" in has:
             # (a word known for good or practised inside another card is held: it left Review because it is known)
-            held = sum(1 for w in words if (c := data["cards"].get("w:" + norm_key(w["de"]))) and (not c.get("suspended") or kept_out(c))
-                       and c.get("state") == "review" and (c.get("s") or 0) >= CLEAR_WORD_S and 1 not in (data["last"].get(c["id"]) or []))
+            held = sum(1 for w in words if word_held(c := data["cards"].get("w:" + norm_key(w["de"])), c and data["last"].get(c["id"])))
             n, need = len(words), math.ceil(CLEAR_BARS["words"] * len(words) - 1e-9)
             put("words", held / n, f"{held} of {n} words held" + ("" if held >= need else f": {need - held} more to go"))
             out["words"].update(held=held, of=n, left=max(0, need - held))
@@ -2369,6 +2391,34 @@ class DeutschAPI:
             with self.lock:
                 self.classifying = False
 
+    def _words_met(self, req, byde, cards, make):
+        """A Words save (a unit's Words step, a word bank pack): each word of the list (byde) becomes a card (make(w) when
+        it has none), graded by how its first try went (missed: Again; else Good, never Easy). A word known for good
+        leaves it be, unless it was missed (then it comes back); a word answered already is a save sent again (the page
+        sends what it hasn't heard back about as it closes, and again when the batch goes on after a reload), so it
+        changes nothing and isn't counted twice.
+        -> (req with only the words it took, the names of the words that came back). Changes `cards`."""
+        took, back = [], []
+        for r in req.get("results") or []:
+            w = byde.get(r.get("de")) if isinstance(r, dict) else None
+            if not w:
+                continue
+            cid = "w:" + norm_key(w["de"])
+            card = cards.get(cid) or make(w)
+            if kept_out(card):  # (known for good: missed here it comes back, else a Words session leaves it be)
+                if r.get("grade") == 1 and self._return(cards, card, "missed", "words"):
+                    back.append(_card_name(card))
+                took.append(r)
+                continue
+            if vocab.has_card(card) and card.get("reps"):  # (answered already; one put in Review and not answered yet is learnt here)
+                continue
+            self._met(card)
+            # (Good at most: a word typed minutes after it was met isn't yet a sign it will last, DESIGN §5)
+            srs.review(card, min(3, int(r.get("grade") or 3)), due_by_day=srs.load(cards))
+            cards[cid] = card
+            took.append(r)
+        return {**req, "results": took}, back
+
     @staticmethod
     def _met(card):
         """A word learnt in a Words session that was waiting in the queue starts today (as do cards the learner starts
@@ -3372,20 +3422,7 @@ class DeutschAPI:
                 u = self.unit(uid)
                 cards = self.cards()
                 byde = {w["de"]: w for w in u["words"]}
-                back = []
-                for r in req.get("results") or []:
-                    w = byde.get(r.get("de"))
-                    if not w:
-                        continue
-                    cid = "w:" + norm_key(w["de"])
-                    card = cards.get(cid) or self.word_card(w, uid)
-                    if kept_out(card):  # (known for good: missed here it comes back, else a Words session leaves it be)
-                        if r.get("grade") == 1 and self._return(cards, card, "missed", "words"):
-                            back.append(_card_name(card))
-                        continue
-                    self._met(card)
-                    srs.review(card, r.get("grade") or 3, due_by_day=srs.load(cards))
-                    cards[cid] = card
+                req, back = self._words_met(req, byde, cards, lambda w: self.word_card(w, uid))
                 self.save_cards(cards)
                 if back:
                     self._cards_log("came back", back, why="missed", via="words")
@@ -3395,11 +3432,13 @@ class DeutschAPI:
                 if seen >= len(u["words"]):
                     p["steps"]["words"] = p["steps"].get("words") or _now()
                 self.save(st)
-                self.log("words", f"{uid}: {len(req.get('results') or [])} words", **_batch_end(req), **_missed_words(req, byde), **_learnt_words(req, byde))
-                # (the page saves every 5 words: a session-long wait merges them into one ingest, not one Claude call each)
-                self._learn(f"unit:{uid}:words", {"results": [{"de": str(r.get("de"))[:60], "grade": r.get("grade")}
-                                                              for r in req.get("results") or [] if isinstance(r, dict)][:60]},
-                            delay=15 * 60)
+                if req["results"] or req.get("end"):  # (a save sent again, every word of it learnt already: no line, nothing to learn from)
+                    self.log("words", f"{uid}: {len(req['results'])} words", **_batch_end(req), **_missed_words(req, byde), **_learnt_words(req, byde))
+                    # (the page saves every 5 words: a session-long wait merges them into one ingest, not one Claude call each)
+                    self._learn(f"unit:{uid}:words", {"results": [{"de": str(r.get("de"))[:60], "grade": r.get("grade"),
+                                                                   **({"missed": r["missed"]} if isinstance(r.get("missed"), int) else {})}
+                                                                  for r in req["results"]][:60]},
+                                delay=15 * 60)
                 return 200, {"status": self.unit_status(st, uid), "seen": seen}
             if m := re.fullmatch(r"wordbank/([a-z0-9-]+)/words", path):
                 # Words met in a word bank pack: each becomes a card, as in a unit's Words step.
@@ -3409,24 +3448,13 @@ class DeutschAPI:
                 lvl, pack = found
                 cards = self.cards()
                 byde = {w["de"]: w for w in pack["words"]}
-                back = []
-                for r in req.get("results") or []:
-                    w = byde.get(r.get("de"))
-                    if w:
-                        cid = "w:" + norm_key(w["de"])
-                        card = cards.get(cid) or self.word_card(w, pack["id"], lvl)
-                        if kept_out(card):  # (as in a unit's Words step)
-                            if r.get("grade") == 1 and self._return(cards, card, "missed", "words"):
-                                back.append(_card_name(card))
-                            continue
-                        self._met(card)
-                        srs.review(card, r.get("grade") or 3, due_by_day=srs.load(cards))
-                        cards[cid] = card
+                req, back = self._words_met(req, byde, cards, lambda w: self.word_card(w, pack["id"], lvl))
                 self.save_cards(cards)
                 if back:
                     self._cards_log("came back", back, why="missed", via="words")
                 self.save(st)
-                self.log("words", f"{pack['id']}: {len(req.get('results') or [])} words", **_batch_end(req), **_missed_words(req, byde), **_learnt_words(req, byde))
+                if req["results"] or req.get("end"):  # (as in a unit's Words step)
+                    self.log("words", f"{pack['id']}: {len(req['results'])} words", **_batch_end(req), **_missed_words(req, byde), **_learnt_words(req, byde))
                 return 200, {"known": sum(1 for w in pack["words"] if _known(cards, w)), "n": len(pack["words"])}
             if path == "vocab/answer":
                 return 200, self.vocab_answer(req, self.learner_level(st)[0])
