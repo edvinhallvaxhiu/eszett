@@ -1504,6 +1504,10 @@ def context(tmp, A, day):
     check(len(told) == 30 and "Mon 10:29" in b2 and not any(w[:15] in b1 and w[:15] in b2 for w in work)
           and "a1-08): words open" not in b1 + b2 and "a1-08): words ready" in b2 and "a1-07): words open" in b2 and "since_last_time" not in sent3,
           f"…the next message brings them first, also after a restart, none twice, a unit's newer standing in place of its older; then nothing is left ({len(told)})")
+    ag._mutate(lambda d: d.__setitem__("since_rest", {"their_work": "a hand edit", "where_they_stand": ["A1 unit 3 (a1-03): words ready"]}))
+    check(coach._since_rest == {"where_they_stand": ["A1 unit 3 (a1-03): words ready"]},
+          f"…kept in the plan store, where a hand edit that isn't a list of lines is left out ({coach._since_rest})")
+    coach._since_rest = {}
     b, kind_off, _, _, _ = coach.context_block(None, "Unit", "", {}, "", session="s1")
     check("course" in b and kind_off == "full", "page context switched off: the server's sections still go")
 
@@ -1909,7 +1913,8 @@ def mind_more(tmp, A, fake):
           and h.get("by") == "teacher:tandem" and h.get("op") == "retire" and h["before"]["status"] == "stable" and not h.get("redacted"),
           f"the teacher's forget retires the memory, with a history line that is the teacher's, never deleting it ({r['text']})")
     mind.undo(h.get("hid"))
-    check(mind.item(m.group(1))["status"] == "stable", "…and its Undo on Memories brings it back as it was")
+    check(mind.item(m.group(1))["status"] == "stable" and not mind._blocked(mind.data(), "Mixes up der and den"),
+          "…and its Undo on Memories brings it back as it was, unblocked (review2 F5: the forget blocks it)")
     # (review2 F5, F6) While it is forgotten the maintainer can't learn it again; Restore brings a confirmed one back confirmed.
     ag.tool("remember", {"op": "forget", "id": m.group(1) if m else ""})
     check(mind.propose([{"type": "gap", "text": "Mixes up der and den"}], "pg:q", "ingest") == []
@@ -4917,6 +4922,11 @@ def memory_and_reset(tmp, A, day, fake, real_spawn):
     check(not r1["isError"] and not r2["isError"] and t["status"] == "open" and "removed_by" not in t and "removed_by" not in item(de, r_wait)
           and not ag._was_removed(ag.data(), "Bring back greetings") and not ag._was_removed(ag.data(), "A short card on sein"),
           f"…but asked: true (they asked for it back) reopens the task and adds the reminder again, their removal undone ({r1['text']}; {r2['text']})")
+    de.post("ag/memory/remove", {"kind": "reminder", "id": r_ev})
+    r1 = ag.tool("update_reminder", {"id": r_ev, "in_days": 2})
+    r2 = ag.tool("update_reminder", {"id": r_ev, "in_days": 2, "asked": True})
+    check(r1["isError"] and "removed by the learner" in r1["text"] and not r2["isError"] and item(de, r_ev)["status"] == "waiting"
+          and "removed_by" not in item(de, r_ev), f"…and moving a reminder they removed brings it back only with asked: true ({r1['text']}; {r2['text']})")
     check(all("asked" in next(x for x in A.TOOLS if x["name"] == n)["inputSchema"]["properties"]
               for n in ("add_task", "update_task", "add_reminder", "update_reminder")), "…a flag of the four plan tools that add or bring back")
     for name, text in (("AG_PROMPT", A.AG_PROMPT), ("PLAN_SYSTEM", A.PLAN_SYSTEM)):

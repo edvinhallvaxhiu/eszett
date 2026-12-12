@@ -6033,9 +6033,11 @@ class Coach:
         plan store, not on this object: the message told the teacher they come, and the cursor is past them, so a
         restart (or the other server answering next) mustn't lose them."""
         try:
-            return self.ag.data().get("since_rest") or {}
+            rest = self.ag.data().get("since_rest")
         except RuntimeError:
             return {}
+        # (a hand edit that isn't {key: [lines]} is dropped, not joined letter by letter into the next message)
+        return {k: v for k, v in rest.items() if isinstance(v, list)} if isinstance(rest, dict) else {}
 
     @_since_rest.setter
     def _since_rest(self, rest):
