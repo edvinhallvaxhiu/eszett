@@ -3735,7 +3735,8 @@ class DeutschAPI:
         back. A dropped error stays in the record, marked, and counts nowhere: not in the listing, not in Unit clear
         (_clear_summary; the file changed, so _clear_data reads it again), and a Test out's speaking part that this
         conversation is the latest try of is scored again (undo can't take back a unit tested out of that way). Its
-        mistake card goes while it was never reviewed (undo makes it again, for the editor to polish again), and the
+        mistake card goes while it was never reviewed (undo makes it again, for the editor to polish again), a card known
+        for good it brought back leaves again while not answered since (undo brings it back again), and the
         weakness count _mistake added is taken back by its receipt ("counted"); an error from before receipts were
         kept leaves its count. What the Learner Mind was told about it stays told: its evidence fades by itself.
         -> the whole record."""
@@ -3756,13 +3757,19 @@ class DeutschAPI:
                 del cards[cid]
                 self.save_cards(cards)
                 e["card_removed"] = True
+            elif (((back := self._mistake_card_of(cards, cid)) or {}).get("returned") or {}).get("src") == src and back["returned"].get("out"):
+                # (a card known for good that this error brought back, not answered since: _mistake_again undone)
+                out = back.pop("returned")["out"]
+                back.update(suspended=True, retired=out.get("retired") or _now(), due=out.get("due") or back.get("due"))
+                self.save_cards(cards)
+                e["card_back"] = True
         self._mistake_back(st, e.get("counted"), again=undo)
         uid = rec.get("unit")
         if rec.get("testout") and uid in self.meta:
             p = self._unit_prog(st, uid)
             if not p.get("tested_out") and ((p.get("testout") or {}).get("speak") or {}).get("id") == sid:
                 rec["clear"] = self._testout_scored(st, uid, "speak", rec)
-        remake = undo and e.pop("card_removed", None)
+        remake = undo and bool(e.pop("card_removed", None)) | bool(e.pop("card_back", None))  # (made again, or back again)
         self._write(path, rec)
         self.save(st)
         self._resaid_log(rec, sid, dropped=not undo)
@@ -5056,6 +5063,8 @@ class DeutschAPI:
             count("later" if cards[cid]["state"] == "parked" else "new")
             made.append(cid)
         self.save_cards(cards)
+        if n.get("back"):  # (in Review now: its counts and the sidebar's)
+            self.hub.publish("de.cards", {"profile": self.profile.get("id")})
         self.curate_async()
         if tally is not None:
             tally.update({k: v for k, v in n.items() if v}, **({"max": MISTAKE_CARDS} if n["over"] else {}))
@@ -5066,20 +5075,28 @@ class DeutschAPI:
         row) is back in Review due now with its memory kept, as a word known for good comes back (_return, "missed": its
         face says where); one merged into another card brings that card back so (it practises the mistake now); one the
         card editor dropped stays dropped (it judged it no real mistake); one in Review, waiting for the editor, parked or
-        set aside stays as it is. Changes `cards` (the caller saves). -> the card that came back, or None."""
-        card, seen = cards.get(cid), set()
-        while card and card.get("suspended") and card.get("merged_into") and card["id"] not in seen:
-            seen.add(card["id"])
-            card = cards.get(card["merged_into"])
+        set aside stays as it is. Changes `cards` (the caller saves). -> the card that came back, or None. Its `returned`
+        keeps what brought it (src) and how it had left (retired, due), so a debrief's error dropped as misheard sends it
+        back out as it was (session_error_drop)."""
+        card = self._mistake_card_of(cards, cid)
         if not _retired_mistake(card) or any(card.get(k) for k in ("dropped", "merged_into", "leech")):
             return None
         now, where = _now(), str(src or "").split(" ")[0]
         where = where if where in ("writing", "speaking") else ""
-        for k in ("suspended", "retired"):
-            card.pop(k, None)
+        out = {"retired": card.pop("retired"), "due": card.get("due")}
+        card.pop("suspended", None)
         card["due"] = now  # (state stays "review"; its streak too, so a right answer back retires it again, as a word's does)
-        card["returned"] = {"ts": now, "why": "missed", "was": "retired", **({"where": where} if where else {})}
+        card["returned"] = {"ts": now, "why": "missed", "was": "retired", **({"where": where} if where else {}), "src": str(src or "")[:80], "out": out}
         self._cards_log("came back", [_card_name(card)], why="missed", via=where)
+        return card
+
+    @staticmethod
+    def _mistake_card_of(cards, cid):
+        """The card that practises mistake card `cid`: itself, or the card it was merged into (followed along)."""
+        card, seen = cards.get(cid), set()
+        while card and card.get("suspended") and card.get("merged_into") and card["id"] not in seen:
+            seen.add(card["id"])
+            card = cards.get(card["merged_into"])
         return card
 
     # -- the card editor ----------------------------------------------------------

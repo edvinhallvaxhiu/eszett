@@ -420,6 +420,7 @@ a line in `editor.jsonl` with Undo). Made again (`_mistake_again`: in a text, a 
 sheet's practice), it comes back as a word does, due now with its memory and its right answers in a row kept, so a right
 answer back takes it out again; one merged into another card brings that card back; one the card editor dropped stays
 dropped (no real mistake, it judged); one in Review is left as it is. Its face says "you made it again in your writing".
+A conversation's error dropped as misheard sends the card it brought back out again as it was, while not answered since.
 A card that left Review while a page held it is refused when graded (409, `gone`). Undo of a word's change that has
 reversed itself already is refused, and the list says *back in your reviews*, or *left Review again since* when a later
 change took it out once more (that change has the Undo).

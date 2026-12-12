@@ -419,6 +419,30 @@ def check_again(de):
                                'returnedText({why: "missed", where: "writing"}, {kind: "word"})]))'], capture_output=True, text=True)
         out = json.loads(done.stdout) if done.returncode == 0 else None
         check(out == ["you made it again in your writing", "your writing feedback named it"], f"…its face: \"Back in Review: you made it again in your writing\" ({out or done.stderr[:200]})")
+    # A conversation's error the learner drops as misheard (session_error_drop) wasn't made again: the card it brought
+    # back leaves again as it was; undo brings it back once more.
+    sid, out_at = "20261212-090000", now - 86400 * 3
+    cards = de.cards()
+    cards["m:zu der bahnhof"] = mistake_card("m:zu der bahnhof", "zu der Bahnhof", "zum Bahnhof", suspended=True, retired=out_at)
+    was_due = cards["m:zu der bahnhof"]["due"]
+    de.save_cards(cards)
+    err = {"you_said": "zu der Bahnhof", "better": "zum Bahnhof", "why": "w", "topic": "Dativ"}
+    (de.prog / "sessions").mkdir(parents=True, exist_ok=True)
+    (de.prog / "sessions" / f"{sid}.json").write_text(json.dumps({"id": sid, "title": "Am Bahnhof", "turns": [], "debrief": {"errors": [err]}}))
+    curate = D.DeutschAPI.curate_async
+    D.DeutschAPI.curate_async = lambda self: None
+    try:
+        de._mistake_cards([err], f"speaking {sid}")
+        came = dict(de.cards()["m:zu der bahnhof"])
+        de.session_error_drop(de.state(), sid, {"i": 0})
+        left = dict(de.cards()["m:zu der bahnhof"])
+        de.session_error_drop(de.state(), sid, {"i": 0, "undo": True})
+        again = dict(de.cards()["m:zu der bahnhof"])
+    finally:
+        D.DeutschAPI.curate_async = curate
+    check(not came.get("suspended") and left.get("suspended") and left.get("retired") == out_at and left.get("due") == was_due and "returned" not in left
+          and not again.get("suspended") and (again.get("returned") or {}).get("where") == "speaking",
+          "…an error of a conversation dropped as misheard: the card it brought back is known for good again as it was; undo brings it back")
 
 
 def check_ids(de):
