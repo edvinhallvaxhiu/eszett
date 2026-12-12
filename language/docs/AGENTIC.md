@@ -713,7 +713,8 @@ result and what was said again, the lobby's setting and role-plays. The teacher 
 Dictionary at a word, Saved) beside the chat, never as cards.
 
 **Words, the word bank, Review and Vocabulary, all their parts** (the words-review area of R44). The map's line names
-the kinds: the Words step in daily batches under the new-words limit, kept in Review, the section counting words held over
+the kinds: the Words step met in batches (the "new words at a time" setting, which `get_unit words` names), typed
+till right 3 times, up to the new-words limit a day, kept in Review, the section counting words held over
 days; Review's cards (words, their own mistakes, phrases) up to a daily limit, typed or said; Vocabulary apart from Review
 (articles and plurals, its own strengths, never a card or a section); the word bank's packs; and their lookups. The
 prompt's measure says a word set aside isn't held, and that words waiting for the next days' batches don't send the

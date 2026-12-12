@@ -6781,10 +6781,10 @@ def words_review(tmp, A, day):
 
     # The prompt's map and the statements corrected in place.
     m = A.COURSE_MAP["words-review"]
-    check(all(x in m for x in ("new-words limit a day", "their own mistakes, phrases", "daily limit", "article and plural", "never a review card or a section",
+    check(all(x in m for x in ("met in batches, typed till right 3 times", "new-words limit a day", "their own mistakes, phrases", "daily limit", "article and plural", "never a review card or a section",
                                "look_up review", "look_up vocabulary", "look_up word_bank")) and not re.search(r"[abc][12]-\d\d", m) and m.count("\n") == 0,
-          "the map's words line: Words in daily batches, Review's kinds of card and limit, Vocabulary apart (articles, plurals, no section), the word bank, their lookups")
-    check("no Again in its last 3 answers and not set aside" in A.AG_PROMPT and "a word bank pack" in A.AG_PROMPT
+          "the map's words line: Words met in batches, typed till right 3 times, the daily limit apart (tandem-prompt-tools:5), Review's kinds of card and limit, Vocabulary apart (articles, plurals, no section), the word bank, their lookups")
+    check("no Again in its last 3 answers and not set aside" in A.AG_PROMPT and "a word bank pack" in A.AG_PROMPT and "`words` card lets them pick words for Review" in A.AG_PROMPT
           and "waiting for the next days' new words" in A.AG_PROMPT and all(f in A.AG_PROMPT for f in ("reviews.jsonl", "vocab.json", "answers.jsonl", "log.jsonl")),
           "the prompt: a set-aside word isn't held, a word bank pack is submitted, words waiting for the next days don't send them back, the progress files named")
     od = json.dumps(next(t for t in A.TOOLS if t["name"] == "open_page"))

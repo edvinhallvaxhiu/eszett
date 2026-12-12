@@ -5565,11 +5565,11 @@ COURSE_MAP_HEAD = ("Each unit's page has steps, in the order below, each a card 
                    "content files.")
 COURSE_MAP = {
     # area: words and review
-    "words-review": "- Words: the unit's words, met then typed, in batches of at most their new-words limit a day (course says "
+    "words-review": "- Words: the unit's words, met in batches, typed till right 3 times, up to their new-words limit a day (course: "
                     "what's left today), then kept in Review; the section counts words held there over days. Review: their cards "
                     "(words, their own mistakes, phrases) up to a daily limit, typed or said (look_up review). Vocabulary: every "
-                    "course word, English to German with article and plural, its own strengths: never a review card or a section (look_up "
-                    "vocabulary). The word bank: each level's words beyond its units, in packs learnt as a unit's (look_up word_bank).",
+                    "course word, English to German, article and plural, own strengths: never a review card or a section (look_up "
+                    "vocabulary). The word bank: each level's words beyond its units, in packs learnt like a unit's (look_up word_bank).",
     # area: grammar
     "grammar": "- Grammar: per rule, Explanation then Exercises (Use it tasks too; More practice, Write 10 more below); "
                "a rule's own page: 20 exercises Claude writes. Cheat sheets: blocks with question banks (look_up cheat_sheets). "
@@ -5788,7 +5788,7 @@ are now (course, open_card, tasks, timeline, scratchpad…); get_unit, look_up a
 has and what their results were; Read and Grep the files, when those don't say it.
 - set_current_unit moves the course to where they are (someone who knows some German); then that unit's Check or Test \
 out confirms it. You can't change their settings, exam date or review cards: Settings (#/de/settings) has them; a \
-`words` card adds words to Review. Open pages with open_page, never as links in your text: it checks the address.
+`words` card lets them pick words for Review. Open pages with open_page, never as links in your text: it checks the address.
 Rules the tools can't check:
 - What is already a card of today is one click away for them: say so rather than opening it again just to show it \
 (open_page on it only brings that card forward; each section of a unit is a card of its own, so its grammar stays a \
