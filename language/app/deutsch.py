@@ -98,6 +98,7 @@ BACKGROUND_MODELS = ("", "opus", "sonnet", "haiku")  # the assistant panel's mod
 # How long a level takes from zero (cumulative hours, Goethe-Institut guidance incl. self-study).
 HOURS = {"A1": 150, "A2": 350, "B1": 650, "B2": 1000, "C1": 1500}
 PACE_DAYS = 3  # completed days with study before Today and Progress show a projected date (hours)
+EXAM_WEEKS = 6  # the last weeks before the learner's exam: Today's plan and Tandem's planner put its parts first
 WORDS_TARGET = {"A1": 650, "A2": 1300, "B1": 2400, "B2": 4000, "C1": 8000}
 # A word counts as known once its card's stability reaches 3 weeks (FSRS's "mature"): reviewed once isn't known yet.
 MATURE_DAYS = 21
@@ -1530,8 +1531,10 @@ class DeutschAPI:
         nxt = LEVELS[at + 1] if at + 1 < len(LEVELS) else None
         goals = [{"level": L, "hours": self.hours_to[L], "eta": eta(L), "next": L == nxt}
                  for L in LEVELS if L in (nxt, "B2", LEVELS[-1]) and self.hours_to[L] > road]
+        # by: when each level's hours are reached (today once they are; None with no pace yet), for the exam's forecast
+        by = {L: eta(L) if road < self.hours_to[L] else today.isoformat() for L in LEVELS}
         return {"total": round(total, 1), "road": round(road, 1), "last28": round(last28, 1), "per_day": round(per_day * 60),
-                "pace_days": began and days, "target": self.hours_to[LEVELS[-1]], "eta": eta(LEVELS[-1]), "goals": goals,
+                "pace_days": began and days, "target": self.hours_to[LEVELS[-1]], "eta": eta(LEVELS[-1]), "goals": goals, "by": by,
                 "week": week, "streak": self.streak(st)}
 
     def streak(self, st):
@@ -4157,15 +4160,18 @@ class DeutschAPI:
         uid = self.current_unit(st)
         cur = {**self.meta[uid], **self.unit_status(st, uid)} if uid else None
         level, frac = self.learner_level(st, uid)
+        h, exam = self.hours(st), self._mind("exam")
+        if exam and exam.get("level") in LEVELS:  # (Today's line: whether the forecast reaches the exam's level by its date)
+            exam["reach"] = h["by"][exam["level"]]
         return {"settings": st["settings"], "current": cur, "level": level, "level_frac": frac,
-                "level_label": self.level_label(st, (level, frac)), "cards": cs, "new_cards": nb, "hours": self.hours(st),
-                "plan": self.plan(st, cs, cur, cards, nb),
+                "level_label": self.level_label(st, (level, frac)), "cards": cs, "new_cards": nb, "hours": h,
+                "plan": self.plan(st, cs, cur, cards, nb, exam),
                 "skills": self.skill_bands(st, cards), "recent": self.recent(), "mistakes": self.top_mistakes(st, gate=self.gate_level(st)),
                 "units_mastered": sum(1 for u in self.order if self._mastered(st, u)),
                 "units_clear": sum(1 for u in self.order if self._clear(st, u)), "unclear": self._unclear_line(st),
                 "units_total": len(self.order), "levels": self.syllabus["levels"],
                 "stt": self.stt.status()["state"], "today": _today(), "today_time": self.today_time(st),
-                "done": self.done_today(st, cards), "learner": self.profile.get("name"), "exam": self._mind("exam"),
+                "done": self.done_today(st, cards), "learner": self.profile.get("name"), "exam": exam,
                 "mind": self._mind("counts")}
 
     def top_mistakes(self, st, n=6, pts=None, groups=None, gate=None):
@@ -4247,9 +4253,10 @@ class DeutschAPI:
         rec = (st.get("mix") or {}).get(uid, {})
         return {"items": items, "units": units, "best": rec.get("best"), "tries": rec.get("tries") or []}
 
-    def plan(self, st, cs, cur, cards=None, nb=None):
+    def plan(self, st, cs, cur, cards=None, nb=None, exam=None):
         """Today's blocks for the daily budget, most important first. cards, nb: the overview's (not read again).
-        New words (the unit's, then the word bank's) only as far as today's new-card budget goes (new_budget)."""
+        New words (the unit's, then the word bank's) only as far as today's new-card budget goes (new_budget). exam: the
+        learner's (mind.exam), whose parts come first in its last EXAM_WEEKS."""
         budget = st["settings"]["daily_minutes"]
         cards = self.cards() if cards is None else cards
         nb = nb or self.new_budget(cards, st)
@@ -4322,8 +4329,19 @@ class DeutschAPI:
         if budget >= 50 and not wrote and cur and cur["level"] != "A1" or (cur and "write" not in cur["done"] and "grammar" in cur["done"] and budget >= 50 and not wrote):
             blocks.append({"kind": "write", "title": "Write something", "sub": "short, corrected by Claude",
                            "minutes": 15, "href": "#/de/write"})
-        # The course's own next step (the first unit or Prüfung block) is kept as reviews and speaking are: on a small goal
-        # with cards piled up, the review block alone would fill the budget and the course would stand still.
+        # The last weeks before their exam: one of its parts first, a focus part they chose first, the weakest of those
+        # (the level's Prüfung page has every part; a part practised there counts for the course's Prüfung too).
+        left = (exam or {}).get("days_left")
+        if left is not None and 0 <= left <= EXAM_WEEKS * 7 and exam.get("level") in LEVELS:
+            L, names = exam["level"], {"lesen": "Lesen", "hoeren": "Hören", "schreiben": "Schreiben", "sprechen": "Sprechen"}
+            scores = self.level_parts(st, L)["scores"]
+            part = min(names, key=lambda p: (names[p] not in (exam.get("parts") or names.values()), scores.get(p) or 0))
+            blocks = [b for b in blocks if b["href"] != f"#/de/level/{L}"]
+            blocks.insert(0, {"kind": "test", "title": f"{exam.get('exam') or 'Exam'} {L}: {names[part]}", "minutes": 20, "href": f"#/de/level/{L}",
+                              "sub": f"{'today' if not left else f'in {left} day' + 's' * (left != 1)}: practise its parts on the Prüfung {L} page"})
+        # The course's own next step (the first unit or Prüfung block; the exam's part in its last weeks) is kept as reviews
+        # and speaking are: on a small goal with cards piled up, the review block alone would fill the budget and the
+        # course would stand still.
         step = next((b for b in blocks if b["kind"] in ("unit", "test")), None)
         total, out = 0, []
         for b in blocks:

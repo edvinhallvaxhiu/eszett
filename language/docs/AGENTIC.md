@@ -548,7 +548,8 @@ day the teacher owns the plan.
   3 days: after days away, what that day finished is what not to repeat), what the learner removed on their Memories
   page in the last 30 days (tasks and reminders: never brought back, `PLAN_SYSTEM`), review cards due, the scratchpad,
   `de.mind.brief`. It is told to size the day to the learner's daily goal, which the time line carries ("studied today
-  12 of their 20 min"): 2 tasks for 20 minutes, 3 or 4 for an hour, never more than 5. It is told to reuse
+  12 of their 20 min"): 2 tasks for 20 minutes, 3 or 4 for an hour, never more than 5; and in the 6 weeks before their
+  exam (the brief's first line), to put one of its parts first, a focus part first. It is told to reuse
   first, as the teacher is: a re-check or a probe names the course's own page (the rule's practice, the unit's step, the
   mixed review, Review), a short card only when the course has nothing for it.
 - The answer `{keep: [id], drop: [id], add: [{text, why, target?, from?}], note}` is checked in every part (`_land`):

@@ -30,7 +30,7 @@ export async function render(view) {
     <header class="page-head today-top"><div>
       <h1 class="serif">${hello}${esc(name)}.</h1>
       <p class="sub">${esc(date)} · <b>${esc(s.level)}</b> · Unit ${unitPos} of ${s.units_total}${h.streak ? ` · ${h.streak}‑day streak` : ""}</p>
-      ${s.exam ? examLine(s.exam) : ""}
+      ${s.exam ? examLine(s.exam) + examFit(s.exam, s.today) : ""}
     </div></header>
 
     ${fresh ? "" : dayCard(mins, total, goal, done.facts, s)}
@@ -71,7 +71,7 @@ export async function render(view) {
       new_cards: s.new_cards ? `${s.new_cards.words} of today's ${s.new_cards.budget} new words learnt (up to ${s.new_cards.want} a day, fewer when the next days' reviews are full); reviews due over the next 14 days: ${s.new_cards.forecast.join(", ")} (limit ${s.new_cards.cap || "none"} a day)` : "",
       progress: `${s.units_clear}/${s.units_total} units clear (${s.units_mastered} with the Check passed)${s.unclear ? `, ${s.unclear.n} started and not clear: ${s.unclear.units.join(", ")}` : ""}, ${fmtDuration(h.total * 60, { hours: true })} studied, ${s.skills.words_known} words known (held 3+ weeks), ${s.cards.due} cards due, streak ${h.streak}`,
       mistakes: s.mistakes.map((m) => `${m.topic}: ${m.n}×`).join(", ") || "none yet",
-      exam: s.exam ? `${s.exam.exam} ${s.exam.level} on ${s.exam.date}${daysLeft(s.exam.days_left)}` : "none set" },
+      exam: s.exam ? `${s.exam.exam} ${s.exam.level} on ${s.exam.date}${daysLeft(s.exam.days_left)}${s.exam.reach ? `; ${s.exam.level}'s hours by ${s.exam.reach} at this pace` : ""}` : "none set" },
     suggestions: ["What should I focus on today?", "Teach me 5 useful phrases for today.", "Wie sagt man „I'm learning German“?"],
   }));
 }
@@ -244,4 +244,15 @@ function examLine(ex) {
   const n = ex.days_left;
   const when = n == null ? "" : n > 1 ? `${n} days to` : n === 1 ? "1 day to" : n === 0 ? "Today:" : n === -1 ? "1 day since" : `${-n} days since`;
   return `<p class="sub today-exam${n != null && n >= 0 && n <= 30 ? " soon" : ""}"><a href="#/de/settings">${when} ${esc(ex.exam)} ${esc(ex.level)}</a>${ex.parts?.length ? ` · ${esc(ex.parts.join(" · "))}` : ""}</p>`;
+}
+
+/** Under the countdown, one line: whether the forecast (deutsch.py hours, by: the exam level's hours at their pace)
+    reaches the exam's level before its date. Nothing once the date has passed. */
+function examFit(ex, today) {
+  if (ex.days_left == null || ex.days_left < 0 || !("reach" in ex)) return "";
+  const L = esc(ex.level), r = ex.reach, when = r && new Date(r + "T12:00").toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+  const say = !r ? `No forecast for ${L} yet: it takes a few days of study.` : r <= today ? `Your hours have reached ${L}'s, ahead of the exam.`
+    : r <= ex.date ? `At your pace you reach ${L}'s hours around ${when}, before the exam.`
+    : `At your pace ${L}'s hours come around ${when}, after the exam: more time a day, or a later date.`;
+  return `<p class="muted small today-exam-fit${r && r > ex.date ? " late" : ""}">${say}</p>`;
 }

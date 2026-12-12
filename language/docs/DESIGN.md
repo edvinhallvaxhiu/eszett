@@ -752,6 +752,12 @@ Unit file schema (abridged):
 Shorter budgets drop blocks in reverse order but always keep reviews, the course's next step (the unit step, or the
 level's Prüfung once its units are clear: with many cards due, reviews alone would fill a 20-minute day) and speaking.
 
+The learner's exam (Settings: exam, level, date, the parts to focus on) changes the plan in its last 6 weeks
+(`EXAM_WEEKS`): a block of one of its parts comes first, on the level's Prüfung page (a focus part first, the one with
+the lowest score), and is the step a short budget keeps. Under the countdown Today says in one line whether the hours
+forecast (§8) reaches the exam's level before the date or after it; once the date has passed the countdown says how many
+days ago, and the plan is as before. Tandem's planner is told the same (`PLAN_SYSTEM`).
+
 ## 12. Build order
 
 1. Data and engine: syllabus, unit files (A1 first), `language/app/deutsch.py`, `language/app/srs.py`, `language/app/claude_json.py`.

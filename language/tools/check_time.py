@@ -5,6 +5,8 @@ splits a stretch; "browse" is kept apart from the learning minutes and the proje
 time logged by hand) still count; every review answer is logged with its time and whether it was spoken; old progress
 without the new files reads as before. The page's clock (node): what counts as engaged for each kind, focus, hidden
 windows with and without audio, waiting on Claude and reading the answer, the route's kind, retrying a failed report.
+Today's plan against the daily goal (the course's next step stays on a small one) and the exam (its parts first in its
+last weeks; the forecast line; the countdown once the date has passed).
 
 Run: python3 language/tools/check_time.py
      CHECK_TIME_AT=00:20 python3 language/tools/check_time.py   (as if it were that time of day today)
@@ -243,6 +245,34 @@ def check_plan():
                                   "lapses": 0, "last": now - 5 * 86400, "due": now - 3600} for i in range(40)})
         blocks = de.overview(de.state())["plan"]["blocks"]
         check("a 20-minute goal with 40 cards due: reviews, and still the unit's next step", [b["kind"] for b in blocks][:2] == ["review", "unit"], str(blocks))
+        # The exam's last weeks: one of its parts first, a focus part first (the weakest of them), and it is the day's step
+        day = lambda n: (dt.date.today() + dt.timedelta(days=n)).isoformat()
+        st = de.state()
+        st["settings"]["daily_minutes"] = 60
+        st["levels"]["B1"] = {"parts": {"sprechen": 0.7, "schreiben": 0.2}}
+        st["time"] = {day(-i): {"study": 60} for i in range(1, 8)}
+        de.save(st)
+        de.mind.set_exam("Goethe", "B1", day(deutsch.EXAM_WEEKS * 7), ["Sprechen", "Schreiben"])
+        ov = de.overview(de.state())
+        b = ov["plan"]["blocks"]
+        check(f"{deutsch.EXAM_WEEKS} weeks before the exam: its weakest focus part first, then reviews and the unit", b[0]["title"] == "Goethe B1: Schreiben"
+              and b[0]["href"] == "#/de/level/B1" and [x["kind"] for x in b][:3] == ["test", "review", "unit"], str(b[:3]))
+        st = de.state()
+        st["settings"]["daily_minutes"] = 20
+        de.save(st)
+        b = de.overview(de.state())["plan"]["blocks"]
+        check("…on a 20-minute goal it is the step that stays", [x["kind"] for x in b] == ["test", "review"], str(b))
+        de.mind.set_exam("Goethe", "B1", day(deutsch.EXAM_WEEKS * 7 + 1), ["Sprechen"])
+        check("…a day further out, the plan as before", de.overview(de.state())["plan"]["blocks"][0]["kind"] == "review")
+        # Today's line: whether the forecast reaches the exam's level (B1's 650 h, 7 h done at an hour a day) by the date
+        check("the exam's forecast: the day the pace reaches its level's hours", ov["exam"]["reach"] == day(643), str(ov["exam"]))
+        st = de.state()
+        st["current"] = next(u for u in de.order if de.meta[u]["level"] == "B2")
+        de.save(st)
+        check("…a learner past the level: today", de.overview(de.state())["exam"]["reach"] == day(0), str(de.overview(de.state())["exam"]))
+        de.mind.set_exam("Goethe", "B1", day(-3))
+        ov = de.overview(de.state())
+        check("…the exam past its date: no exam block", ov["exam"]["days_left"] == -3 and all(x["kind"] != "test" for x in ov["plan"]["blocks"]), str(ov["plan"]["blocks"]))
 
 
 def check_today_exam():
@@ -259,6 +289,20 @@ def check_today_exam():
     except ValueError:
         return check("today.js's exam lines run", False, run.stderr[:300])
     check("Today tells Claude the exam's days left, and once past how long ago", out == [" (12 days left)", " (1 day left)", " (today)", " (1 day ago)", " (11 days ago)", ""], str(out))
+    fit = js[js.index("function examFit("):]
+    fit = fit[:fit.index("\n}\n") + 2]
+    cases = [{"days_left": 30, "level": "B1", "date": "2027-01-11", "reach": None}, {"days_left": 30, "level": "B1", "date": "2027-01-11", "reach": "2026-12-12"},
+             {"days_left": 30, "level": "B1", "date": "2027-01-11", "reach": "2027-01-05"}, {"days_left": 30, "level": "B1", "date": "2027-01-11", "reach": "2027-09-01"},
+             {"days_left": -2, "level": "B1", "date": "2026-12-10", "reach": "2027-09-01"}, {"days_left": 30, "level": "B1", "date": "2027-01-11"}]
+    run = subprocess.run([node, "-e", "const esc = (s) => String(s);\n" + fit + f"\nconsole.log(JSON.stringify({json.dumps(cases)}.map((x) => examFit(x, '2026-12-12'))))"],
+                         capture_output=True, text=True)
+    try:
+        out = json.loads(run.stdout)
+    except ValueError:
+        return check("today.js's examFit runs", False, run.stderr[:300])
+    check("Today's exam line says whether the forecast reaches the level before the date; nothing once it has passed",
+          "No forecast for B1 yet" in out[0] and "have reached B1's" in out[1] and "Jan 2027, before the exam" in out[2]
+          and "2027, after the exam" in out[3] and " late" in out[3] and out[4] == out[5] == "", str(out))
 
 
 def check_done():
