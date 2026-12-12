@@ -4011,6 +4011,40 @@ const out = {};
                                 "[App] The learner finished:\\n- Lesen\\nWhere it stands now:\\n- Prüfung A1: 2 of 5 parts passed (written 80%, Lesen 70%); not yet: Hören");
       out.merged_bare = mergeReports("[App] The learner finished:\\n- a\\nWhere it stands now:\\n- A1 unit 2 (a1-02): x", "[App] The learner finished:\\n- b");`);
   }
+  // The event stream back after a server restart (review frontend-ux:4): a reply whose end it missed is over, Tandem's
+  // filled in from the log and the queue going on; one the server still gives is taken up again; nothing while a message
+  // is on its way. And events.js: onReconnect once a dropped stream is back, a stream given up on opened again.
+  {
+    let busy = true, status = { assistant: { busy: false, thread: null } };
+    const calls = [], chat = { get busy() { return busy; }, sentHere: true };
+    const api = async (u) => { calls.push(u); return status; };
+    const cur = { role: "assistant", parts: [{ kind: "text", text: "Hal" }], pending: true, live: true };
+    const T = { entries: [{ role: "user", text: "hi" }, cur], current: cur }, thread = () => T, shown = "ag:t", isAg = (k) => String(k).startsWith("ag:");
+    let busyThread = "ag:t", planHold = null, sending = 1;
+    const dirtyEntries = new Set(), clearPending = () => calls.push("clear"), persist = () => {}, renderChat = () => {}, sendQueued = () => calls.push("queued");
+    const recoverReplies = async (k) => calls.push("recover " + k), setBusy = (b) => { busy = b; if (!b) busyThread = null; };
+    eval(fn("export async function resyncAssistant(") + `globalThis.R = resyncAssistant; globalThis.RS = (n) => { sending = n; };`);
+    await R();
+    const whileSending = [busy, calls.length];
+    RS(0);
+    await R();
+    out.resync = [whileSending, busy, cur.meta, !!cur.live, !!cur.pending, T.current, calls.filter((c) => c !== "/api/status")];
+    const cur2 = { role: "assistant", parts: [], pending: true, live: true };
+    T.entries.push({ role: "user", text: "noch" }, cur2); T.current = cur2; busy = true; busyThread = "ag:t";
+    status = { assistant: { busy: true, thread: "ag:t" } };
+    await R();
+    out.resync_live = [busy, !!cur2.resumed, cur2.meta || null];
+    const ev = fs.readFileSync(root + "/static/js/events.js", "utf8"), made = [];
+    let reconnects = 0;
+    class EventSource { constructor() { this.readyState = 0; made.push(this); } addEventListener() {} static CLOSED = 2; }
+    const document = { dispatchEvent() {} }, later = (f) => f();
+    eval(ev.slice(ev.indexOf("export function connectEvents("), ev.indexOf("\n}\n", ev.indexOf("export function connectEvents(")) + 2).replace(/^export /, "").replace(/setTimeout\(/g, "later(")
+      + `connectEvents(() => {}, () => reconnects++);`);
+    made[0].onopen();
+    made[0].onerror(); made[0].onopen();
+    made[0].readyState = 2; made[0].onerror(); made[1].onopen();
+    out.reconnect = [reconnects, made.length];
+  }
   // A clipped note on a pill's title goes (finding 19).
   {
     eval(line("const bareTitle") + `out.bare = bareTitle("Ein Tag in der Stadt (no window of the app is open right now: it shows");`);
@@ -4147,6 +4181,9 @@ def page_logic(A):
     check(a.get("merged") == "[App] The learner finished:\n- Check a1-02\nThe learner finished:\n- Lesen\nWhere it stands now:\n- A1 unit 2 (a1-02): Check done\n- Prüfung A1: 2 of 5 parts passed (written 80%, Lesen 70%); not yet: Hören"
           and a.get("merged_bare") == "[App] The learner finished:\n- a\nThe learner finished:\n- b\nWhere it stands now:\n- A1 unit 2 (a1-02): x",
           f"two reports queued behind one answer go as one: the earlier's \"Where it stands now\" lines stay, only one the later repeats goes by the later's (tandem-context:1) ({a.get('merged')!r}, {a.get('merged_bare')!r})")
+    check(a.get("resync") == [[True, 0], False, "Interrupted", False, False, None, ["clear", "recover ag:t", "queued"]]
+          and a.get("resync_live") == [True, True, None] and a.get("reconnect") == [2, 2],
+          f"the event stream back after a server restart: a reply whose end it missed is over (Tandem's filled in from the log, the queue goes on), one still coming is taken up again, nothing while a message is on its way; a dropped stream says it's back, one given up on is opened again (frontend-ux:4) ({a.get('resync')}, {a.get('resync_live')}, {a.get('reconnect')})")
     check(a.get("bare") == "Ein Tag in der Stadt", "a pill's title loses a note an older log clipped mid-way (19)")
     check(a.get("failed") == [[True, False], True], "a picture card that never showed: its pill goes from the window's saved replies and from Earlier messages (C6)")
     check(a.get("trim_busy") is False and a.get("trim_entries_busy") == 6 and a.get("trim_after") == ["| u3 a3", False],

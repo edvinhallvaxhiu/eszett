@@ -317,7 +317,9 @@ async function send(text, origin = null, extra = null) {
   sentExtra = extra ? { text, extra } : null;
   try {
     askedIn = shown;
-    await api("/api/assistant/send", { text, page: payload, model: $("#model").value, thread: shown, session: chat.session, epoch: thread(shown).epoch ?? null, origin });
+    sending++;
+    await api("/api/assistant/send", { text, page: payload, model: $("#model").value, thread: shown, session: chat.session, epoch: thread(shown).epoch ?? null, origin })
+      .finally(() => sending--);
     if (chat.roleplay?.start) { chat.roleplay.start = false; persist(); }
     return true;
   } catch (e) {
@@ -332,6 +334,37 @@ async function send(text, origin = null, extra = null) {
   }
 }
 let sentExtra = null; // {text, extra}: what the message this window sent last carried (send)
+let sending = 0; // messages on their way (send): until the server has taken one, its status can't show it as answering
+
+/** The event stream came back after it dropped (events.js: a server restarted, the network): the events it missed are
+    never sent again, and a server started again never ends a reply its old process was giving (its watch, IDLE_LIMIT,
+    went with it). So, as initAssistant does at load, /api/status says where things stand: a reply this window still
+    waits for that the server no longer runs is over ("Interrupted"; Tandem's is filled in from the log, recoverReplies,
+    and the queue goes on); one still running is taken up again, its end bringing its whole text (settleResumed). */
+export async function resyncAssistant() {
+  if (!chat.busy || planHold || sending) return;
+  const status = await api("/api/status").catch(() => null);
+  if (!status?.assistant || !chat.busy || planHold || sending) return;
+  const a = status.assistant, key = busyThread || shown, t = thread(key), cur = t.current;
+  if (a.busy && (a.thread || "main") === key) { if (cur && !cur.compact) cur.resumed = true; return; }
+  if (cur?.compact && !cur.compact.done) t.entries = t.entries.filter((e) => e !== cur);
+  else if (cur) {
+    cur.pending = false;
+    delete cur.live;
+    delete cur.summarising;
+    if (isAg(key) || !cur.parts.length) cur.meta = "Interrupted"; // (as thread() does for a reply a reload cut off)
+    dirtyEntries.add(cur);
+  }
+  clearPending(key);
+  chat.sentHere = false;
+  t.current = null;
+  setBusy(false);
+  if (a.busy) { busyThread = a.thread; setBusy(true); } // (another conversation's reply is coming: its end frees the box)
+  persist(key);
+  if (key === shown) renderChat();
+  if (isAg(key)) await recoverReplies(key);
+  sendQueued();
+}
 
 /* ================= Tandem: the day's first message waits for the day's plan =================
    Once a local day: POST ag/enter (writing to the teacher is use, so a week away doesn't stop the plan; it starts the

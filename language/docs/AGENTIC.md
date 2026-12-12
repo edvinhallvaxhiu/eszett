@@ -1188,6 +1188,13 @@ there, seen in passing.
   characters or fewer stays on one line; a longer one wraps at no less than its length asks for (10em, 14em past 48
   characters, 18em past 100), and a table of one or two columns keeps them within its box (at most 45% of it each). A
   row that comes in while the reply streams fades in (180 ms, none with reduced motion).
+- **The event stream dropping mid-reply** (every chat's): a server that hangs is ended by its watch (`IDLE_LIMIT`, an
+  error and `assistant.done`), but a server restarted never ends the reply its old process was giving, and a dropped
+  stream never replays what it missed. So when the stream comes back (`events.js connectEvents`: EventSource retries by
+  itself, one it gave up on is opened again), `assistant.js resyncAssistant` asks `/api/status`, as a load does: a reply
+  this window waits for that the server no longer gives is over ("Interrupted"; Tandem's is filled in from the log,
+  `recoverReplies`, and the queue goes on); one it still gives is taken up again, its end bringing its whole text. Not
+  while a message is on its way or held for the plan.
 - **Tool calls in the chat** (`static/js/assistant.js` `toolMark`, `ag:` threads only): `assistant.py` publishes
   `assistant.tool_start`, `assistant.tool` and `assistant.tool_result` (with the result's text for `mcp__tandem__*`
   calls). Only what the learner can click stays in the chat; the teacher's own words are the trace of the rest.
