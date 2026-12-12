@@ -678,6 +678,82 @@ def check_rewrite(de):
           "DESIGN says what the writing feedback scores each Goethe criterion on: 0 to 4, as WRITE_SYSTEM asks")
 
 
+def check_refresh(de, prog):
+    """The Grammar refresh (DESIGN §2.2): the points of units passed, spaced on a ladder, the weak first, recorded like
+    the unit's own exercises; Today offers it while points are due."""
+    import datetime as dt
+    day = lambda n: (dt.date.today() + dt.timedelta(days=n)).isoformat()
+    st = de.state()
+    st["mistakes"], st["units"] = {}, {}
+    st.pop("refresh", None)
+    de.save(st)
+    check(not de.refresh_due(st) and not any(b["kind"] == "refresh" for b in de.plan(st, {"due": 0}, None)["blocks"]),
+          "refresh: nothing passed, nothing due, and Today offers none")
+    code, out = de.post("refresh", {})
+    check(code == 200 and out["items"] == [] and "today" not in (de.state().get("refresh") or {}), "…its page then has nothing, and nothing is kept")
+    units = ["a1-01", "a1-02", "a1-03", "a1-04"]
+    st = de.state()
+    for u in units:
+        st["units"][u] = {"steps": {}, "ex": {}, "check": {"passed": time.time()}, "words_seen": 0}
+    cur = de.current_unit(st)
+    cg = de.unit(cur)["grammar"][0]
+    st["units"][cur] = {"steps": {}, "ex": {f"{cg['id']}:{i}": True for i in range(D.CORE_EXERCISES - 1)}, "check": {}, "words_seen": 0}
+    pts = {f"{u}/{g['id']}": g for u in units for g in de.unit(u)["grammar"]}
+    a, b = list(pts)[:2]  # (a: three rungs climbed, due today; b: high up the ladder, not due yet)
+    st["refresh"] = {"pts": {a: {"step": 3, "due": day(0), "last": 1}, b: {"step": 5, "due": day(2), "last": 1}}}
+    de.save(st)
+    due = [f"{u}/{g['id']}" for u, g in de.refresh_due(st)]
+    check(set(due) == set(pts) - {b}, f"…the points of the units passed are due, never asked here or on their day, one not yet isn't ({len(due)})")
+    st["units"][cur]["ex"][f"{cg['id']}:{D.CORE_EXERCISES - 1}"] = False
+    check(f"{cur}/{cg['id']}" in [f"{u}/{g['id']}" for u, g in de.refresh_due(st)], "…and a point of the current unit once its step's exercises are all answered")
+    st["units"][cur]["ex"].pop(f"{cg['id']}:{D.CORE_EXERCISES - 1}")
+    weak = list(pts)[5]
+    de._mistake(st, pts[weak]["title"], point=weak.split("/")[1])
+    de.save(st)
+    wg = pts[weak]
+    keep = next(e for e in wg["exercises"][3:] if e.get("prompt"))
+    said = lambda e: " ".join(str(e.get("prompt") or " / ".join(e.get("words") or [])).split())[:160]
+    for e in wg["exercises"]:
+        if e is not keep and e.get("type") != "free":
+            de.log_answer(f"unit:{weak.split('/')[0]}", True, {"item": said(e)}, key="x")
+    blocks = de.plan(de.state(), {"due": 0}, de.unit_status(de.state(), cur) | {"id": cur, "title": "t", "title_en": "t", "level": "A1", "n": 5})["blocks"]
+    rb = [x for x in blocks if x["kind"] == "refresh"]
+    check(rb and rb[0]["title"] == "Grammar refresh: 6 questions" and rb[0]["minutes"] == 4 and rb[0]["href"] == "#/de/refresh",
+          f"Today offers it as one line: {rb}")
+    code, s1 = de.post("refresh", {})
+    its = s1["items"]
+    check(code == 200 and len(its) == 6 and len({x["point"] for x in its}) == 6 and all(x["point"] in due for x in its),
+          f"…six questions, one per point due ({[x['point'] for x in its]})")
+    check(its[0]["point"] == weak and its[1]["point"] == a and s1["due"] == len(due) - 6,
+          "…the weak point first, then one on the ladder whose day has come, before those never asked; and how many more are due")
+    check(said(its[0]["ex"]) == said(keep), "…its exercise one not answered anywhere lately, where it has one")
+    check(de.post("refresh", {})[1]["items"] == its and (de.state()["refresh"]["today"]["day"] == day(0)), "…the same set all day, kept in state.json")
+    ia, ib = next(i for i, x in enumerate(its) if x["point"] == a), 0
+    de.post("refresh/answer", {"i": ia, "ok": True, "item": said(its[ia]["ex"]), "answer": "x"})
+    de.post("refresh/answer", {"i": ib, "ok": False, "item": said(its[ib]["ex"]), "answer": "y", "expected": "z"})
+    de.post("refresh/answer", {"i": ia, "ok": False, "item": said(its[ia]["ex"]), "answer": "x"})
+    sp = de.state()["refresh"]["pts"]
+    check(sp[a]["step"] == 4 and sp[a]["due"] == day(D.REFRESH_LADDER[3]) and sp[weak]["step"] == 0 and sp[weak]["due"] == day(1),
+          f"…right: the ladder's next gap; wrong: back to its start, due tomorrow; an answer counted once ({sp[a]}, {sp[weak]})")
+    de.post("refresh/answer", {"i": ib, "ok": True, "judged": True, "item": said(its[ib]["ex"]), "answer": "y"})
+    check(de.state()["refresh"]["pts"][weak]["step"] == 1 and de.state()["refresh"]["pts"][weak]["due"] == day(1), "…Claude's word that a wrong answer is right makes it right")
+    rb = [x for x in de.plan(de.state(), {"due": 0}, None)["blocks"] if x["kind"] == "refresh"]
+    check(de.refresh_left(de.state()) == 4 and rb and rb[0]["title"] == "Grammar refresh: 4 questions",
+          f"…Today's line counts what is left of today's set, not every point due ({rb})")
+    rows = [json.loads(x) for x in (prog / "answers.jsonl").read_text(encoding="utf-8").splitlines()]
+    rr = [r for r in rows if r["where"] == "refresh"]
+    check(len(rr) == 3 and all(r.get("point") in pts for r in rr) and rr[1]["ok"] is False and rr[1]["topic"] == wg["title"],
+          "…each answer in answers.jsonl, under its point")
+    m = de.state()["mistakes"]
+    wk = next(k for k in m if (m[k].get("pts") or {}).get(weak.split("/")[1]))
+    check(m[wk]["pts"][weak.split("/")[1]] == 2 and len(m[wk]["tries"]) == 3, f"…and in the mistakes, as the unit's exercises are: what trips you up moves with it ({m[wk]})")
+    check(f"{a}" not in [f"{u}/{g['id']}" for u, g in de.refresh_due(de.state())], "…a point answered isn't due again today")
+    for i in range(len(its)):
+        de.post("refresh/answer", {"i": i, "ok": True})
+    blocks = de.plan(de.state(), {"due": 0}, None)["blocks"]
+    check(not any(x["kind"] == "refresh" for x in blocks), "…and once today's set is done, Today offers no more")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="check-mistakes-"))
     try:
@@ -696,6 +772,7 @@ def main():
         check_ids(de)
         check_tally(de)
         check_rewrite(de)
+        check_refresh(de, prog)
         de.shutdown(stt=False)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

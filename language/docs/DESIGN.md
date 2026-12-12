@@ -30,9 +30,9 @@ from your actual pace.
 1. **Speak from day one.** Most learners stall because they never speak. Every unit has its lines to say aloud and
    ends in a spoken mission with Claude, and a short daily voice session is part of the default plan. At A1 Claude
    speaks slowly with very short sentences and shows a translation. By B2 it argues with you at native speed.
-2. **Retrieval with spacing, not re-reading.** Words, phrases, grammar patterns and *your own mistakes* go into one
-   spaced-repetition queue (FSRS). You type German answers rather than recognising them. Nouns are always learned with
-   their article and plural.
+2. **Retrieval with spacing, not re-reading.** Words, phrases and *your own mistakes* go into one spaced-repetition
+   queue (FSRS). Grammar points come back on a spaced schedule of their own, the **Grammar refresh** (§3). You type
+   German answers rather than recognising them. Nouns are always learned with their article and plural.
 3. **Your mistakes are the syllabus.** Every speaking session and writing task ends in a debrief that turns your actual
    errors into review cards ("you said / better / why"), grouped by grammar topic. Topics where you keep making the
    same error come back as targeted practice.
@@ -46,7 +46,8 @@ from your actual pace.
    Schreiben, Sprechen, timed and scored against the official criteria. Real mock exams (a telc Übungstest, say) can
    be added as **practice tests** (§3b): they stay outside the repository and count for the same Prüfung.
 7. **One next step, always.** Today builds a daily plan for your time budget: reviews due, the next step of the current
-   unit, a speaking session (from the end of the first unit), input, and writing two or three times a week.
+   unit, the Grammar refresh, a speaking session (from the end of the first unit), input, and writing two or three
+   times a week.
 
 ## 3. Structure: levels, units, steps
 
@@ -118,6 +119,21 @@ the words you already know. They are checked the same way and kept, so they can 
 as exercises (More practice, a rule's page, a cheat-sheet block's bank) is read once more before it is kept: a second
 call reads each item against its key (a choice: exactly one option right) and corrects the key or drops the item; when
 that read fails, the items are kept and each says *key not double-checked*.
+
+**Grammar refresh** (`#/de/refresh`). Grammar learnt in a unit comes back after it, spaced. Each grammar point of a unit
+whose Check is passed (or tested out of), and each point of the current unit whose step's exercises are all answered, has
+a schedule in `state.json` (`refresh.pts`, `<unit>/<id>`: its rung, its due day): one answered right comes back after the
+next gap of a ladder (1, 3, 7, 16, 35, then every 90 days), one missed starts the ladder again and is due tomorrow; a
+point never asked here is due. Each day, the first time the page is opened, it makes the day's set without Claude and
+keeps it for the day (`refresh.today`): one question for each of up to six points due, those "What trips you up" ranks
+(§8) first, then the longest overdue, then those never asked, the one practised longest ago first. The question is one
+of the point's own exercises (the unit's, all of them, and its rule's fresh set where there is one; never a free answer,
+which is Claude's to mark), one not answered anywhere in the last 7 days where the point has another. It is practice:
+marked one by one with the key shown, each answer recorded as the unit's exercises are (the mistakes under its point,
+right ones too, and `answers.jsonl`, `where` "refresh" with its `point`), its time counted as study. Today offers it as
+one line while points are due and the day's set isn't done ("Grammar refresh: 6 questions", about 40 seconds a
+question). The mixed reviews (one after every fourth unit of a level, twelve of the last four units' core exercises,
+from the course map) stay as they were.
 
 Grammar also has **cheat sheets**, a level's grammar on one printable page (`language/content/sheets/`). Next to the
 levels sit **topic sheets** (`language/content/sheets/topics/`): each on a single subject across levels, written for the
@@ -697,7 +713,7 @@ the card could never be failed; it still counts as a mistake of the kind *capita
     (`topic`), "" for a grammar point that isn't listed. The server keeps it only when it is one of the ids it
     offered, not *other*, and not a grammar point when the label is surely about one it wasn't offered; otherwise the
     label decides. Exercises that know their point file under it themselves (a unit's grammar exercise, a rule's fresh
-    exercises, an explainer card's, and each item of a Check or a mixed review, right answers too, so a point's "lately"
+    exercises, an explainer card's, the Grammar refresh's, and each item of a Check or a mixed review, right answers too, so a point's "lately"
     can mend there), and a mistake card keeps its point. `state.json` counts them per label as before,
     plus, on what is recorded from now on, `pts` (point → wrong answers), `pts_hits` (point → when) and the point on
     each try.
@@ -810,7 +826,7 @@ The app's earlier name, Language Hub, lives on in the same way: the data formats
 | FSRS scheduler | `language/app/srs.py` |
 | One-shot Claude (structured JSON via `--json-schema`) | `language/app/claude_json.py`: grading, feedback, generated practice and texts, debriefs |
 | Voice | `language/app/voice.py` (session Claude processes, the STT worker), `language/app/stt_worker.py` (runs in `language/.voice/`) |
-| Pages | `language/static/js/*.js`: today, path, unit, review, vocab, grammar, explainers, speak, write, input, playground, drills, progress, mind, settings, exam (the course's sets), tests (practice tests) |
+| Pages | `language/static/js/*.js`: today, path, unit, review, vocab, grammar, explainers, speak, write, input, playground, drills, progress, mind, settings, exam (the course's sets), tests (practice tests), mix (a mixed review), refresh (the Grammar refresh) |
 | Styles | `language/static/deutsch.css` (the colour tokens of `static/theme.css` and the components of `static/app.css`, `static/learn.css`) |
 
 Unit file schema (abridged):
@@ -840,6 +856,7 @@ Unit file schema (abridged):
 | --- | --- | --- |
 | Reviews | 10-15 | FSRS due (up to the daily cap) + new cards within the day's budget (§5) |
 | Unit step | 15-20 | the next step of the current unit |
+| Grammar refresh | 1-4 | up to six questions on earlier grammar, while points are due and today's set isn't done (§3) |
 | Speaking | 10-15 | a conversation with Claude, from the end of the first unit, until 10 minutes are spoken that day |
 | Input | 15 | a graded reader, listening, or the outside path (logged) |
 | Writing | 15, 2-3×/week | the unit task or a free one |

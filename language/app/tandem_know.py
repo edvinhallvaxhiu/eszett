@@ -1277,7 +1277,11 @@ def cat_mistakes(ag, **_):
     rows = de.top_mistakes(st, 8)
     if not rows:
         return "No mistakes recorded yet."
-    lines = ["What trips them up, most first (recent mistakes weigh more; the Grammar page #/de/grammar shows it too):"]
+    # (the Grammar refresh: earlier units' points back at spaced intervals, the weak ones first; what Today's line says is
+    # left of it, not every point due, which a set done today leaves for the next days)
+    left = de.refresh_left(st)
+    lines = ["What trips them up, most first (recent mistakes weigh more; the Grammar page #/de/grammar shows it too; the Grammar "
+             f"refresh #/de/refresh asks the points of units passed again, spaced, the weak first: {left} question{'' if left == 1 else 's'} left today):"]
     for m in rows:
         lately = f", lately {m['lately']['wrong']} of {m['lately']['of']} wrong" if m.get("lately") else ""
         if m.get("kind") == "grammar":
@@ -2247,8 +2251,9 @@ def _wrong_line(r, where=""):
 
 def res_rule(ag, key):
     """A grammar rule's record: its answers by part (the step's own, Use it, More practice, Write 10 more's, its page's
-    practice), its mistakes, and their wrong answers on it lately wherever they were (the step, its page, a cheat sheet's
-    block on it, an explainer about it), newest first."""
+    practice), its mistakes, how it went in the Grammar refresh and when it comes back there, and their wrong answers on it
+    lately wherever they were (the step, its page, a cheat sheet's block on it, an explainer about it, the Grammar
+    refresh), newest first."""
     from deutsch import _read_json
     de = ag.de
     m = re.fullmatch(r"([a-z0-9-]+)/([a-z0-9-]+)", key)
@@ -2271,11 +2276,16 @@ def res_rule(ag, key):
     except Exception:
         pass
     title = g.get("title")
-    where = lambda r: {"unit": PART_NAME.get((grammar_part(r.get("key"), g) or ("", ""))[1], "the step"), "grammar": "its page's practice"}.get(
+    where = lambda r: {"unit": PART_NAME.get((grammar_part(r.get("key"), g) or ("", ""))[1], "the step"), "grammar": "its page's practice", "refresh": "the Grammar refresh"}.get(
         str(r.get("where")).split(":")[0]) or str(r.get("where")).replace("sheet:", "cheat sheet ").replace("explainer:", "explainer ")
     rows = answers(de, lambda r: (r.get("where") == f"unit:{uid}" and bool(grammar_part(r.get("key"), g))) or r.get("where") == f"grammar:{uid}/{gid}"
-                   or (str(r.get("where")).startswith("sheet:") and r.get("topic") == title) or r.get("where") in [f"explainer:{c}" for c in cards])
+                   or (str(r.get("where")).startswith("sheet:") and r.get("topic") == title) or r.get("where") in [f"explainer:{c}" for c in cards]
+                   or (r.get("where") == "refresh" and r.get("point") == key))
     wrong = [r for r in rows if not r.get("ok")][::-1]
+    rf, sched = [r for r in rows if r.get("where") == "refresh"], ((st.get("refresh") or {}).get("pts") or {}).get(key)
+    if rf or isinstance(sched, dict):  # (when it comes back there: deutsch.refresh_answer's ladder)
+        out.append(f"The Grammar refresh: {sum(1 for r in rf if r.get('ok'))} of its last {len(rf)} answers there right"
+                   + (f"; due there again {sched.get('due')}" if isinstance(sched, dict) and sched.get("due") else ""))
     out.append(f"Wrong lately ({len(wrong)} of their last {len(rows)} answers on it), newest first: " + "; ".join(_wrong_line(r, where(r)) for r in wrong[:12])
                if wrong else f"None of their last {len(rows)} answers on it was wrong." if rows else "No answers on it recorded yet.")
     return "\n".join(out)

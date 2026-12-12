@@ -372,7 +372,7 @@ MARK_TOOLS = ("open_page", "open_card", "give_card", "replace_card", "repeat_car
 STEPS_OK = ("words", "grammar", "read", "sounds", "speak", "write", "check", "real", "testout")
 STEP_NAME = STEP_NAMES
 PAGES = {"#/de": "Today", "#/de/review": "Review", "#/de/vocab": "Vocabulary", "#/de/speak": "Speak", "#/de/write": "Write",
-         "#/de/input": "Listen & read"}
+         "#/de/input": "Listen & read", "#/de/refresh": "Grammar refresh"}
 # A page of the course opened in Tandem's panel is a card of its day (a "page card", beside the teacher's own cards in
 # the day's container, `pages`): one per page and day, the page being its key (page_key, as teacher-mode.js pageKey
 # says it). These kinds of page are something to work on, and so a card; any other (the Dictionary, the Plan, Settings,
@@ -380,9 +380,9 @@ PAGES = {"#/de": "Today", "#/de/review": "Review", "#/de/vocab": "Vocabulary", "
 # The plain views the teacher may open (open_page): beside the chat, never a card of the day; and the Dictionary at a word.
 VIEWS = {"#/de/drills": "Saved", "#/de/playground": "Playground", "#/de/progress": "Progress", "#/de/mind": "Memories", "#/de/settings": "Settings",
          "#/de/tandem/plan": "Plan", "#/de/path": "Course", "#/de/dict": "Dictionary"}
-CARD_PAGES = ("today", "unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "input", "speak", "write",
+CARD_PAGES = ("today", "unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "refresh", "input", "speak", "write",
               "level", "tests")
-HANDIN_PAGES = ("unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "input")  # (the pages with a Submit)
+HANDIN_PAGES = ("unit", "grammar", "sheet", "explainer", "words", "review", "vocab", "mix", "refresh", "input")  # (the pages with a Submit)
 # The kinds of row whose detail get_result handin has beyond the report's line (answers, words missed, cards, drills…).
 HANDIN_DETAIL = ("answer", "review", "vocab", "words", "speak-drill", "resaid", "cards", "leech", "check", "lookup")
 HANDIN_MISSED = 6  # (a submission names the points its wrong answers were on, this many at most; the answers are get_result's)
@@ -3279,6 +3279,8 @@ class Agentic:
             return f"the Sounds step of {self._unit_title(uid)}"
         if kind == "mix" and uid in self.de.meta:
             return f"the mixed review after {self._unit_title(uid)}"
+        if kind == "refresh":
+            return "the Grammar refresh"
         if kind in ("explainer", "input"):
             return self._page_title(f"{kind}:{key}", [])[0]
         if kind == "grammar" and uid in self.de.meta:
@@ -3470,7 +3472,7 @@ class Agentic:
     def _scope_of(self, r):
         """The page a row of practice was done on, as Tandem's panel keys its page cards (page_key): a unit's section
         unit:<id>/<step> (its grammar's exercises, its text's questions, its words, its steps, its real items),
-        grammar:<unit>/<rule>, sheet:<id>, words:<level>, review, vocab, mix:<unit>, input. None: no page submits it."""
+        grammar:<unit>/<rule>, sheet:<id>, words:<level>, review, vocab, mix:<unit>, refresh, input. None: no page submits it."""
         t, d = r.get("type"), str(r.get("detail") or "")
         if t in ("review", "vocab"):
             return t
@@ -3482,7 +3484,9 @@ class Agentic:
         if t == "sitting" and r.get("what") in ("review", "vocab"):
             return r["what"]
         if t in ("answer", "sitting"):  # ("unit:<id>", "read:<id>", "grammar:<unit>/<rule>", "sheet:<id>/<block>", "mix:<unit>",
-            # "explainer:<card>", "input:<text>": log_answer's `where`; a unit's text's questions are the unit's page)
+            # "explainer:<card>", "input:<text>", "refresh": log_answer's `where`; a unit's text's questions are the unit's page)
+            if r.get("where") == "refresh":
+                return "refresh"
             m = re.fullmatch(r"(unit|read|sounds|grammar|sheet|mix|explainer|input):([\w.-]+)(?:/([\w.-]+))?", str(r.get("where") or ""))
             if not m:
                 return None
@@ -3779,7 +3783,7 @@ class Agentic:
         kind, _, key = scope.partition(":")
         href = {"unit": f"#/de/unit/{key}", "mix": f"#/de/mix/{key}", "review": "#/de/review", "vocab": "#/de/vocab",
                 "input": f"#/de/input/{key}" if key else "#/de/input", "explainer": f"#/de/grammar/cards/{key}",
-                "words": f"#/de/words/{key}", "sheet": f"#/de/grammar/sheets/{key}", "grammar": f"#/de/grammar/{key}"}.get(kind, "#/de")
+                "words": f"#/de/words/{key}", "sheet": f"#/de/grammar/sheets/{key}", "grammar": f"#/de/grammar/{key}", "refresh": "#/de/refresh"}.get(kind, "#/de")
         if href in PAGES:
             return PAGES[href], href
         if kind == "mix":

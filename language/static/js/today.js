@@ -5,7 +5,7 @@ import { de, studyKind, deThread, LEVELS, goalsLine, loadStrip, fmtDuration, fol
 import { tripRow, wireSeeChips } from "./explainers.js";
 
 const KIND_ICON = { review: "layers", unit: "book", speak: "mic", input: "headphones", write: "pencil", words: "book", test: "target",
-  playground: "wand", study: "book" };
+  playground: "wand", study: "book", refresh: "restart" };
 // The day bar's kinds, in a fixed order (deutsch.py's time kinds): one colour, a gap between them; the line under the bar names them in the same order.
 const KINDS = [["review", "Review"], ["study", "Lessons & practice"], ["input", "Listen & read"], ["write", "Write"], ["speak", "Speak"]];
 const SHOWN = 5; // Done today's rows before "Show all"
