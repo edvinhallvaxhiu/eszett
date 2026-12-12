@@ -97,6 +97,7 @@ WORD_GROUP_MIN = 5  # the fewest new words met at a time (the setting word_group
 BACKGROUND_MODELS = ("", "opus", "sonnet", "haiku")  # the assistant panel's model picker's choices
 # How long a level takes from zero (cumulative hours, Goethe-Institut guidance incl. self-study).
 HOURS = {"A1": 150, "A2": 350, "B1": 650, "B2": 1000, "C1": 1500}
+PACE_DAYS = 3  # completed days with study before Today and Progress show a projected date (hours)
 WORDS_TARGET = {"A1": 650, "A2": 1300, "B1": 2400, "B2": 4000, "C1": 8000}
 # A word counts as known once its card's stability reaches 3 weeks (FSRS's "mature"): reviewed once isn't known yet.
 MATURE_DAYS = 21
@@ -1501,29 +1502,37 @@ class DeutschAPI:
     def hours(self, st):
         total = sum(sum(v.values()) for v in st["time"].values()) / 60
         today = dt.date.today()
-        last28 = sum(sum(v.values()) for k, v in st["time"].items()
-                     if (today - dt.date.fromisoformat(k)).days < 28) / 60
         week = {}
         for i in range(7):
             day = (today - dt.timedelta(days=6 - i)).isoformat()
             week[day] = st["time"].get(day, {})
-        # The pace is over the days since they started when that's under 4 weeks: a week's work divided by 28 would
-        # read as a quarter of it, and push every date out by as much.
-        began = min((k for k, v in st["time"].items() if sum(v.values()) > 0), default=None)
-        days = max(1, min(28, (today - dt.date.fromisoformat(began)).days + 1)) if began else 28
+        # The pace is over completed days (today is still going: its first ten minutes read as a day's pace), the last 4
+        # weeks or the days since they started when that's sooner (a week's work divided by 28 would read as a quarter of
+        # it, and push every date out by as much). Today alone only until a day has passed, and no date before
+        # PACE_DAYS completed days with study: a pace from one sitting puts C1 decades away, or next month.
+        spent = {k: sum(v.values()) for k, v in st["time"].items() if sum(v.values()) > 0}
+        ago = {k: (today - dt.date.fromisoformat(k)).days for k in spent}
+        began = max([0, *ago.values()])  # (the completed days since the first day with time)
+        days = min(28, began) or 1
+        last28 = sum(m for k, m in spent.items() if (0 < ago[k] <= days if began else not ago[k])) / 60
         per_day = last28 / days
+        dated = sum(1 for k in ago if ago[k] > 0) >= PACE_DAYS
+        # The road starts where the units put them: placed or tested past a level with fewer hours logged than it takes,
+        # the hours to that level's end are taken as done (else a learner moved to B1 reads B2 a thousand hours away).
+        at = LEVELS.index(self.learner_level(st)[0])
+        road = max(total, self.hours_to[LEVELS[at - 1]] if at else 0)
 
         def eta(level):
-            left = max(0.0, self.hours_to[level] - total)
-            return (today + dt.timedelta(days=round(left / per_day))).isoformat() if per_day > 0.05 and left else None
+            left = max(0.0, self.hours_to[level] - road)
+            return (today + dt.timedelta(days=round(left / per_day))).isoformat() if dated and per_day > 0.05 and left else None
         # The projections: the next level's hours (the level after the one they're at by units, as level_label says, so
         # an A1 learner reads "A2 hours by …" even with A1's hours not done yet), B2, and C1 (the course's end).
-        at = LEVELS.index(self.learner_level(st)[0])
         nxt = LEVELS[at + 1] if at + 1 < len(LEVELS) else None
         goals = [{"level": L, "hours": self.hours_to[L], "eta": eta(L), "next": L == nxt}
-                 for L in LEVELS if L in (nxt, "B2", LEVELS[-1]) and self.hours_to[L] > total]
-        return {"total": round(total, 1), "last28": round(last28, 1), "per_day": round(per_day * 60), "pace_days": days,
-                "target": self.hours_to[LEVELS[-1]], "eta": eta(LEVELS[-1]), "goals": goals, "week": week, "streak": self.streak(st)}
+                 for L in LEVELS if L in (nxt, "B2", LEVELS[-1]) and self.hours_to[L] > road]
+        return {"total": round(total, 1), "road": round(road, 1), "last28": round(last28, 1), "per_day": round(per_day * 60),
+                "pace_days": began and days, "target": self.hours_to[LEVELS[-1]], "eta": eta(LEVELS[-1]), "goals": goals,
+                "week": week, "streak": self.streak(st)}
 
     def streak(self, st):
         days = {k for k, v in st["time"].items() if sum(v.values()) >= 5}

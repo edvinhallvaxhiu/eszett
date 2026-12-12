@@ -604,8 +604,10 @@ Errors become mistake cards.
   (mastered points). Each is estimated from the evidence (checks, debriefs, writing scores), with the latest evidence
   linked.
 - **Hours:** study and input time per week, the total against the target, and the **projected dates** for the next
-  level's hours, B2 and C1 at your pace: the last 4 weeks, or the days since you started when that's sooner (a week's
-  work divided by 28 days would read as a quarter of your pace).
+  level's hours, B2 and C1 at your pace: over completed days (today's first minutes are not a day's pace), the last 4
+  weeks, or the days since you started when that's sooner (a week's work divided by 28 days would read as a quarter of
+  your pace). No date until three completed days have study time. A learner placed or tested past a level with fewer
+  hours logged than it takes starts the road at that level's end (placed at B1, at A2's ~350 h), not at zero.
 - **Mistake patterns ("What trips you up"):** your mistakes are the syllabus, so every mistake is filed under a
   **point**: one of the course's grammar points (their ids in `language/content/units/<id>.json`) or one of a few kinds of mistake that
   aren't grammar (spelling, capital letters, punctuation, words and phrases, pronunciation, register and politeness,
