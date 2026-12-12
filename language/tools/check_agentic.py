@@ -1471,6 +1471,30 @@ def context(tmp, A, day):
     check("Didn't fit this time: " in b and "says (they come with the next message" in b, f"…and it ends saying what didn't fit (critic 148) ({b[-200:]!r})")
     b, _, _, _, _ = de.context_block({"page": {"text": "Wort " * 5000}}, "Unit", "", {}, "")
     check(len(b) <= 8000 + 60, f"the tutor's cap is unchanged ({len(b)})")
+    # A since_last_time past its cap isn't cut and lost (tandem-context:2): its last lines wait for the next message, which
+    # brings them first; the sections that come once always fit, so "Didn't fit" (they come next time) is true of all.
+    check(A.PAGE_BIG_CAP + A.SINCE_CAP + A.RECAP_CHARS + 1000 <= A.CONTEXT_CAP
+          and list(A.SECTION_ORDER[:5]) == ["today", "now", "since_last_time", "missed_chat", "recent_chat"],
+          "exam_mode, since_last_time and a recap at their caps fit in the block, before everything else")
+    real_since = ag._since
+    work = [f"Mon 10:{i:02d}: Grammar exercise {i}, " + "ein langer Satz " * 12 for i in range(30)]
+    ag._since = lambda st, data, held: {"their_work": list(work), "where_they_stand": [f"A1 unit {i} (a1-{i:02d}): words open; " + "grammar open, 40% of 80%; " * 20 for i in range(2, 9)]}
+    b1, _, sent1, _, _ = coach.context_block(page, "Unit", "", {}, "", session="s1")
+    s1 = b1[b1.find("since last time:"):b1.find("\ncourse:")]
+    coach.on_turn("ag:t", "user", "erst", None)
+    ag._since = lambda st, data, held: {"where_they_stand": ["A1 unit 8 (a1-08): words ready"]}
+    b2, _, _, _, _ = coach.context_block(page, "Unit", "", {}, "", session="s1")
+    coach.on_turn("ag:t", "user", "zweit", None)
+    ag._since = lambda st, data, held: {}
+    b3, _, sent3, _, _ = coach.context_block(page, "Unit", "", {}, "", session="s1")
+    ag._since = real_since
+    told = [w[:15] for w in work if w[:15] in b1 or w[:15] in b2]
+    check("since_last_time" in sent1 and len(s1) <= A.SINCE_CAP and "didn't fit: they come with the next message" in s1
+          and "(cut)" not in b1 and "Mon 10:00" in s1 and "Mon 10:29" not in s1,
+          f"a since_last_time past its cap: its first lines go, the rest named as coming with the next message ({len(s1)})")
+    check(len(told) == 30 and "Mon 10:29" in b2 and not any(w[:15] in b1 and w[:15] in b2 for w in work)
+          and "a1-08): words open" not in b1 + b2 and "a1-08): words ready" in b2 and "a1-07): words open" in b2 and "since_last_time" not in sent3,
+          f"…the next message brings them first, none twice, a unit's newer standing in place of its older; then nothing is left ({len(told)})")
     b, kind_off, _, _, _ = coach.context_block(None, "Unit", "", {}, "", session="s1")
     check("course" in b and kind_off == "full", "page context switched off: the server's sections still go")
 

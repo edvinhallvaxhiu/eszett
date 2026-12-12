@@ -88,6 +88,10 @@ ACTIVITIES = ("speak", "write", "review", "playground", "check", "test", "input"
 CONTEXT_CAP = 14000     # the Coach's app-context block (tutor_base.CONTEXT_CHARS for the others)
 RECAP_TURNS, RECAP_CHARS = 12, 4000  # recent_chat: the last turns of a lost session
 SINCE_LINES = 30        # since_last_time: log lines at most
+# since_last_time's characters at most: with exam_mode's cap (PAGE_BIG_CAP) and a recap's (RECAP_CHARS), the sections
+# that come and go always fit in CONTEXT_CAP, so none is ever cut (it wouldn't come again); past it, its last lines wait
+# for the next message (_since_fit).
+SINCE_CAP = 6000
 CHAT_PAGE, CHAT_PAGE_MAX = 50, 200
 SWEEP_AFTER_MIDNIGHT = 5 * 60
 # Stage 2, the daily planner.
@@ -147,8 +151,8 @@ PAGE_BIG = ("exercise", "draft", "text", "task", "block", "content", "sheet", "s
             "card_progress", "exam_mode")
 NOW_PAUSE = 20 * 60  # a gap since the learner's last message worth saying (a normal back-and-forth says nothing)
 AWAY_MIN = 6 * 3600  # since_last_time's "away" needs this long as well as a new date (a chat across midnight isn't away)
-SECTION_ORDER = ("today", "now", "since_last_time", "missed_chat", "course", "open_card", "tasks", "timeline", "scratchpad",
-                 "reviews", "recent_chat")
+SECTION_ORDER = ("today", "now", "since_last_time", "missed_chat", "recent_chat", "course", "open_card", "tasks", "timeline",
+                 "scratchpad", "reviews")
 BLOCKS = re.compile(r"```(plan|card|done|show|mind)\s*.*?```", re.S)  # the teacher's blocks, in a recap: one word each
 
 
@@ -485,6 +489,39 @@ def _page_capped(k, v):
         return v
     return (flat[:cap].rstrip() + f" … (cut: {len(flat) - cap} characters more of the page's {k.replace('_', ' ')}; a list's "
             "whole, with ids, is get_unit's or look_up's)")
+
+
+def _since_fit(since, cap=SINCE_CAP):
+    """since_last_time within `cap` characters as the teacher reads it: past that, the last lines of its longest lists
+    wait for the next message (Coach._since_rest), and a line says so. -> (since, the rest {key: [lines]})."""
+    from tutor_base import readable
+    since = {k: list(v) if isinstance(v, list) else v for k, v in since.items()}
+    rest = {}
+    while len("\n".join(readable({"since_last_time": since}))) > cap - 120:
+        k = max((k for k, v in since.items() if isinstance(v, list) and v), key=lambda k: sum(len(str(x)) for x in since[k]), default=None)
+        if k is None:
+            break
+        rest.setdefault(k, []).insert(0, since[k].pop())
+        if not since[k]:
+            del since[k]
+    if rest:
+        since["more"] = (f"{sum(map(len, rest.values()))} more lines ({', '.join(k.replace('_', ' ') for k in rest)}) didn't fit: "
+                         "they come with the next message")
+    return since, rest
+
+
+def _since_join(rest, since):
+    """What didn't fit in the last message's since_last_time (its lines first), then this one's: a unit's newer
+    where_they_stand line in place of its older one."""
+    out = {k: list(v) for k, v in rest.items()}
+    for k, v in since.items():
+        if not isinstance(v, list) or k not in out:
+            out[k] = v
+            continue
+        unit = lambda x: str(x).split("): ", 1)[0] if k == "where_they_stand" else x
+        new = {unit(x) for x in v}
+        out[k] = [x for x in out[k] if unit(x) not in new] + list(v)
+    return out
 
 
 def course_changes(before, now):
@@ -2249,6 +2286,10 @@ class Agentic:
                       and t.get("srv") and t["srv"] != self._srv]
             if missed:
                 out["missed_chat"] = self._recap(missed)
+        if not session:  # (before the course: with since_last_time's cap, a section that comes once always fits)
+            recap = self._recap()
+            if recap:
+                out["recent_chat"] = recap
         out["course"] = self._course(st, data)
         # (the plan's and the course's sections are always sent, with a value saying so when there's nothing: one that
         # went away would read "No longer on screen", which they never were; an empty one arrives as a change)
@@ -2268,10 +2309,6 @@ class Agentic:
             out["timeline"] = tl
         out["scratchpad"] = data.get("scratch") or "empty"
         out["reviews"] = self._reviews_line(st)
-        if not session:
-            recap = self._recap()
-            if recap:
-                out["recent_chat"] = recap
         return out
 
     def _tasks_section(self, data, today):
@@ -5926,7 +5963,9 @@ class Coach:
         self.tutor = _CoachTutor(ag.de.tutor)
         self.root = ag.de.root
         self._prompt = (None, None)  # (local day, prompt)
-        self._held = (None, None)  # (what the message being sent carries, and when its context was put together: _commit)
+        self._held = (None, None, None)  # (what the message being sent carries, when its context was put together, and what
+        # of its since_last_time didn't fit: _commit)
+        self._since_rest = {}  # (since_last_time's lines the last message had no room for: they go with this one, _since_fit)
         self._undo = None  # (what the last message moved, until its answer comes: put back if it never reached the teacher)
         self._brief = None  # (the Learner Mind's brief in today's system prompt: _dossier)
         self._drift = None  # (what today's system prompt says that can change during the day: _written, instructions_now)
@@ -6079,7 +6118,15 @@ class Coach:
         drift = self._instructions_now()
         if drift:  # (the explanation language or the coverage changed during the day: the prompt can't, R45)
             server["instructions_now"] = drift
-        self._held = (held, at)  # (noted in on_turn, once the message went: since_last_time told the work until `at`)
+        # (since_last_time within its cap, after the lines the last message had no room for: what still doesn't fit isn't
+        # told, it goes with the next message)
+        since, left = server.pop("since_last_time", None), {}
+        if self._since_rest:
+            since = _since_join(self._since_rest, since or {})
+        if since:
+            since, left = _since_fit(since)
+            server = {**{k: server[k] for k in ("today", "now") if k in server}, "since_last_time": since, **server}
+        self._held = (held, at, left)  # (noted in on_turn, once the message went: since_last_time told the work until `at`)
         merged = {}
         if "exam_mode" in page:
             merged["exam_mode"] = page.pop("exam_mode")
@@ -6140,7 +6187,7 @@ class Coach:
 
     def _sent(self):
         """Before a message's moves (_commit, then seen_turn): where things stood, for on_turn_lost."""
-        self._undo = {"before": self.ag.cursor(), "held": self._held}
+        self._undo = {"before": self.ag.cursor(), "held": self._held, "rest": self._since_rest}
         self._commit()
 
     def _seen(self):
@@ -6157,6 +6204,7 @@ class Coach:
         if undo and undo.get("ts") is not None:
             held = (undo["held"] or (None, None))[0]
             self.ag.unsee(undo["before"], undo["ts"], held)
+            self._since_rest = undo.get("rest") or {}
 
     def on_resent(self, thread):
         """assistant.py (RESEND_LOST): the message went again by itself in a new session (logged once already): what it
@@ -6167,10 +6215,11 @@ class Coach:
     def _commit(self):
         """The message context_block put together reached the teacher's process: what it carried is noted now (a report
         told, each submission's claim sent, a card reported) and the work until then is told (no report hands it out again)."""
-        held, at = self._held
-        self._held = (None, None)
+        held, at, left = self._held
+        self._held = (None, None, None)
         if held is None:
             return
+        self._since_rest = left or {}
         if held["reported"]:
             self.ag.note_reported(held["reported"])
         for h in held["handed"]:
