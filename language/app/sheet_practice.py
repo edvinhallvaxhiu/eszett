@@ -339,6 +339,9 @@ class SheetPractice:
                 if isinstance(e, dict) and _valid_exercise(e) and not keys(e) & have and not copies(e, exs) and len(items) < n:
                     items.append(e)
                     have |= keys(e)
+        # (each read once more against its key before it's kept: DeutschAPI._checked_exercises)
+        items = self.de._checked_exercises(items, f"{name}, block \"{b['title']}\" ({b.get('subtitle', '')}), at {L} level"
+                                           + (f"; its grammar points: {', '.join(g['title'] for _, _, g in pts)}" if pts else ""))
         if not items:
             raise RuntimeError("Claude didn't write any usable questions. Try again.")
         with self.de.lock:  # (saved against the bank as it is now: questions may have been deleted or added meanwhile)

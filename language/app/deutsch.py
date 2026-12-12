@@ -4393,6 +4393,41 @@ class DeutschAPI:
                   f"Learner's answer: {req.get('answer')}\n")
         return claude_json.ask(prompt, JUDGE_SCHEMA, JUDGE_SYSTEM.format(level=level, lang=explain_language(self)), model="sonnet", effort="low")
 
+    def _checked_exercises(self, items, about):
+        """Exercises Claude wrote, read once more before they're saved (a second call, VERIFY_SYSTEM): each against its
+        key, a choice for exactly one right option. What fails is corrected (its answers, a choice's answer, and its
+        explanation with it) or dropped; an order exercise none of whose answers uses exactly its words is dropped
+        before (check_deutsch.py's rule for the course's: punctuation and case aside), and so is a correction that isn't
+        well formed (_valid_exercise). When the call
+        fails, or says nothing of one, the set is kept as written and each such exercise is marked "unchecked" (the
+        page says so). about: what they practise (the unit and point, or the sheet's block)."""
+        bits = lambda x: sorted(t.lower() for t in re.findall(r"\w+|[^\w\s]", str(x)) if t not in ".,!?;:")
+        fits = lambda e: e.get("type") != "order" or any(bits(a) == bits(" ".join(map(str, e["words"]))) for a in e["answers"])
+        items = [e for e in items if fits(e)]
+        if not items:
+            return items
+        show = [{"i": i, **{k: e[k] for k in ("type", "prompt", "words", "options", "answer", "answers", "explain", "en") if k in e}} for i, e in enumerate(items)]
+        try:
+            out = claude_json.ask(f"{about}\n\nThe exercises, each with its number i (JSON):\n{json.dumps(show, ensure_ascii=False)}\n\n"
+                                  "Give your verdict on every one.", VERIFY_SCHEMA, VERIFY_SYSTEM)
+            said = {v["i"]: v for v in out.get("items") or [] if isinstance(v, dict) and isinstance(v.get("i"), int)}
+        except (RuntimeError, ValueError, TypeError, AttributeError):
+            said = {}
+        keep = []
+        for i, e in enumerate(items):
+            v = said.get(i)
+            if not v or v.get("verdict") not in ("ok", "fix", "drop"):
+                keep.append({**e, "unchecked": True})
+            elif v["verdict"] == "fix":
+                e = {**e, **({"answer": v.get("answer")} if e.get("type") == "choice" else
+                             {"answers": [a for a in v.get("answers") or [] if isinstance(a, str) and a.strip()]}),
+                     **({"explain": v["explain"]} if isinstance(v.get("explain"), str) and v["explain"].strip() and e.get("explain") else {})}
+                if _valid_exercise(e) and fits(e):
+                    keep.append(e)
+            elif v["verdict"] == "ok":
+                keep.append(e)
+        return keep
+
     def _do_practice(self, req):
         uid, gid = req["unit"], req["grammar"]
         u = self.unit(uid)
@@ -4407,7 +4442,7 @@ class DeutschAPI:
                               "What the course knows about the learner (aim items at their gaps on this point)") +
                   "Write 10 new exercises on this grammar point, easy to harder.")
         out = claude_json.ask(prompt, PRACTICE_SCHEMA, PRACTICE_SYSTEM, model=None)
-        items = [e for e in out.get("exercises", []) if _valid_exercise(e)]
+        items = self._checked_exercises([e for e in out.get("exercises", []) if _valid_exercise(e)], f"Unit {uid} ({u['level']}), grammar point: {g['title']}")
         with self.lock:
             path = self.prog / "generated" / f"practice-{uid}.json"
             data = _read_json(path, {})
@@ -4446,6 +4481,7 @@ class DeutschAPI:
                     seen.add(said(e).casefold())
             if len(items) >= FRESH_SET:
                 break
+        items = self._checked_exercises(items, f"Unit {uid} ({u['level']}), grammar point: {g['title']}")
         if not items:
             raise RuntimeError("Claude didn't write any usable exercises. Try again.")
         with self.lock:
@@ -5765,6 +5801,19 @@ PRACTICE_SYSTEM = ("You write German grammar exercises for an English-speaking l
                    "___; several gaps → one answer string with parts separated by ' | '), choice (options + 0-based "
                    "answer + explain), order (words = tokens of the first answer shuffled, punctuation separate), "
                    "transform (instruction: sentence), translate (English → German). Mix at least 4 types.")
+VERIFY_SYSTEM = ("You check German grammar exercises another author wrote, before a learner sees them, as a careful proofreader "
+                 "would: read each against its key. gap, transform, translate: is every listed answer correct and natural German "
+                 "for the exercise as set, and is no common correct answer missing? order: does an answer use exactly its words, "
+                 "and is it correct? choice: is the keyed option (0-based answer) right, and the only right one? Verdict for "
+                 "each: ok; fix when only the key is wrong or incomplete (answers: the whole corrected list; for a choice, "
+                 "answer: the right option's index; explain: the corrected explanation when it had one); drop when the "
+                 "exercise itself is wrong or ambiguous (a choice with two right options or none, a sentence that isn't good "
+                 "German, an item that doesn't practise the point).")
+VERIFY_SCHEMA = {"type": "object", "required": ["items"], "properties": {"items": {"type": "array", "items": {
+    "type": "object", "required": ["i", "verdict"], "properties": {
+        "i": {"type": "integer"}, "verdict": {"type": "string", "enum": ["ok", "fix", "drop"]},
+        "answers": {"type": "array", "items": {"type": "string"}}, "answer": {"type": "integer"},
+        "explain": {"type": "string"}, "why": {"type": "string", "description": "one short line: what was wrong"}}}}}}
 EXERCISE = {"type": "object", "required": ["type"], "properties": {
     "type": {"type": "string", "enum": ["gap", "choice", "order", "transform", "translate"]},
     "prompt": {"type": "string"}, "answers": {"type": "array", "items": {"type": "string"}},

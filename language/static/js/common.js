@@ -613,7 +613,8 @@ document.addEventListener("input", (e) => {
     verdict, and the teacher's context never has its key. Returns {focus, check}. */
 export function exercise(host, ex, { onResult, n, seed = 7, topic = "", answered = null, restore = null, test = false } = {}) {
   host.classList.add("ex");
-  const label = `<div class="ex-top"><span class="eyebrow">${[n, ex.type === "choice" ? "" : TYPE_LABEL[ex.type]].filter(Boolean).join(" · ")}</span>${ex.hint && !test ? `<button class="hint-btn" type="button">Hint</button>` : ""}</div>`;
+  // (unchecked: one Claude wrote whose key couldn't be read once more before it was saved, deutsch.py _checked_exercises)
+  const label = `<div class="ex-top"><span class="eyebrow">${[n, ex.type === "choice" ? "" : TYPE_LABEL[ex.type], ex.unchecked ? "key not double-checked" : ""].filter(Boolean).join(" · ")}</span>${ex.hint && !test ? `<button class="hint-btn" type="button">Hint</button>` : ""}</div>`;
   let body = "";
   if (ex.type === "gap") {
     let k = 0;
